@@ -179,6 +179,27 @@ F = {q1, q2, q4} · modo T · determinista
 
 F = {q0} · modo T · determinista
 
+**Cómo pensarlo: la cadena se parte en bloques.** Cada vez que el contador vuelve a 0, termina un **bloque**, y cada bloque es una vuelta del ciclo **q0 → q1 → q0**, que se repite tantas veces como haga falta:
+- **q0** = balanceado: el contador está en 0 y en la pila solo queda z0.
+- El **primer símbolo** del bloque fija el signo: con a apila X (sobran a's), con b apila Y (sobran b's).
+- **Dentro del bloque** la pila sube y baja, pero el signo no cambia: para cambiarlo habría que pasar por 0, y pasar por 0 es justamente cerrar el bloque.
+- **Desapilar la marca** (X o Y) vuelve el contador a 0 y el AP a q0: el bloque se cerró.
+- Como q0 es final, se acepta si la cadena termina justo al cerrar un bloque. Con cero bloques se acepta λ.
+
+**Traza de aabbba = aabb · ba:**
+
+```
+(q0, aabbba, z0)
+⊢ (q1, abbba, Xz0)     a: abre el bloque 1 (sobran a's)
+⊢ (q1, bbba, AXz0)
+⊢ (q1, bba, Xz0)
+⊢ (q0, ba, z0)         b desapila X: cierra el bloque 1
+⊢ (q1, a, Yz0)         b: abre el bloque 2 (sobran b's)
+⊢ (q0, λ, z0) ✓        a desapila Y: cierra el bloque 2
+```
+
+Es la misma descomposición que hace la gramática **S ::= aSbS | bSaS | λ** (U3.1): **aSb** es el primer bloque, cerrado por la b que lo balancea, y la S final genera el resto de los bloques. El AP y la gramática cortan la cadena en los mismos puntos: donde el contador vuelve a 0.
+
 **6. No determinismo para "o": aⁿbᵐ con m = n o m = 2n (P3 Ej. 2h).** Al empezar, con λ se "adivina" la rama: q1 apila una A por cada a (m = n) y q3 apila AA (m = 2n). Final 4/8/25, inciso 5: el mismo patrón. Es **no determinista** (q0 tiene dos λ), y no hay forma de evitarlo, porque recién al final se sabe cuál de las dos condiciones vale.
 
 <p align="center"><img src="../img/ap-o.svg" alt="Grafo ap-o"></p>
