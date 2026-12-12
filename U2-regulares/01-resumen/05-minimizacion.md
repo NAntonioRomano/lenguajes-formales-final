@@ -26,6 +26,11 @@ Tres detalles de la definición que suelen tomar:
 - **No es necesario:** p y q pueden ir con a a estados **distintos pero equivalentes**. Ejemplo: AFD de a\* con p –a→ q, q –a→ p y F = {p, q}. Se cumple p ≡ q (los dos aceptan todo), pero δ(p, a) = q ≠ p = δ(q, a).
 - **No es suficiente:** si p ∈ F y q ∉ F con las mismas transiciones, son distinguibles con x = λ.
 - Habla de **símbolos** (a ∈ A) en vez de **cadenas** (x ∈ A\*) y de **igualdad de estados** en vez de **pertenencia a F**.
+
+El AFD de a\* del primer punto: p ≡ q aunque δ(p, a) ≠ δ(q, a).
+
+<p align="center"><img src="../img/min-astar.svg" alt="Grafo min-astar"></p>
+
 La definición correcta es la de arriba.
 
 La indistinguibilidad es una **relación de equivalencia** (reflexiva, simétrica, transitiva), así que parte Q en **clases**. Cada clase será un estado del AFD mínimo.
@@ -57,6 +62,8 @@ Como cada paso solo puede partir bloques y hay |Q| estados, el algoritmo termina
 | D | B | E |
 | \* E | B | C |
 
+<p align="center"><img src="../img/min-jurado.svg" alt="Grafo min-jurado"></p>
+
 - **Π₀** = { {E}, {A, B, C, D} }
 - Bloque {A,B,C,D}: con a todos van a B (mismo bloque). Con b: A→C, B→D, C→C (todos en el bloque grande), pero D→E (bloque {E}). **D se separa.**
   **Π₁** = { {E}, {A, B, C}, {D} }
@@ -72,6 +79,8 @@ Como cada paso solo puede partir bloques y hay |Q| estados, el algoritmo termina
 | [B] | [B] | [D] |
 | [D] | [B] | [E] |
 | \* [E] | [B] | [AC] |
+
+<p align="center"><img src="../img/min-jurado-min.svg" alt="Grafo min-jurado-min"></p>
 
 Las cadenas distinguidoras confirman las separaciones: D vs A con x = b (δ(D,b) = E ∈ F, δ(A,b) = C ∉ F); B vs A con x = bb.
 
@@ -129,6 +138,16 @@ Alternativa: minimizar los dos por separado y comprobar que los mínimos son igu
 
 Minimizá (Jurado 4.1): q0 –a→ q1, q0 –b→ q2; q1 –a→ q3, q1 –b→ q2; q2 –a→ q4, q2 –b→ q1; q3 –a→ q4, q3 –b→ q3; q4 –a→ q3, q4 –b→ q4. F = {q3, q4}.
 
+<p align="center"><img src="../img/min-e1.svg" alt="Grafo min-e1"></p>
+
+| δ | a | b |
+|---|---|---|
+| → q0 | q1 | q2 |
+| q1 | q3 | q2 |
+| q2 | q4 | q1 |
+| \* q3 | q4 | q3 |
+| \* q4 | q3 | q4 |
+
 <details>
 <summary>Respuesta - E1</summary>
 <ul>
@@ -164,7 +183,8 @@ Minimizá (Jurado 4.1): q0 –a→ q1, q0 –b→ q2; q1 –a→ q3, q1 –b→ 
 </tr>
 </tbody>
 </table>
-<p>Acepta las cadenas con <strong>al menos dos a's</strong>: la primera a lleva a [q1q2] y la segunda a [q3q4].</p>
+<p align="center"><img src="../img/min-e1-min.svg" alt="Grafo min-e1-min"></p>
+<p>Ojo: el primer símbolo, sea a o b, lleva a [q1q2]. Desde ahí las b no cambian nada y la primera a lleva a [q3q4], que es final y absorbe todo. Acepta las cadenas que tienen <strong>alguna a después del primer símbolo</strong>: <strong>(a|b)b*a(a|b)*</strong>. Chequeo: ba ✓ (q0 –b→ q2 –a→ q4), aa ✓, ab ✗, a ✗.</p>
 </details>
 
 ### E2
@@ -173,6 +193,7 @@ Dado el AFD (P2 Ej. 11a, "no contiene aaa") con estados q0, q1, q2 (finales) y q
 
 <details>
 <summary>Respuesta - E2</summary>
+<p align="center"><img src="../img/afd-noaaa.svg" alt="Grafo afd-noaaa"></p>
 <p><strong>Sí, es mínimo.</strong> Hace falta que cada par sea distinguible:</p>
 <ul>
 <li>q3 vs los otros: λ (q3 ∉ F, los demás ∈ F).</li>
@@ -198,6 +219,21 @@ Usá el método de Jurado para decidir si son equivalentes:
 M1: p –a→ q, p –b→ p; q –a→ q, q –b→ p. F1 = {q}.
 M2: u –a→ v, u –b→ w; v –a→ v, v –b→ w; w –a→ v, w –b→ w. F2 = {v}.
 
+<p align="center"><img src="../img/min-e4-m1.svg" alt="Grafo min-e4-m1"></p>
+
+| δ | a | b |
+|---|---|---|
+| → p | q | p |
+| \* q | q | p |
+
+<p align="center"><img src="../img/min-e4-m2.svg" alt="Grafo min-e4-m2"></p>
+
+| δ | a | b |
+|---|---|---|
+| → u | v | w |
+| \* v | v | w |
+| w | v | w |
+
 <details>
 <summary>Respuesta - E4</summary>
 <p>Unión: Π₀ = { {q, v}, {p, u, w} }.</p>
@@ -206,6 +242,28 @@ M2: u –a→ v, u –b→ w; v –a→ v, v –b→ w; w –a→ v, w –b→ w
 <li>{p,u,w}: con a todos van a {q,v} (p→q, u→v, w→v); con b todos van a {p,u,w}. No se parte.
 Estable. <strong>p y u (iniciales) están en el mismo bloque, así que M1 ≡ M2.</strong> Ambos aceptan las cadenas que terminan en a. El mínimo tiene 2 estados.</li>
 </ul>
+<p align="center"><img src="../img/min-e4-min.svg" alt="Grafo min-e4-min"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ [p,u,w]</td>
+<td>[q,v]</td>
+<td>[p,u,w]</td>
+</tr>
+<tr>
+<td>* [q,v]</td>
+<td>[q,v]</td>
+<td>[p,u,w]</td>
+</tr>
+</tbody>
+</table>
 </details>
 
 ### E5
@@ -215,4 +273,36 @@ Estable. <strong>p y u (iniciales) están en el mismo bloque, así que M1 ≡ M2
 <details>
 <summary>Respuesta - E5</summary>
 <p><strong>4 estados</strong> (restos 0, 1, 2, 3 de la longitud), y son necesarios: λ, a, aa, aaa están en clases distintas. Por ejemplo aⁱ y aʲ (0 ≤ i &lt; j ≤ 3) se distinguen con z = a^(4−j): aʲz tiene longitud 4 ∈ L y aⁱz tiene longitud 4 − (j − i), que no es múltiplo de 4. Con 4 clases, 4 estados mínimo. No hace falta sumidero: ninguna transición falta.</p>
+<p align="center"><img src="../img/min-e5.svg" alt="Grafo min-e5"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ * r0</td>
+<td>r1</td>
+<td>r1</td>
+</tr>
+<tr>
+<td>r1</td>
+<td>r2</td>
+<td>r2</td>
+</tr>
+<tr>
+<td>r2</td>
+<td>r3</td>
+<td>r3</td>
+</tr>
+<tr>
+<td>r3</td>
+<td>r0</td>
+<td>r0</td>
+</tr>
+</tbody>
+</table>
 </details>

@@ -48,6 +48,8 @@ a     :  →(q1) ──a──► ((qf))
 | q1 | {q1, q2} | ∅ |
 | \* q2 | ∅ | {q2} |
 
+<p align="center"><img src="../img/eq-p210a.svg" alt="Grafo eq-p210a"></p>
+
 q0 lee a\*, la b obligatoria lleva a q1, q1 lee a\* y "adivina" la a obligatoria hacia q2, y q2 lee b\*. Es un AFND (q1 con a tiene dos opciones).
 
 > 📘 **ER → AFD directo (Jurado p. 59, método de las posiciones).** Se numeran los símbolos de la ER, se agrega # al final y se calcula para cada posición el conjunto **siguiente**. Cada estado del AFD es un conjunto de posiciones, y son finales los que contienen la posición de #. Para (a|b)\*abb da directamente el AFD de 4 estados. No está en el apunte, pero es del libro.
@@ -78,6 +80,8 @@ Una GR suele dar un **AFND**: A ::= aB | a genera dos transiciones con a. Hay qu
 
 **Ejemplo AF → GR.** AFD de "termina en 01" (U2.3): A –0→ B, A –1→ A, B –0→ B, B –1→ C, C –0→ B, C –1→ A, F = {C}.
 
+<p align="center"><img src="../img/afd-01.svg" alt="Grafo afd-01"></p>
+
 ```
 Cátedra:  A ::= 0B | 1A          Jurado:  A ::= 0B | 1A
           B ::= 0B | 1C                   B ::= 0B | 1C | 1
@@ -93,11 +97,20 @@ Cátedra:  A ::= 0B | 1A          Jurado:  A ::= 0B | 1A
 | C | {S} | ∅ | ∅ |
 | \* Z | ∅ | ∅ | ∅ |
 
+<p align="center"><img src="../img/eq-p29a.svg" alt="Grafo eq-p29a"></p>
+
 Es un AFND: S con b va a B o a Z. El lenguaje es (a|bca)\*b.
 
 > 📘 **Gramáticas lineales por izquierda (Jurado p. 63).** Para GLI → AF se invierten los roles: el **estado final** es S, se agrega un **inicial nuevo** P, A ::= a da P –a→ A, A ::= Ba da B –a→ A y S ::= λ da P –λ→ S. AF → GLI es la vuelta (si hay varios finales, cada transición B –a→ A con A final da A ::= Ba **y** S ::= Ba).
 
 > ✏️ **Probalo.** Escribí la GR del AFD de "|w|ₐ par" sobre {a, b}: P –a→ I, P –b→ P, I –a→ P, I –b→ I, P inicial y final.
+
+<p align="center"><img src="../img/eq-par-a.svg" alt="Grafo eq-par-a"></p>
+
+| δ | a | b |
+|---|---|---|
+| → \* P | I | P |
+| I | P | I |
 
 <details>
 <summary>Respuesta</summary>
@@ -127,6 +140,14 @@ Se aplica cada vez que una incógnita aparece en su propio lado derecho, y despu
 3. S = 1B | 0 = **10\*1[c] | 0** ✓ (coincide con el apunte)
 
 **Ejemplo (Jurado Ej. 4.7, AF → ER).** AFD con q0 –b→ q0, q0 –a→ q1, q1 –a→ q0, q1 –b→ q1, F = {q1}:
+
+<p align="center"><img src="../img/eq-j47.svg" alt="Grafo eq-j47"></p>
+
+| δ | a | b |
+|---|---|---|
+| → q0 | q1 | q0 |
+| \* q1 | q0 | q1 |
+
 
 ```
 X0 = bX0 | aX1
@@ -178,6 +199,107 @@ Construí un AF para cada ER: a) b((aab\*|a⁴)b)\*a b) (00|(1|01)(11|0)\*10)\* 
 <p>a) AFND: q0 –b→ q1. Desde q1, el bloque ((aab*|aaaa)b) vuelve a q1: rama 1 q1 –a→ r1 –a→ r2, r2 –b→ r2, r2 –b→ q1; rama 2 q1 –a→ s1 –a→ s2 –a→ s3 –a→ s4 –b→ q1. Al final q1 –a→ qf (final).
 b) Un estado central C (inicial y final) por la clausura externa: C –0→ x –0→ C (rama 00). Rama 2: C –1→ M y C –0→ y –1→ M (el prefijo 1|01), M –1→ z –1→ M y M –0→ M (el bucle (11|0)*), M –1→ w –0→ C (el sufijo 10).
 Los dos son AFND (en a: q1 con a tiene dos opciones; en b: C con 0 tiene dos opciones). Para AFD, determinizar.</p>
+<p><strong>a)</strong></p>
+<p align="center"><img src="../img/eq-e1a.svg" alt="Grafo eq-e1a"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td></td>
+<td>{q1}</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>{r1, s1, qf}</td>
+<td></td>
+</tr>
+<tr>
+<td>r1</td>
+<td>{r2}</td>
+<td></td>
+</tr>
+<tr>
+<td>r2</td>
+<td></td>
+<td>{r2, q1}</td>
+</tr>
+<tr>
+<td>s1</td>
+<td>{s2}</td>
+<td></td>
+</tr>
+<tr>
+<td>s2</td>
+<td>{s3}</td>
+<td></td>
+</tr>
+<tr>
+<td>s3</td>
+<td>{s4}</td>
+<td></td>
+</tr>
+<tr>
+<td>s4</td>
+<td></td>
+<td>{q1}</td>
+</tr>
+<tr>
+<td>* qf</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>b)</strong></p>
+<p align="center"><img src="../img/eq-e1b.svg" alt="Grafo eq-e1b"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>0</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ * C</td>
+<td>{x, y}</td>
+<td>{M}</td>
+</tr>
+<tr>
+<td>x</td>
+<td>{C}</td>
+<td></td>
+</tr>
+<tr>
+<td>M</td>
+<td>{M}</td>
+<td>{z, w}</td>
+</tr>
+<tr>
+<td>y</td>
+<td></td>
+<td>{M}</td>
+</tr>
+<tr>
+<td>z</td>
+<td></td>
+<td>{M}</td>
+</tr>
+<tr>
+<td>w</td>
+<td>{C}</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 </details>
 
 ### E2
@@ -208,6 +330,15 @@ M = aN | bH | bK = ab* | ba⁺ | ba* = <strong>ab* | ba*</strong> (porque ba⁺ 
 
 Dado el AF (Jurado 4.4, primer autómata) sobre {a, b}: A –a→ {B, D}, B –a→ C, B –λ→ A, D –b→ A, con A inicial y C, D finales. Escribí una GLD equivalente (sin transiciones λ) y su ER.
 
+<p align="center"><img src="../img/eq-e4.svg" alt="Grafo eq-e4"></p>
+
+| δ | a | b | λ |
+|---|---|---|---|
+| → A | {B, D} |  |  |
+| B | {C} |  | {A} |
+| \* D |  | {A} |  |
+| \* C |  |  |  |
+
 <details>
 <summary>Respuesta - E4</summary>
 <p>Primero se eliminan las λ determinizando. Clau(B) = {B, A}; las demás clausuras son unitarias.</p>
@@ -220,11 +351,42 @@ Dado el AF (Jurado 4.4, primer autómata) sobre {a, b}: A –a→ {B, D}, B –a
 GLD: <strong>A ::= aX, X ::= aX | bA | λ</strong>.
 ER por ecuaciones: X = aX | bA | λ, así que X = a*(bA | λ); A = aX = aa*(bA | λ) = aa*bA | aa*. Por Arden: <strong>A = (aa*b)*aa* = a(a | ba)*</strong>.
 Son las cadenas que empiezan y terminan con a y no tienen bb. Chequeo: aba ✓, abba ✗, ab ✗.</p>
+<p><strong>AFD mínimo</strong> (parcial, sin el sumidero):</p>
+<p align="center"><img src="../img/eq-e4-min.svg" alt="Grafo eq-e4-min"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ A</td>
+<td>X</td>
+<td></td>
+</tr>
+<tr>
+<td>* X</td>
+<td>X</td>
+<td>A</td>
+</tr>
+</tbody>
+</table>
 </details>
 
 ### E5
 
 ¿La ER a | b\*(a|b) corresponde al lenguaje del AFD con q0 –a→ q1, q0 –b→ q0, q1 –a,b→ q2, q2 –a,b→ q2, F = {q1}? Justificá. *(estilo 1P 2023)*
+
+<p align="center"><img src="../img/eq-e5.svg" alt="Grafo eq-e5"></p>
+
+| δ | a | b |
+|---|---|---|
+| → q0 | q1 | q0 |
+| \* q1 | q2 | q2 |
+| q2 | q2 | q2 |
 
 <details>
 <summary>Respuesta - E5</summary>

@@ -60,38 +60,221 @@ Un AP es **determinista (APD)** si en toda situación hay **a lo sumo un** movim
 
 ## Diseño de AP: patrones
 
-**1. Contador (aⁿbⁿ, Jurado Ej. 5.1).** Apilar por cada a y desapilar por cada b. Aceptar cuando vuelve z0.
+> Cada patrón tiene su **grafo** y su **cuadro**. En el cuadro, "Apila" es lo que reemplaza al tope (el primer símbolo queda arriba) y λ en "Tope" significa "sin mirar el tope". Todos fueron verificados por simulación con todas las cadenas cortas.
 
-```mermaid
-flowchart LR
-    inicio([inicio]) --> q0(((q0)))
-    q0 -- "a, z0 / A z0" --> q1((q1))
-    q1 -- "a, A / AA" --> q1
-    q1 -- "b, A / λ" --> q2((q2))
-    q2 -- "b, A / λ" --> q2
-    q2 -- "λ, z0 / z0" --> q3(((q3)))
-```
+**1. Contador (aⁿbⁿ, n ≥ 0; Jurado Ej. 5.1).** Apilar una A por cada a y desapilar una por cada b. Aceptar cuando vuelve z0.
+
+<p align="center"><img src="../img/ap-anbn.svg" alt="Grafo ap-anbn"></p>
+
+| Estado | Lee | Tope | Apila | Va a |
+|---|---|---|---|---|
+| → q0 | a | z0 | Az0 | q1 |
+| q1 | a | A | AA | q1 |
+| q1 | b | A | λ | q2 |
+| q2 | b | A | λ | q2 |
+| q2 | λ | z0 | z0 | q3 \* |
+
+F = {q0, q3} · modo T · determinista
 
 **Traza de aabb:** (q0, aabb, z0) ⊢ (q1, abb, Az0) ⊢ (q1, bb, AAz0) ⊢ (q2, b, Az0) ⊢ (q2, λ, z0) ⊢ (q3, λ, z0) ✓ (modo T).
 **aab:** termina en (q2, λ, Az0) y no hay movimiento con A en el tope, así que rechaza.
 
-**2. Proporciones.** a²ⁿbⁿ: por cada b desapilar **dos** (b, A/λ y después λ, A/λ). aⁿb²ⁿ: por cada a apilar **dos** (a, z/AAz).
+**2. Proporciones.** Hay dos formas de que "una b valga dos a": que cada b **desapile dos**, o que cada dos a se **apile una sola** A.
 
-**3. Cotas (1 < m ≤ 2n).** aⁿbᵐ: apilar AA por cada a y desapilar uno por b. Aceptar en modo T **sin exigir** pila vacía (m ≤ 2n), con un estado que asegure m ≥ 2.
+**2a. a²ⁿbⁿ desapilando doble.** Una A por cada a. Cada b desapila una A y un **movimiento λ** desapila la segunda. El estado intermedio q2 es clave: si los dos desapilados fueran bucles del **mismo** estado (b, A/λ y λ, A/λ), con A en el tope habría dos opciones y el AP sería **no determinista**. Con q2, que solo tiene la transición λ, queda determinista.
 
-**4. Marca de fondo.** Para saber "cuándo llegué a 0" sin mirar z0, el **primer** símbolo apilado es especial (X) y los demás son A. Al desapilar X se sabe que el contador quedó en 0. Sirve para hacer **deterministas** lenguajes como aⁿbᵐ con n ≠ m (P3 Ej. 2d).
+<p align="center"><img src="../img/ap-a2nbn.svg" alt="Grafo ap-a2nbn"></p>
 
-**5. Contador con signo (|w|ₐ = |w|_b).** Si el tope es A (sobran a's): con a apilo, con b desapilo. Si el tope es B, al revés. Con z0 en el tope, apilo lo que venga.
+| Estado | Lee | Tope | Apila | Va a |
+|---|---|---|---|---|
+| → q0 | a | z0 | Az0 | q1 |
+| q1 | a | A | AA | q1 |
+| q1 | b | A | λ | q2 |
+| q2 | λ | A | λ | q3 |
+| q3 | b | A | λ | q2 |
+| q3 | λ | z0 | z0 | qf \* |
 
-**6. No determinismo para "o".** aⁿbᵐ con m = n **o** m = 2n: con λ se "adivina" la rama al empezar (P3 Ej. 2h). Final 4/8/25, inciso 5: el mismo patrón.
+F = {q0, qf} · modo T · determinista
+
+**2b. a²ⁿbⁿ apilando una A cada dos a.** B marca "llevo una a impar". Con a: si el tope es A (par) apilo B; si es B, la cambio por A. Solo se puede pasar a las b con **A en el tope**, lo que garantiza que la cantidad de a sea par. El estado inicial p0 aparte permite aceptar λ sin romper el determinismo: un λ, z0 / z0 en q0 chocaría con a, z0 / Bz0.
+
+<p align="center"><img src="../img/ap-a2nbn-par.svg" alt="Grafo ap-a2nbn-par"></p>
+
+| Estado | Lee | Tope | Apila | Va a |
+|---|---|---|---|---|
+| → p0 | a | z0 | Bz0 | q0 |
+| q0 | a | B | A | q0 |
+| q0 | a | A | BA | q0 |
+| q0 | b | A | λ | q1 |
+| q1 | b | A | λ | q1 |
+| q1 | λ | z0 | z0 | qf \* |
+
+F = {p0, qf} · modo T · determinista
+
+**2c. aⁿb²ⁿ: por cada a apilar dos.** Es el caso simétrico: cada a apila AA y cada b desapila una.
+
+<p align="center"><img src="../img/ap-anb2n.svg" alt="Grafo ap-anb2n"></p>
+
+| Estado | Lee | Tope | Apila | Va a |
+|---|---|---|---|---|
+| → q0 | a | z0 | AAz0 | q1 |
+| q1 | a | A | AAA | q1 |
+| q1 | b | A | λ | q2 |
+| q2 | b | A | λ | q2 |
+| q2 | λ | z0 | z0 | qf \* |
+
+F = {q0, qf} · modo T · determinista
+
+**3. Cotas: aⁿbᵐ con 1 < m ≤ 2n.** Apilar AA por cada a y desapilar uno por b. Se acepta en modo T **sin exigir** pila vacía (m ≤ 2n: pueden sobrar A). q2 → q3 asegura m ≥ 2.
+
+<p align="center"><img src="../img/ap-cotas.svg" alt="Grafo ap-cotas"></p>
+
+| Estado | Lee | Tope | Apila | Va a |
+|---|---|---|---|---|
+| → q0 | a | z0 | AAz0 | q1 |
+| q1 | a | A | AAA | q1 |
+| q1 | b | A | λ | q2 |
+| q2 | b | A | λ | q3 \* |
+| q3 | b | A | λ | q3 \* |
+
+F = {q3} · modo T · determinista
+
+**4. Marca de fondo: aⁿbᵐ con n ≠ m, determinista (P3 Ej. 2d).** Para saber "cuándo llegué a 0" sin mirar z0, el **primer** símbolo apilado es especial (X) y los demás son A. Al desapilar X se sabe que el contador quedó en 0.
+- q1 y q2 son finales porque queda algo apilado: n > m.
+- q3 significa n = m hasta ahora, así que **no** es final. Una b más lleva a q4 (n < m), que sí es final. El caso n = 0, m > 0 va directo de q0 a q4.
+
+<p align="center"><img src="../img/ap-distintos.svg" alt="Grafo ap-distintos"></p>
+
+| Estado | Lee | Tope | Apila | Va a |
+|---|---|---|---|---|
+| → q0 | a | z0 | Xz0 | q1 \* |
+| → q0 | b | z0 | z0 | q4 \* |
+| q1 | a | X | AX | q1 \* |
+| q1 | a | A | AA | q1 \* |
+| q1 | b | A | λ | q2 \* |
+| q1 | b | X | λ | q3 |
+| q2 | b | A | λ | q2 \* |
+| q2 | b | X | λ | q3 |
+| q3 | b | z0 | z0 | q4 \* |
+| q4 | b | z0 | z0 | q4 \* |
+
+F = {q1, q2, q4} · modo T · determinista
+
+**5. Contador con signo (|w|ₐ = |w|_b).** Si el tope es A (sobran a's): con a apilo y con b desapilo. Si el tope es B, al revés. Combinado con la **marca de fondo** (X = fondo de las a, Y = fondo de las b) queda **determinista**: al desapilar X o Y se vuelve a q0, el único final ("balanceado").
+
+<p align="center"><img src="../img/ap-signo.svg" alt="Grafo ap-signo"></p>
+
+| Estado | Lee | Tope | Apila | Va a |
+|---|---|---|---|---|
+| → q0 | a | z0 | Xz0 | q1 |
+| → q0 | b | z0 | Yz0 | q1 |
+| q1 | a | X | AX | q1 |
+| q1 | a | A | AA | q1 |
+| q1 | b | A | λ | q1 |
+| q1 | b | X | λ | q0 \* |
+| q1 | b | Y | BY | q1 |
+| q1 | b | B | BB | q1 |
+| q1 | a | B | λ | q1 |
+| q1 | a | Y | λ | q0 \* |
+
+F = {q0} · modo T · determinista
+
+**6. No determinismo para "o": aⁿbᵐ con m = n o m = 2n (P3 Ej. 2h).** Al empezar, con λ se "adivina" la rama: q1 apila una A por cada a (m = n) y q3 apila AA (m = 2n). Final 4/8/25, inciso 5: el mismo patrón. Es **no determinista** (q0 tiene dos λ), y no hay forma de evitarlo, porque recién al final se sabe cuál de las dos condiciones vale.
+
+<p align="center"><img src="../img/ap-o.svg" alt="Grafo ap-o"></p>
+
+| Estado | Lee | Tope | Apila | Va a |
+|---|---|---|---|---|
+| → q0 | λ | λ | λ | q1 |
+| → q0 | λ | λ | λ | q3 |
+| q1 | a | λ | A | q1 |
+| q1 | b | A | λ | q2 |
+| q2 | b | A | λ | q2 |
+| q1 | λ | z0 | z0 | qf \* |
+| q2 | λ | z0 | z0 | qf \* |
+| q3 | a | λ | AA | q3 |
+| q3 | b | A | λ | q4 |
+| q4 | b | A | λ | q4 |
+| q4 | λ | z0 | z0 | qf \* |
+
+F = {qf} · modo T
 
 > ✏️ **Probalo.** Diseñá un APD (modo T) para L = {w@wᴿ / w ∈ {a,b}⁺}. *(P3 Ej. 4)*
 
 <details>
 <summary>Respuesta</summary>
-<p>AP = &lt;{a,b,@}, {A,B,z0}, z0, {q0,q1,q2,q3}, q0, {q3}, δ&gt;:
-δ(q0,a,z0) = (q1,Az0), δ(q0,b,z0) = (q1,Bz0); δ(q1,a,λ) = (q1,A), δ(q1,b,λ) = (q1,B); δ(q1,@,λ) = (q2,λ); δ(q2,a,A) = (q2,λ), δ(q2,b,B) = (q2,λ); δ(q2,λ,z0) = (q3,z0).
-q0 obliga a que w ≠ λ. Es determinista: en q2, λ solo se aplica con z0 en el tope, y a o b solo con A o B.</p>
+<p>AP = &lt;{a,b,@}, {A,B,z0}, z0, {q0,q1,q2,q3}, q0, {q3}, δ&gt;. q0 obliga a que w ≠ λ. Es determinista: en q2, λ solo se aplica con z0 en el tope, y a o b solo con A o B.</p>
+<p align="center"><img src="../img/ap-wcwr.svg" alt="Grafo ap-wcwr"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>Az0</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>z0</td>
+<td>Bz0</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>a</td>
+<td>λ</td>
+<td>A</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>λ</td>
+<td>B</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>@</td>
+<td>λ</td>
+<td>λ</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>a</td>
+<td>A</td>
+<td>λ</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>b</td>
+<td>B</td>
+<td>λ</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>q3 *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {q3} · modo T · determinista</em></p>
 </details>
 
 ## De CFG a AP (construcción de la cátedra)
@@ -107,6 +290,20 @@ q0 obliga a que w ≠ λ. Es determinista: en q2, λ solo se aplica con z0 en el
 
 **Ejemplo.** S ::= aSb | ab:
 q0 –λ,λ/S→ q1; en q1: λ,S/aSb · λ,S/ab · a,a/λ · b,b/λ; q1 –λ,z0/λ→ q2.
+
+<p align="center"><img src="../img/ap-cfg-ejemplo.svg" alt="Grafo ap-cfg-ejemplo"></p>
+
+| Estado | Lee | Tope | Apila | Va a |
+|---|---|---|---|---|
+| → q0 | λ | λ | S | q1 |
+| q1 | λ | S | aSb | q1 |
+| q1 | λ | S | ab | q1 |
+| q1 | a | a | λ | q1 |
+| q1 | b | b | λ | q1 |
+| q1 | λ | z0 | λ | q2 \* |
+
+F = {q2} · modo T
+
 Traza de aabb: (q0, aabb, z0) ⊢ (q1, aabb, Sz0) ⊢ (q1, aabb, aSbz0) ⊢ (q1, abb, Sbz0) ⊢ (q1, abb, abbz0) ⊢ (q1, bb, bbz0) ⊢ (q1, b, bz0) ⊢ (q1, λ, z0) ⊢ (q2, λ, λ) ✓.
 El AP es **no determinista**: con S en el tope hay dos expansiones, y "adivina" la correcta. Por eso, para un analizador sintáctico real se necesitan gramáticas especiales (U4).
 
@@ -145,8 +342,85 @@ Diseñá un AP para L = {aⁿbᵐaᵐbⁿ / n, m > 0} e indicá si es determinis
 <details>
 <summary>Respuesta - E1</summary>
 <p>Apilar A por cada a, B por cada b; desapilar B por cada a del segundo bloque y A por cada b final.
-δ(q0,a,z0) = (q1,Az0) · δ(q1,a,A) = (q1,AA) · δ(q1,b,A) = (q2,BA) · δ(q2,b,B) = (q2,BB) · δ(q2,a,B) = (q3,λ) · δ(q3,a,B) = (q3,λ) · δ(q3,b,A) = (q4,λ) · δ(q4,b,A) = (q4,λ) · δ(q4,λ,z0) = (f,z0). F = {f}.
 <strong>Determinista</strong>: en cada (estado, tope) hay una sola opción. La λ de q4 solo se aplica con z0, y la b solo con A.</p>
+<p align="center"><img src="../img/ap-e1.svg" alt="Grafo ap-e1"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>Az0</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>a</td>
+<td>A</td>
+<td>AA</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>A</td>
+<td>BA</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>b</td>
+<td>B</td>
+<td>BB</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>a</td>
+<td>B</td>
+<td>λ</td>
+<td>q3</td>
+</tr>
+<tr>
+<td>q3</td>
+<td>a</td>
+<td>B</td>
+<td>λ</td>
+<td>q3</td>
+</tr>
+<tr>
+<td>q3</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q4</td>
+</tr>
+<tr>
+<td>q4</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q4</td>
+</tr>
+<tr>
+<td>q4</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {f} · modo T · determinista</em></p>
 </details>
 
 ### E2
@@ -161,6 +435,19 @@ Hacé la traza del AP del patrón 1 (aⁿbⁿ) para "abab". ¿Dónde se traba?
 ### E3
 
 Indicá qué lenguaje reconoce el AP: 1 –λ,λ/#→ 2; 2 –0,λ/a→ 2; 2 –1,a/λ→ 3; 3 –1,λ/λ→ 4; 4 –1,a/λ→ 3; 4 –λ,#/λ→ 5 (final). Reconocé 001111, 00011, 011, 110, λ. *(P3 Ej. 3)*
+
+<p align="center"><img src="../img/ap-e3.svg" alt="Grafo ap-e3"></p>
+
+| Estado | Lee | Tope | Apila | Va a |
+|---|---|---|---|---|
+| → 1 | λ | λ | # | 2 |
+| 2 | 0 | λ | a | 2 |
+| 2 | 1 | a | λ | 3 |
+| 3 | 1 | λ | λ | 4 |
+| 4 | 1 | a | λ | 3 |
+| 4 | λ | # | λ | 5 \* |
+
+F = {5} · modo T
 
 <details>
 <summary>Respuesta - E3</summary>
@@ -181,8 +468,78 @@ Construí el AP de la cátedra para S ::= aSa | bSb | c y hacé la traza de abcb
 
 <details>
 <summary>Respuesta - E4</summary>
-<p>q0 –λ,λ/S→ q1; en q1: λ,S/aSa · λ,S/bSb · λ,S/c · a,a/λ · b,b/λ · c,c/λ; q1 –λ,z0/λ→ q2.
-(q0,abcba,z0) ⊢ (q1,abcba,Sz0) ⊢ (q1,abcba,aSaz0) ⊢ (q1,bcba,Saz0) ⊢ (q1,bcba,bSbaz0) ⊢ (q1,cba,Sbaz0) ⊢ (q1,cba,cbaz0) ⊢ (q1,ba,baz0) ⊢ (q1,a,az0) ⊢ (q1,λ,z0) ⊢ (q2,λ,λ) ✓</p>
+<p align="center"><img src="../img/ap-e4.svg" alt="Grafo ap-e4"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>λ</td>
+<td>λ</td>
+<td>S</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>λ</td>
+<td>S</td>
+<td>aSa</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>λ</td>
+<td>S</td>
+<td>bSb</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>λ</td>
+<td>S</td>
+<td>c</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>a</td>
+<td>a</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>b</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>c</td>
+<td>c</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>λ</td>
+<td>z0</td>
+<td>λ</td>
+<td>q2 *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {q2} · modo T</em></p>
+<p>(q0,abcba,z0) ⊢ (q1,abcba,Sz0) ⊢ (q1,abcba,aSaz0) ⊢ (q1,bcba,Saz0) ⊢ (q1,bcba,bSbaz0) ⊢ (q1,cba,Sbaz0) ⊢ (q1,cba,cbaz0) ⊢ (q1,ba,baz0) ⊢ (q1,a,az0) ⊢ (q1,λ,z0) ⊢ (q2,λ,λ) ✓</p>
 </details>
 
 ### E5

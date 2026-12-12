@@ -60,6 +60,10 @@ Agrega al final un 0 si la cantidad de 1 es par y un 1 si es impar. q0 = "llevo 
 
 F = {qf} · 3 estados (con qf) · □ = blanco
 
+**Cómo leer los grafos de MT:** el arco **x / y, M** significa "leo x, escribo y y me muevo M". Si el símbolo no cambia se abrevia **x / M**, y varios símbolos separados por coma comparten la misma acción.
+
+<p align="center"><img src="../img/mt-paridad.svg" alt="Grafo mt-paridad"></p>
+
 DI para 101:
 
 ```
@@ -72,6 +76,14 @@ DI para 101:
 4 movimientos · estado final: qf (acepta)
 
 > ✏️ **Probalo.** 📘 Jurado Ej. 7.1 (complemento binario): δ(q0, 0) = (q0, 1, R), δ(q0, 1) = (q0, 0, R), δ(q0, □) = (q1, □, L), F = {q1}. ¿Qué queda en la cinta con 0110? Escribí las DI.
+
+<p align="center"><img src="../img/mt-complemento.svg" alt="Grafo mt-complemento"></p>
+
+| δ | 0 | 1 | □ |
+|---|---|---|---|
+| → q0 | q0, 1, R | q0, 0, R | q1, □, L |
+
+F = {q1} · □ = blanco
 
 <details>
 <summary>Respuesta</summary>
@@ -90,6 +102,8 @@ Ejemplo, palabras sobre {a, b} **sin aaa** (P2 Ej. 11a):
 | q2 |  | q0, b, R | qf, □, H |
 
 F = {qf} · 4 estados (con qf) · □ = blanco
+
+<p align="center"><img src="../img/mt-noaaa.svg" alt="Grafo mt-noaaa"></p>
 
 ## Técnicas de construcción
 
@@ -121,6 +135,8 @@ Idea: (1) q0–q3 verifican el formato a⁺b⁺c⁺ (un AF que avanza); (2) q4 v
 | q10 |  |  |  | q10, a, L | q10, b, L | q10, c, L | qf, □, R |
 
 F = {qf} · 12 estados (con qf) · □ = blanco
+
+<p align="center"><img src="../img/mt-anbncn.svg" alt="Grafo mt-anbncn"></p>
 
 > ✏️ **Probalo.** ¿Qué pasa con aabbc? ¿En qué estado se traba?
 
@@ -202,4 +218,30 @@ Diseñá una MT que reemplace cada a por b y cada b por a en una cadena sobre {a
 <p>q0: a → (q0, b, R); b → (q0, a, R); □ → (q1, □, L).
 q1: a, b → (q1, =, L); □ → (qf, □, R).
 Es como el complemento binario de Jurado, más una pasada de vuelta.</p>
+<p align="center"><img src="../img/mt-e3.svg" alt="Grafo mt-e3"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>a</th>
+<th>b</th>
+<th>□</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>q0, b, R</td>
+<td>q0, a, R</td>
+<td>q1, □, L</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>q1, a, L</td>
+<td>q1, b, L</td>
+<td>qf, □, R</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {qf} · □ = blanco</em></p>
 </details>

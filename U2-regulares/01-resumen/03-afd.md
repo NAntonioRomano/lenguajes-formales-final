@@ -51,15 +51,7 @@ Jurado §4.3 muestra el mismo AFD de las dos maneras. A = {a, b}, Q = {p, q, r},
 
 → marca el inicial (hay uno solo) y \* los de aceptación (puede haber varios).
 
-```mermaid
-flowchart LR
-  inicio([inicio]) --> p((p))
-  p -- a --> q(((q)))
-  q -- a --> q
-  p -- b --> r((r))
-  q -- b --> r
-  r -- a,b --> r
-```
+<p align="center"><img src="../img/afd-amas.svg" alt="Grafo afd-amas"></p>
 
 Acepta **a⁺**: las cadenas no vacías formadas solo por a's. Cualquier b lleva a r, de donde no se sale.
 
@@ -75,9 +67,12 @@ Para completar un AFD se agrega un **estado sumidero** (estado de error, "trampa
 
 > ✏️ **Probalo.** AFD parcial sobre {a, b}: q0 –a→ q1, q1 –b→ q0, F = {q0}. ¿Qué lenguaje acepta? Completalo.
 
+<p align="center"><img src="../img/afd-ab-parcial.svg" alt="Grafo afd-ab-parcial"></p>
+
 <details>
 <summary>Respuesta</summary>
 <p>Acepta (ab)*. Para completarlo se agrega el sumidero s con q0 –b→ s, q1 –a→ s y s –a,b→ s. El lenguaje no cambia.</p>
+<p align="center"><img src="../img/afd-ab-completo.svg" alt="Grafo afd-ab-completo"></p>
 <table>
 <thead>
 <tr>
@@ -121,6 +116,15 @@ Jurado define un **autómata conexo** como uno en el que todos los estados son a
 
 > ✏️ **Probalo.** AFD con Q = {0,1,2,3}, q0 = 0, F = {1}: δ(0,a) = 1, δ(1,a) = 1, δ(0,b) = 2, δ(2,a) = 2, δ(3,a) = 1. ¿Cuáles estados son inalcanzables y cuáles muertos?
 
+<p align="center"><img src="../img/afd-inal.svg" alt="Grafo afd-inal"></p>
+
+| δ | a | b |
+|---|---|---|
+| → 0 | 1 | 2 |
+| \* 1 | 1 |  |
+| 2 | 2 |  |
+| 3 | 1 |  |
+
 <details>
 <summary>Respuesta</summary>
 <p><strong>Inalcanzable: 3</strong> (nadie llega a 3). <strong>Muerto: 2</strong> (se llega con b, pero desde 2 solo se va a 2, que no es final). Ninguno de los dos participa en las cadenas aceptadas, que son a⁺.</p>
@@ -143,6 +147,8 @@ Diseñar un AFD es decidir **qué hay que recordar** de lo leído. Cada estado e
 | \* q2 | q3 | q0 |
 | q3 | q3 | q3 |
 
+<p align="center"><img src="../img/afd-noaaa.svg" alt="Grafo afd-noaaa"></p>
+
 La b "resetea" el conteo. Chequeo: aabaa termina en q2 (aceptada); baaab llega a q3 (rechazada).
 
 **Técnica 3: combinar condiciones (autómata producto).** Si hay que cumplir dos condiciones independientes, los estados son **pares** (estado de la cond. 1, estado de la cond. 2). Esta es la construcción de la intersección (U2.7).
@@ -156,6 +162,8 @@ La b "resetea" el conteo. Chequeo: aabaa termina en q2 (aceptada); baaab llega a
 | 10 | 00 | 11 |
 | 11 | 01 | 10 |
 
+<p align="center"><img src="../img/afd-pares.svg" alt="Grafo afd-pares"></p>
+
 > ⚠️ En P2 Ej. 11d la condición es |w|ₐ = 2n y |w|_b = 2m con **n, m ∈ ℕ = {1, 2, …}**: hacen falta **al menos 2 a's y al menos 2 b's**. Cambia el AFD (hay que distinguir "0 a's" de "2 o más pares"). Leé siempre las cotas.
 
 **Técnica 4: aritmética con restos.** Para "número binario divisible por 3", el estado es el resto r. Leer un bit c lleva a (2r + c) mod 3:
@@ -165,6 +173,8 @@ La b "resetea" el conteo. Chequeo: aabaa termina en q2 (aceptada); baaab llega a
 | → \* r0 | r0 | r1 |
 | r1 | r2 | r0 |
 | r2 | r1 | r2 |
+
+<p align="center"><img src="../img/afd-mod3.svg" alt="Grafo afd-mod3"></p>
 
 **Checklist para cerrar un diseño:**
 1. ¿Cada estado tiene una "descripción" en palabras? (P2 Ej. 8 pide justamente eso.)
@@ -203,6 +213,7 @@ La b "resetea" el conteo. Chequeo: aabaa termina en q2 (aceptada); baaab llega a
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/afd-01.svg" alt="Grafo afd-01"></p>
 <p>Chequeo: 1101 → A, A, B, C ✓. 010 → B, C, B ✗ ✓.</p>
 </details>
 
@@ -239,6 +250,38 @@ Dado el AF de la Práctica 2 (Ej. 8), con estados q0 (inicial y final), q1, q2, 
 <li>q3: impar de 0's, impar de 1's.
 Acepta las cadenas con <strong>cantidad par de 0's y par de 1's</strong> (incluida λ).</li>
 </ul>
+<p align="center"><img src="../img/afd-paridad01.svg" alt="Grafo afd-paridad01"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>0</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ * q0</td>
+<td>q2</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>q0</td>
+<td>q3</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>q3</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q3</td>
+<td>q1</td>
+<td>q2</td>
+</tr>
+</tbody>
+</table>
 </details>
 
 ### E2
@@ -278,6 +321,7 @@ AFD completamente especificado para las cadenas sobre {a, b} con **exactamente d
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/afd-dosb.svg" alt="Grafo afd-dosb"></p>
 <p>s_k = &quot;leí k b's&quot;, y s3 = &quot;más de dos&quot; (sumidero). Chequeo: abab → s2 ✓. bbb → s3 ✗ ✓.</p>
 </details>
 
@@ -291,6 +335,84 @@ AFD sobre {a, b} para las palabras de cinco símbolos que contienen **como míni
 Transiciones: (ℓ, k) –a→ (ℓ+1, min(k+1, 2)) y (ℓ, k) –b→ (ℓ+1, k), para ℓ &lt; 5; (5, k) –a,b→ sumidero.
 Se pueden podar los estados inalcanzables y los que ya no llegan a (5, 2). Por ejemplo, (4, 0) no puede llegar a 2 a's con un solo símbolo más, así que es equivalente al sumidero (U2.5).
 Chequeo: aabbb → (5,2) ✓. abbbb → (5,1) ✗ ✓. aaaaaa → sumidero ✗ ✓.</p>
+<p>Ya podado: (ℓ,k) se escribe &quot;ℓ,k&quot; y sum es el sumidero, que absorbe (4,0), (5,0), (5,1) y la longitud &gt; 5. Son 12 estados útiles + sumidero = 13.</p>
+<p align="center"><img src="../img/afd-e3-cinco.svg" alt="Grafo afd-e3-cinco"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ 0,0</td>
+<td>1,1</td>
+<td>1,0</td>
+</tr>
+<tr>
+<td>1,1</td>
+<td>2,2</td>
+<td>2,1</td>
+</tr>
+<tr>
+<td>1,0</td>
+<td>2,1</td>
+<td>2,0</td>
+</tr>
+<tr>
+<td>2,1</td>
+<td>3,2</td>
+<td>3,1</td>
+</tr>
+<tr>
+<td>2,0</td>
+<td>3,1</td>
+<td>3,0</td>
+</tr>
+<tr>
+<td>2,2</td>
+<td>3,2</td>
+<td>3,2</td>
+</tr>
+<tr>
+<td>3,1</td>
+<td>4,2</td>
+<td>4,1</td>
+</tr>
+<tr>
+<td>3,0</td>
+<td>4,1</td>
+<td>sum</td>
+</tr>
+<tr>
+<td>3,2</td>
+<td>4,2</td>
+<td>4,2</td>
+</tr>
+<tr>
+<td>4,1</td>
+<td>5,2</td>
+<td>sum</td>
+</tr>
+<tr>
+<td>sum</td>
+<td>sum</td>
+<td>sum</td>
+</tr>
+<tr>
+<td>4,2</td>
+<td>5,2</td>
+<td>5,2</td>
+</tr>
+<tr>
+<td>* 5,2</td>
+<td>sum</td>
+<td>sum</td>
+</tr>
+</tbody>
+</table>
 </details>
 
 ### E4
@@ -300,6 +422,7 @@ V o F, justificando: "Si un AFD no tiene estados inalcanzables, entonces todos s
 <details>
 <summary>Respuesta - E4</summary>
 <p><strong>Falso.</strong> Puede tener estados <strong>muertos</strong>. El AFD completo de a⁺ (p –a→ q, p –b→ r, q –a→ q, q –b→ r, r –a,b→ r) no tiene inalcanzables, pero r no participa en ninguna cadena aceptada.</p>
+<p align="center"><img src="../img/afd-amas.svg" alt="Grafo afd-amas"></p>
 </details>
 
 ### E5
@@ -309,6 +432,7 @@ AFD que acepte los números binarios (palabras sobre {0, 1}, se admiten ceros a 
 <details>
 <summary>Respuesta - E5</summary>
 <p>Estados = resto módulo 3. δ(r, c) = (2r + c) mod 3. Inicial y final: r0.</p>
+<p align="center"><img src="../img/afd-mod3.svg" alt="Grafo afd-mod3"></p>
 <table>
 <thead>
 <tr>
@@ -347,4 +471,5 @@ V o F, justificando: "Si un AF no contiene bucles, el lenguaje que reconoce es f
 <details>
 <summary>Respuesta - E6</summary>
 <p><strong>Falso.</strong> Un <strong>bucle</strong> es una transición de un estado a sí mismo. Un AF puede no tener bucles y sí tener <strong>ciclos</strong> entre varios estados (q0 –a→ q1 –b→ q0), y con eso el lenguaje es infinito: (ab)* en este caso. Lo correcto: L(M) es infinito ⇔ existe un ciclo en algún camino de q0 a un estado final.</p>
+<p align="center"><img src="../img/afd-ab-parcial.svg" alt="Grafo afd-ab-parcial"></p>
 </details>

@@ -48,6 +48,8 @@ F = F1 × F2      (para la unión: F = (F1 × Q2) ∪ (Q1 × F2))
 | (I,x) | (P,x) | (I,y) |
 | (I,y) | (P,x) | (I,y) |
 
+<p align="center"><img src="../img/lr-prod.svg" alt="Grafo lr-prod"></p>
+
 Final: (P, y), con cantidad par de a's y terminada en b. Cambiando solo el conjunto F del mismo producto se obtienen la unión ((P,·) o (·,y)), la diferencia L1 − L2 = (P, x), etc.
 
 > ✏️ **Probalo.** Con el mismo producto, ¿cuál es el conjunto de finales para L2 − L1?
@@ -153,6 +155,133 @@ a) L1 ∩ L2 = L2 = 0*(11)⁺: AFD p –0→ p, p –1→ q, q –1→ r, r –1
 b) L1 ∪ L2 = L1 = 0*1*: AFD s –0→ s, s –1→ t, t –1→ t, F = {s, t}.
 c) L2·L1 = 0*(11)⁺0*1*: AFND concatenando con λ del final de L2 al inicial de L1, o directo: AFND p –0→ p, p –1→ q, q –1→ r, r –1→ q, r –λ→ s, s –0→ s, s –1→ t, t –1→ t, F = {s, t}.
 d) L2⁺ = (0*(11)⁺)⁺: λ desde r de vuelta a p, F = {r}. Equivale a 0*(11)⁺(0*(11)⁺)*: bloques de 0's y de pares de 1's, terminando en un bloque par de 1's.</p>
+<p><strong>a)</strong></p>
+<p align="center"><img src="../img/lr-e1a.svg" alt="Grafo lr-e1a"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>0</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ p</td>
+<td>p</td>
+<td>q</td>
+</tr>
+<tr>
+<td>q</td>
+<td></td>
+<td>r</td>
+</tr>
+<tr>
+<td>* r</td>
+<td></td>
+<td>q</td>
+</tr>
+</tbody>
+</table>
+<p><strong>b)</strong></p>
+<p align="center"><img src="../img/lr-e1b.svg" alt="Grafo lr-e1b"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>0</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ * s</td>
+<td>s</td>
+<td>t</td>
+</tr>
+<tr>
+<td>* t</td>
+<td></td>
+<td>t</td>
+</tr>
+</tbody>
+</table>
+<p><strong>c)</strong></p>
+<p align="center"><img src="../img/lr-e1c.svg" alt="Grafo lr-e1c"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>0</th>
+<th>1</th>
+<th>λ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ p</td>
+<td>{p}</td>
+<td>{q}</td>
+<td></td>
+</tr>
+<tr>
+<td>q</td>
+<td></td>
+<td>{r}</td>
+<td></td>
+</tr>
+<tr>
+<td>r</td>
+<td></td>
+<td>{q}</td>
+<td>{s}</td>
+</tr>
+<tr>
+<td>* s</td>
+<td>{s}</td>
+<td>{t}</td>
+<td></td>
+</tr>
+<tr>
+<td>* t</td>
+<td></td>
+<td>{t}</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>d)</strong></p>
+<p align="center"><img src="../img/lr-e1d.svg" alt="Grafo lr-e1d"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>0</th>
+<th>1</th>
+<th>λ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ p</td>
+<td>{p}</td>
+<td>{q}</td>
+<td></td>
+</tr>
+<tr>
+<td>q</td>
+<td></td>
+<td>{r}</td>
+<td></td>
+</tr>
+<tr>
+<td>* r</td>
+<td></td>
+<td>{q}</td>
+<td>{p}</td>
+</tr>
+</tbody>
+</table>
 </details>
 
 ### E2
@@ -231,6 +360,7 @@ Estados: 0 = inicial (λ leída), y después (paridad, estado bb). Se rechaza to
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-e4.svg" alt="Grafo lr-e4"></p>
 <p>Finales: (P, n) y (P, b1), con paridad par, al menos un símbolo y sin bb. El estado 0 no es final porque λ ∉ L1.
 Chequeo: c ✓ (P,n). aa ✓. abb ✗ (X). a ✗ (I,n). λ ✗.
 <strong>Es tipo 3</strong> (regular): lo reconoce un AFD.</p>
@@ -253,4 +383,32 @@ Dado el AFD de a⁺ (p –a→ q, q –a→ q, p –b→ r, q –b→ r, r –a,
 <summary>Respuesta - E6</summary>
 <p>Complemento (AFD completo): mismas transiciones, F' = {p, r}. Acepta λ (p) y toda cadena con alguna b (r): exactamente {a,b}* − a⁺ ✓.
 Sin r (AFD incompleto: p –a→ q, q –a→ q, F = {q}), intercambiando quedaría F' = {p}. Aceptaría solo λ y <strong>perdería</strong> todas las cadenas con b, que deberían estar en el complemento. Por eso hay que completar antes.</p>
+<p><strong>Complemento</strong> (F' = {p, r}):</p>
+<p align="center"><img src="../img/lr-e6-comp.svg" alt="Grafo lr-e6-comp"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ * p</td>
+<td>q</td>
+<td>r</td>
+</tr>
+<tr>
+<td>q</td>
+<td>q</td>
+<td>r</td>
+</tr>
+<tr>
+<td>* r</td>
+<td>r</td>
+<td>r</td>
+</tr>
+</tbody>
+</table>
 </details>
