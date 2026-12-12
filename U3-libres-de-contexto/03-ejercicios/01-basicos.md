@@ -65,6 +65,49 @@ c) S ::= aSb | Sb | λ. Se puede escribir sin ambigüedad: S ::= aSb | B, B ::= 
 <details>
 <summary>Solución - Ejercicio 1.4</summary>
 <p><strong>No.</strong> En el estado q con A en el tope están definidas δ(q, λ, A) <strong>y</strong> δ(q, a, A) (y δ(q, b, A)): el AP puede elegir entre moverse sin leer o leer.</p>
+<p align="center"><img src="../img/ej3-b14.svg" alt="Grafo ej3-b14"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q</td>
+<td>a</td>
+<td>z0</td>
+<td>Az0</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>a</td>
+<td>A</td>
+<td>AA</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>p</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>λ</td>
+<td>A</td>
+<td>A</td>
+<td>r</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {∅} · modo T</em></p>
 </details>
 
 ---

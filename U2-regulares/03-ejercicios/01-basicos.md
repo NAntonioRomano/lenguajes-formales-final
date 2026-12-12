@@ -10,6 +10,15 @@
 
 AFD sobre {0,1}: q0 –0→ q0, q0 –1→ q1, q1 –0→ q2, q1 –1→ q0, q2 –0→ q1, q2 –1→ q2, F = {q0}. Calculá δ\*(q0, 1101) y δ\*(q0, 110). ¿Qué lenguaje reconoce?
 
+<p align="center"><img src="../img/ej2-b11.svg" alt="Grafo ej2-b11"></p>
+
+| δ | 0 | 1 |
+|---|---|---|
+| → \* q0 | q0 | q1 |
+| q1 | q2 | q0 |
+| q2 | q1 | q2 |
+
+
 <details>
 <summary>Pista</summary>
 <p>Mirá la transición como &quot;resto&quot;: δ(r, c) = (2r + c) mod 3.</p>
@@ -33,6 +42,33 @@ Completá el AFD (A = {a, b}): p –a→ q, q –b→ p, F = {p}. ¿Cambia el le
 <details>
 <summary>Solución - Ejercicio 1.2</summary>
 <p>Se agrega el sumidero s: p –b→ s, q –a→ s, s –a,b→ s. <strong>No cambia el lenguaje</strong>: (ab)*.</p>
+<p align="center"><img src="../img/ej2-b12.svg" alt="Grafo ej2-b12"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ * p</td>
+<td>q</td>
+<td>s</td>
+</tr>
+<tr>
+<td>q</td>
+<td>s</td>
+<td>p</td>
+</tr>
+<tr>
+<td>s</td>
+<td>s</td>
+<td>s</td>
+</tr>
+</tbody>
+</table>
 </details>
 
 ---
@@ -71,6 +107,7 @@ Dibujá (en tabla) el AF de la GR S ::= aS | bA, A ::= bA | a. ¿Es AFD?
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-01-l48.svg" alt="Grafo"></p>
 <p><strong>Es determinista</strong> (a lo sumo un destino por símbolo); le falta el sumidero para ser completo. L = a*b⁺a.</p>
 </details>
 

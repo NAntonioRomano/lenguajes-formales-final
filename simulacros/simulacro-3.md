@@ -117,6 +117,7 @@ Y ::= b b Y c | λ       (b²ʳcʳ, r ≥ 0)
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/sim3-c5.svg" alt="Grafo sim3-c5"></p>
 <p>Es <strong>determinista</strong>: en t solo hay transiciones λ (con topes distintos) y ninguna compite con una lectura. Con un número <strong>impar</strong> de b sobrantes, q5 queda con Y en el tope y no tiene transición con c, así que rechaza.
 Chequeo: ab ✓ (r = 0); abbbc ✓ (p = 1, r = 1, q = 3); aabbbbc ✓; abbc ✗ (q = 2 ≠ 3); abbbcc ✗.
 ✅ APD y gramática verificados por fuerza bruta sobre todas las cadenas de hasta 10 símbolos.</p>

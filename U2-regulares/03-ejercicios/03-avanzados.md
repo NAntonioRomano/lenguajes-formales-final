@@ -54,6 +54,7 @@ L = {w ∈ {0,1,%}\* / w es una secuencia de números binarios separados por un 
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-03-l21.svg" alt="Grafo"></p>
 <p>Es <strong>mínimo</strong> (5 estados con el sumidero). Observá que &quot;recién empecé el número&quot; y &quot;el número termina en 1&quot; se fusionan en A, porque desde ahí se comportan igual. Lo mismo pasa con D.
 GR: A ::= 0B | 1A, B ::= 0B | 1A | %D | λ, D ::= 0D | 1H, H ::= 0D | 1H | %A | λ.
 Chequeo: 0110%11 → A,A,A,B –%→ D,H,H ✓. 0110%100: termina en D ✗ ✓. % solo: A –%→ ∅ ✗ ✓.

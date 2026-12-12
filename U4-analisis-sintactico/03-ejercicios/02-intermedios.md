@@ -54,6 +54,7 @@ S → aSb | ab. AFD canónico, tabla LR(0) y traza de aabb.
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-02-l16.svg" alt="AFD de ítems"></p>
 <table>
 <thead>
 <tr>

@@ -121,6 +121,7 @@ B ::= b B | λ              (b*)
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/sim1-c5.svg" alt="Grafo sim1-c5"></p>
 <p>Chequeo: abc (m = n = 1) ✓; aacccc (k = 4 = 2n) ✓; aabcccc ✓ (rama 2); aabc ✗ (m ≠ 2, k ≠ 4).
 ✅ AP y gramática verificados por fuerza bruta sobre todas las cadenas de hasta 9 símbolos.</p>
 <p><strong>Qué evalúa:</strong> AP no determinista para &quot;ó&quot;, CFG por bloques · <strong>Ver:</strong> <a href="../U3-libres-de-contexto/01-resumen/02-automatas-de-pila.md">U3.2</a></p>

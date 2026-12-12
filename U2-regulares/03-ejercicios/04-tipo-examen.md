@@ -91,6 +91,7 @@ a) Construí un AFD mínimo completamente especificado. b) Dá una GR. c) Clasif
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-04-l22.svg" alt="Grafo"></p>
 <p>Es <strong>mínimo</strong>: 10 estados, verificado con particiones (cada estado tiene un &quot;futuro&quot; distinto). Ejemplos: aabb ✓ (S1b); bbaa ✓; aabbb ✗ (X, porque bbb tiene dos bb); abba ✗ (no hay aa).</p>
 <p><strong>b)</strong> GR, un VN por estado; los finales agregan λ:
 N0 ::= aN0a | bN0b · N0a ::= aS0a | bN0b · N0b ::= aN0a | bN1b · S0a ::= aS0a | bS0b · S0b ::= aS0a | bS1b · N1b ::= aN1a · N1a ::= aS1a | bN1b · S1b ::= aS1a | λ · S1a ::= aS1a | bS1b | λ
@@ -106,6 +107,16 @@ N0 ::= aN0a | bN0b · N0a ::= aS0a | bN0b · N0b ::= aN0a | bN1b · S0a ::= aS0a
 
 M = <{q0,q1,q2,q3}, {a,b}, δ, q0, {q3}> con q0 –a→ q1, q0 –λ→ q2, q1 –b→ q0, q2 –a→ q2, q2 –b→ q3, q3 –λ→ q0.
 a) AFD equivalente (mostrando clausuras). b) AFD mínimo completamente especificado. c) ER.
+
+<p align="center"><img src="../img/ej2-x42q.svg" alt="Grafo ej2-x42q"></p>
+
+| δ | a | b | λ |
+|---|---|---|---|
+| → q0 | {q1} |  | {q2} |
+| q1 |  | {q0} |  |
+| q2 | {q2} | {q3} |  |
+| \* q3 |  |  | {q0} |
+
 
 <details>
 <summary>Solución - Ejercicio 4.2</summary>
@@ -149,6 +160,28 @@ a) AFD equivalente (mostrando clausuras). b) AFD mínimo completamente especific
 <p>Ya está completo (no aparece ∅).</p>
 <p><strong>b)</strong> Π₀ = {{D2}, {D0, D1, D3}}. En el bloque no final, con a todos van a {D1, D3} (no finales) y con b todos van a D2. <strong>No se parte.</strong>
 AFD mínimo: <strong>A = [D0D1D3]</strong> (inicial), <strong>B = [D2]</strong> (final). A –a→ A, A –b→ B, B –a→ A, B –b→ B.</p>
+<p align="center"><img src="../img/ej2-x42.svg" alt="Grafo ej2-x42"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ A = [D0D1D3]</td>
+<td>A = [D0D1D3]</td>
+<td>B = [D2]</td>
+</tr>
+<tr>
+<td>* B = [D2]</td>
+<td>A = [D0D1D3]</td>
+<td>B = [D2]</td>
+</tr>
+</tbody>
+</table>
 <p><strong>c)</strong> <strong>(a|b)*b</strong>: las cadenas que terminan en b. El AFND &quot;parecía&quot; complicado, pero la minimización muestra que solo importa el último símbolo.</p>
 <p><strong>Moraleja:</strong> si el AFD mínimo es mucho más chico, conviene ver qué recuerda cada bloque para encontrar la ER sin ecuaciones.</p>
 </details>
@@ -224,6 +257,7 @@ b) ¿Es equivalente al AFD de (0|1)\*00?
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-04-l191.svg" alt="Grafo"></p>
 <p>z = leí exactamente &quot;0&quot; (es el número 0, que es múltiplo de 4).
 Minimización: Π₀ = {{z, c2}, {s, x, c1}}. z y c2 tienen las mismas transiciones (0 → c2, 1 → x), así que <strong>z ≡ c2</strong>. En el bloque no final: con 0, s → z y c1 → c2 (finales) pero x → c1 (no final), así que x se separa. s y c1 tienen las mismas transiciones a bloques, así que <strong>s ≡ c1</strong>. Es estable.</p>
 <table>
@@ -256,6 +290,7 @@ Minimización: Π₀ = {{z, c2}, {s, x, c1}}. z y c2 tienen las mismas transicio
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-04-l229.svg" alt="Grafo"></p>
 <p><strong>3 estados</strong> (verificado). Es contraintuitivo que &quot;vacío&quot; ≡ &quot;termina en un 0&quot;, pero desde los dos falta exactamente un 0 para aceptar. L = 0 | (0|1)*00.</p>
 <p>b) <strong>No.</strong> &quot;0&quot; ∈ L pero 0 ∉ (0|1)*00. Con el método de la unión: en el AFD de (0|1)*00 el inicial con 0 va a un estado no final, y en el nuestro a Z (final). Se distinguen por la cadena 0.</p>
 </details>

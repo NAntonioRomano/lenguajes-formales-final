@@ -84,6 +84,7 @@ c) <strong>Ninguno</strong>: no hay ítems completos.</p>
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-02-l16.svg" alt="AFD de ítems"></p>
 <table>
 <thead>
 <tr>
@@ -433,6 +434,7 @@ Traza: se <strong>apilan todos</strong> los &quot;id ,&quot; y recién al final 
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-04-l18.svg" alt="AFD de ítems"></p>
 <p>Tabla LR(0):</p>
 <table>
 <thead>
@@ -834,6 +836,7 @@ Para comparar, la traza de taaabbt (que sí pertenece a L) termina en <strong>Ac
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-04-l443.svg" alt="AFD de ítems"></p>
 <p>Tabla LR(0):</p>
 <table>
 <thead>
@@ -1661,6 +1664,7 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-05-l588.svg" alt="AFD de ítems"></p>
 <p>La tabla que sale de este AFD (LR(0): reduce en toda la fila) es la del enunciado:</p>
 <table>
 <thead>
@@ -1877,6 +1881,7 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-05-l832.svg" alt="AFD de ítems"></p>
 <p>Tabla LR(0) (no hay conflictos, así que <strong>es LR(0)</strong>):</p>
 <table>
 <thead>
@@ -2165,6 +2170,7 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-05-l1120.svg" alt="AFD de ítems"></p>
 <p>Tabla LR(0) (no hay conflictos, así que <strong>es LR(0)</strong>):</p>
 <table>
 <thead>
@@ -2464,6 +2470,7 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-05-l1410.svg" alt="AFD de ítems"></p>
 <table>
 <thead>
 <tr>
@@ -2643,6 +2650,7 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-05-l1589.svg" alt="AFD de ítems"></p>
 <p>LR(0):</p>
 <table>
 <thead>
@@ -2954,6 +2962,7 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-05-l1896.svg" alt="AFD de ítems"></p>
 <p>Cómo salen los lookaheads de I2: [B → Begin·D ; S end, $] tiene el punto antes de D, seguido de &quot;; S end&quot;. Entonces las producciones de D se agregan con PRIMERO(; S end $) = {;}. Después, [D → ·D ; d, ;] vuelve a agregar las de D con PRIMERO(; d ;) = {;}.
 En I5, las de S se agregan con PRIMERO(end) = {end} (desde B → Begin D ;·S end) y con PRIMERO(; s) = {;} (desde S → ·S ; s), así que el lookahead es <strong>; / end</strong>.</p>
 <p>Tabla LR(1):</p>
@@ -3300,6 +3309,7 @@ En I5, las de S se agregan con PRIMERO(end) = {end} (desde B → Begin D ;·S en
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-05-l2233.svg" alt="AFD de ítems"></p>
 <p><strong>b)</strong> Tabla SLR (sin conflictos, <strong>es SLR</strong>). No es LR(0): I2 = {E → C·, C → C·^L} y I12 tienen S/R en ^.</p>
 <table>
 <thead>
@@ -3767,6 +3777,7 @@ En I5, las de S se agregan con PRIMERO(end) = {end} (desde B → Begin D ;·S en
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-05-l2682.svg" alt="AFD de ítems"></p>
 <p><strong>b)</strong> Tabla SLR (sin conflictos):</p>
 <table>
 <thead>

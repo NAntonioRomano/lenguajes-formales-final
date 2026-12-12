@@ -250,6 +250,7 @@ S ::= aS | bS | aD, D ::= bD | λ</p>
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l217.svg" alt="Grafo"></p>
 <p>L = (a | bca)*b. Es un AFND: S con b tiene dos opciones.</p>
 <p><strong>b)</strong> Primero se pasa a forma estricta. abA se parte en S ::= aX, X ::= bA; baB se parte en S ::= bY, Y ::= aB; la redenominación S ::= B se reemplaza por S ::= aS (porque B ::= aS).</p>
 <table>
@@ -293,6 +294,7 @@ S ::= aS | bS | aD, D ::= bD | λ</p>
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l255.svg" alt="Grafo"></p>
 <p>S es final porque S ::= λ. L = <strong>(a | abb | baa)*</strong>.</p>
 </details>
 
@@ -342,6 +344,7 @@ S ::= aS | bS | aD, D ::= bD | λ</p>
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l309.svg" alt="Grafo"></p>
 <p><strong>b) b((aab*|a⁴)b)*a.</strong> AFD mínimo (∅ = sumidero):</p>
 <table>
 <thead>
@@ -384,6 +387,7 @@ S ::= aS | bS | aD, D ::= bD | λ</p>
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l346.svg" alt="Grafo"></p>
 <p>m2 = &quot;dentro del bucle&quot;; m3 = leí una a (puede ser la a final); m4 = aa; m6 = aab⁺ (la última b puede cerrar el bloque); m4 –a→ m5 = aaa, y la 4.ª a lleva a un estado que necesita la b de cierre (se comporta como m0: con b vuelve a m2).</p>
 <p><strong>c) ab(((ab)*|b³)*|a)*b.</strong> Simplificando: ((ab)*|bbb)* = (ab|bbb)*, así que la ER es ab(a | ab | bbb)*b. AFD mínimo:</p>
 <table>
@@ -432,6 +436,7 @@ S ::= aS | bS | aD, D ::= bD | λ</p>
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l389.svg" alt="Grafo"></p>
 <p><strong>d) (00|(1|01)(11|0)*10)*.</strong> El AFD mínimo tiene <strong>3 estados</strong> (todos útiles, sin sumidero):</p>
 <table>
 <thead>
@@ -459,6 +464,7 @@ S ::= aS | bS | aD, D ::= bD | λ</p>
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l436.svg" alt="Grafo"></p>
 <p>m0 = terminé un bloque completo; m1 = leí un 0 &quot;suelto&quot; (falta el segundo 0 de 00, o el 1 de 01); m2 = estoy dentro de (1|01)(11|0)*, esperando el 10 de cierre. Chequeo: 110 ✓ (m0 →1 m2 →1 m1 →0 m0); 0 ✗ (m1); 11 ✗ (m1).</p>
 </details>
 
@@ -502,6 +508,7 @@ S ::= aS | bS | aD, D ::= bD | λ</p>
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l474.svg" alt="Grafo"></p>
 <p><strong>b)</strong> Alfabeto {1}. Estados r0…r4 = longitud mod 5; r0 inicial y final; rᵢ –1→ r₍ᵢ₊₁₎ mod 5. Acepta λ (el 0 en unario). Si se quiere excluir el 0, se agrega un inicial no final.</p>
 <p><strong>c)</strong> Ver <a href="../01-resumen/03-afd.md#e3">U2.3, E3</a>: estados (longitud, a's hasta 2), final (5, 2), sumidero para longitud &gt; 5.</p>
 <p><strong>d)</strong> Para cada letra hay 3 situaciones: <strong>0</strong> (ninguna), <strong>I</strong> (impar), <strong>P</strong> (par ≥ 2). Con la letra: 0 → I → P → I. El AFD es el producto de los dos contadores (9 estados, todos necesarios), con inicial (0,0) y final (P,P).</p>
@@ -561,6 +568,7 @@ S ::= aS | bS | aD, D ::= bD | λ</p>
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l508.svg" alt="Grafo"></p>
 <p><strong>e)</strong> Interpretando ℕ = {1, 2, …} como en el inciso d): cantidad de a's múltiplo de 3 y <strong>al menos 3</strong>, sin &quot;aba&quot;. Hay que recordar el contador (0, 1, 2 y &quot;≥3 con resto 0, 1, 2&quot;) y el sufijo relevante para aba (&quot;termina en a&quot;, &quot;termina en ab&quot;, &quot;otro&quot;). El AFD mínimo tiene <strong>11 estados</strong>:</p>
 <table>
 <thead>
@@ -640,6 +648,7 @@ S ::= aS | bS | aD, D ::= bD | λ</p>
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l565.svg" alt="Grafo"></p>
 <p><strong>f)</strong> Posiciones contadas desde 1. p0, p1, p2 = posición actual mod 3 (la próxima a leer es p0 → 1.ª, p1 → 2.ª, p2 → 3.ª). Todos finales salvo el sumidero:</p>
 <table>
 <thead>
@@ -672,6 +681,7 @@ S ::= aS | bS | aD, D ::= bD | λ</p>
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l644.svg" alt="Grafo"></p>
 </details>
 
 ---
@@ -712,6 +722,33 @@ Con a: {q1,q2} → {q1,q2} (final) y {q2} → ∅ (no final), así que se separa
 Con b: {q0} → {q1} y ∅ → ∅, que están en bloques distintos. Se separan.</li>
 <li>Todos los bloques son unitarios: el AFD de subconjuntos ya era mínimo (4 estados + sumidero), y coincide con la tabla del Ej. 10a.</li>
 </ol>
+<p align="center"><img src="../img/ej2-g13.svg" alt="Grafo ej2-g13"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>{q0}</td>
+<td>{q1}</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>{q1, q2}</td>
+<td></td>
+</tr>
+<tr>
+<td>* q2</td>
+<td></td>
+<td>{q2}</td>
+</tr>
+</tbody>
+</table>
 </details>
 
 ---
@@ -816,6 +853,7 @@ Con b: {q0} → {q1} y ∅ → ∅, que están en bloques distintos. Se separan.
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l789.svg" alt="Grafo"></p>
 <p>L = <strong>(fc)*f</strong>.</p>
 </details>
 
@@ -868,6 +906,43 @@ Ya es mínimo. <strong>L = (a|b)*ca*</strong>.</p>
 <details>
 <summary>Solución - Ejercicio 16</summary>
 <p><strong>a)</strong> Clau(A) = {A,B}; Clau(F) = {F,A,B}.</p>
+<p align="center"><img src="../img/ej2-g16a.svg" alt="Grafo ej2-g16a"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>0</th>
+<th>1</th>
+<th>λ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ A</td>
+<td></td>
+<td>{B}</td>
+<td>{B}</td>
+</tr>
+<tr>
+<td>B</td>
+<td>{A, C}</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C</td>
+<td>{F}</td>
+<td>{B}</td>
+<td></td>
+</tr>
+<tr>
+<td>* F</td>
+<td></td>
+<td>{B}</td>
+<td>{A}</td>
+</tr>
+</tbody>
+</table>
 <table>
 <thead>
 <tr>
@@ -1004,6 +1079,7 @@ L = {a, aab, abb}: la rama Q1 da &quot;a&quot;, y la rama Q4 da a(a|b)b. Q7 –b
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l971.svg" alt="Grafo"></p>
 <p>Particiones: Π₀ = {{Z}, {S,A,B,∅}}; S, A, B y ∅ se separan entre sí por sus destinos. Es <strong>mínimo</strong> (5 con sumidero).</p>
 <p><strong>b)</strong> Subconjuntos:</p>
 <table>

@@ -121,6 +121,7 @@ Contraste: en los AP el no determinismo <strong>sí</strong> agrega poder.</p>
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-si-l88.svg" alt="Grafo"></p>
 <p><strong>Gramática regular</strong> (forma de la cátedra, con λ en los estados de aceptación), G = &lt;{a, b}, {E, F, O, P}, E, P&gt;:</p>
 <pre><code>E ::= aO | bF | λ
 F ::= aO | λ

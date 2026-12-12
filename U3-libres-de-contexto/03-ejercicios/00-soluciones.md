@@ -35,6 +35,49 @@ c) S ::= aSb | Sb | λ. Se puede escribir sin ambigüedad: S ::= aSb | B, B ::= 
 <details>
 <summary>Solución - Ejercicio 1.4</summary>
 <p><strong>No.</strong> En el estado q con A en el tope están definidas δ(q, λ, A) <strong>y</strong> δ(q, a, A) (y δ(q, b, A)): el AP puede elegir entre moverse sin leer o leer.</p>
+<p align="center"><img src="../img/ej3-b14.svg" alt="Grafo ej3-b14"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q</td>
+<td>a</td>
+<td>z0</td>
+<td>Az0</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>a</td>
+<td>A</td>
+<td>AA</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>p</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>λ</td>
+<td>A</td>
+<td>A</td>
+<td>r</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {∅} · modo T</em></p>
 </details>
 
 <details>
@@ -49,6 +92,84 @@ c) S ::= aSb | Sb | λ. Se puede escribir sin ambigüedad: S ::= aSb | B, B ::= 
 <p>Las a de afuera se emparejan con las c, y las de adentro con las b: <strong>S ::= aSc | B, B ::= aBb | λ</strong>.
 AP (modo T): apilar A por cada a y desapilar con cada b y cada c, respetando el orden.
 δ(q0,a,λ) = (q0,A) · δ(q0,b,A) = (q1,λ) · δ(q1,b,A) = (q1,λ) · δ(q0,c,A) = (q2,λ) · δ(q1,c,A) = (q2,λ) · δ(q2,c,A) = (q2,λ) · δ(qᵢ,λ,z0) = (f,z0) para i = 0, 1, 2. F = {f}.</p>
+<p align="center"><img src="../img/ej3-i21.svg" alt="Grafo ej3-i21"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>λ</td>
+<td>A</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>c</td>
+<td>A</td>
+<td>λ</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>c</td>
+<td>A</td>
+<td>λ</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>c</td>
+<td>A</td>
+<td>λ</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {f} · modo T</em></p>
 </details>
 
 <details>
@@ -59,7 +180,78 @@ AP (modo T): apilar A por cada a y desapilar con cada b y cada c, respetando el 
 <li>centro impar: δ(q0, a, λ) = (q1, λ) y δ(q0, b, λ) = (q1, λ), saltando el símbolo central</li>
 </ul>
 <p>δ(q0,a,λ) = (q0,A), δ(q0,b,λ) = (q0,B); δ(q1,a,A) = (q1,λ), δ(q1,b,B) = (q1,λ); δ(q1,λ,z0) = (f,z0).
-CFG: S ::= aSa | bSb | a | b | λ.</p>
+CFG: S ::=
+<p align="center"><img src="../img/ej3-i22.svg" alt="Grafo ej3-i22"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>λ</td>
+<td>λ</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>λ</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>λ</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>λ</td>
+<td>A</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>λ</td>
+<td>B</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>a</td>
+<td>A</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>B</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {f} · modo T</em></p> aSa | bSb | a | b | λ.</p>
 </details>
 
 <details>
@@ -82,6 +274,77 @@ Ojo: con la recursión por izquierda (E ::= E + T), el AP podría expandir E →
 <p>CFG: cada a aporta una o dos b: <strong>S ::= aSb | aSbb | λ</strong>.
 AP (no determinista): apilar A por cada a; por cada A, consumir <strong>una o dos</strong> b.
 δ(q0,a,λ) = (q0,A); δ(q0,b,A) = (q1,λ) y δ(q0,b,A) = (q2,λ); δ(q1,b,A) = (q1,λ) y δ(q1,b,A) = (q2,λ); δ(q2,b,λ) = (q1,λ) (segunda b del par, sin desapilar); δ(q0,λ,z0) = δ(q1,λ,z0) = (f,z0).</p>
+<p align="center"><img src="../img/ej3-a31.svg" alt="Grafo ej3-a31"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>λ</td>
+<td>A</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>b</td>
+<td>λ</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {f} · modo T</em></p>
 </details>
 
 <details>
@@ -90,6 +353,84 @@ AP (no determinista): apilar A por cada a; por cada A, consumir <strong>una o do
 δ(q,a,z0) = (q,Az0) · δ(q,a,A) = (q,AA) · δ(q,a,B) = (q,λ)
 δ(q,b,z0) = (q,BBz0) · δ(q,b,B) = (q,BBB) · δ(q,b,A) = (r,λ) · δ(r,λ,A) = (q,λ) · δ(r,λ,z0) = (q,Bz0)
 δ(q,λ,z0) = (f,z0), F = {f}.</p>
+<p align="center"><img src="../img/ej3-a32.svg" alt="Grafo ej3-a32"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q</td>
+<td>a</td>
+<td>z0</td>
+<td>Az0</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>a</td>
+<td>A</td>
+<td>AA</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>a</td>
+<td>B</td>
+<td>λ</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>b</td>
+<td>z0</td>
+<td>BBz0</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>b</td>
+<td>B</td>
+<td>BBB</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>r</td>
+</tr>
+<tr>
+<td>r</td>
+<td>λ</td>
+<td>A</td>
+<td>λ</td>
+<td>q</td>
+</tr>
+<tr>
+<td>r</td>
+<td>λ</td>
+<td>z0</td>
+<td>Bz0</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {f} · modo T</em></p>
 <p><strong>¿Por qué no modo N?</strong> En el estado intermedio r la pila puede quedar con z0 (por ejemplo, &quot;ab&quot; después de sacar una A), y en modo N de la cátedra <strong>cualquier estado</strong> con la pila en z0 acepta: aceptaría &quot;ab&quot;, que no está en L. Por eso, si hay estados intermedios, conviene el modo T.</p>
 <p>CFG: <strong>S ::= aSaSbS | aSbSaS | bSaSaS | λ</strong> (las tres posiciones relativas de la b respecto de sus dos a; verificada por fuerza bruta hasta longitud 9).</p>
 </details>
@@ -128,6 +469,35 @@ AP (no determinista): apilar A por cada a; por cada A, consumir <strong>una o do
 </ul>
 <p>Ejemplo: para a*b, δ(q0,a,z0) = (q0,z0), δ(q0,b,z0) = (q1,z0), F = {q1}.
 Matiz: un AP que reconoce un tipo 3 <strong>puede</strong> usar la pila, pero siempre existe uno equivalente que no la usa.</p>
+<p align="center"><img src="../img/ej3-x42.svg" alt="Grafo ej3-x42"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>z0</td>
+<td>z0</td>
+<td>q1 *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {q1} · modo T</em></p>
 </details>
 
 <details>
@@ -201,6 +571,7 @@ F ::= dF | d
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej3-x43.svg" alt="Grafo ej3-x43"></p>
 <p>Verificado por fuerza bruta (AP y gramática) contra el lenguaje hasta longitud 11.
 Ejemplos: aaabcd (r = 3 = 1 + 1 + 1) ✓ por la rama 1. aaabbcd (r = 3 = 2·1 + 1) ✓ por la rama 2. aabcd ✗.</p>
 </details>
@@ -228,6 +599,77 @@ Ejemplos: aaabcd (r = 3 = 1 + 1 + 1) ✓ por la rama 1. aaabbcd (r = 3 = 2·1 + 
 <strong>APD</strong> (modo T, F = {o1, f}): apilar una X cada <strong>dos</strong> a; desapilar una X por b.
 δ(q0,a,z0) = (o1,z0) (o1 = leí exactamente una a; es final porque a ∈ L) · δ(o1,a,z0) = (e,Xz0) · δ(e,a,X) = (o,X) · δ(o,a,X) = (e,XX) · δ(o,b,X) = (p,λ) · δ(e,b,X) = (p,λ) · δ(p,b,X) = (p,λ) · δ(p,λ,z0) = (f,z0).
 Es <strong>determinista</strong>: en p, λ solo se aplica con z0 en el tope y b solo con X. Separar o1 (n = 1) de o (n impar ≥ 3) evita tener que preguntar por z0 con λ en o.</p>
+<p align="center"><img src="../img/ej3-x46.svg" alt="Grafo ej3-x46"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>z0</td>
+<td>o1 *</td>
+</tr>
+<tr>
+<td>o1</td>
+<td>a</td>
+<td>z0</td>
+<td>Xz0</td>
+<td>e</td>
+</tr>
+<tr>
+<td>e</td>
+<td>a</td>
+<td>X</td>
+<td>X</td>
+<td>o</td>
+</tr>
+<tr>
+<td>o</td>
+<td>a</td>
+<td>X</td>
+<td>XX</td>
+<td>e</td>
+</tr>
+<tr>
+<td>o</td>
+<td>b</td>
+<td>X</td>
+<td>λ</td>
+<td>p</td>
+</tr>
+<tr>
+<td>e</td>
+<td>b</td>
+<td>X</td>
+<td>λ</td>
+<td>p</td>
+</tr>
+<tr>
+<td>p</td>
+<td>b</td>
+<td>X</td>
+<td>λ</td>
+<td>p</td>
+</tr>
+<tr>
+<td>p</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {o1, f} · modo T · determinista</em></p>
 </details>
 
 ## Guía de TP ([05-guia-tp.md](./05-guia-tp.md))
@@ -247,18 +689,465 @@ En B: a²⁽ⁿ⁺¹⁾⁺¹bⁿ⁺¹ = aa·(a²ⁿ⁺¹bⁿ)·b, con caso base 
 <summary>Solución - Ejercicio 2</summary>
 <p><strong>a) aⁿbᵐaᵐbⁿ</strong> (determinista). A por cada a, B por cada b; el segundo bloque de a saca B y el de b saca A.
 δ(q0,a,z0) = (q1,Az0) · δ(q1,a,A) = (q1,AA) · δ(q1,b,A) = (q2,BA) · δ(q2,b,B) = (q2,BB) · δ(q2,a,B) = (q3,λ) · δ(q3,a,B) = (q3,λ) · δ(q3,b,A) = (q4,λ) · δ(q4,b,A) = (q4,λ) · δ(q4,λ,z0) = (f,z0). F = {f}.</p>
+<p align="center"><img src="../img/ej3-g2a.svg" alt="Grafo ej3-g2a"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>Az0</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>a</td>
+<td>A</td>
+<td>AA</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>A</td>
+<td>BA</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>b</td>
+<td>B</td>
+<td>BB</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>a</td>
+<td>B</td>
+<td>λ</td>
+<td>q3</td>
+</tr>
+<tr>
+<td>q3</td>
+<td>a</td>
+<td>B</td>
+<td>λ</td>
+<td>q3</td>
+</tr>
+<tr>
+<td>q3</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q4</td>
+</tr>
+<tr>
+<td>q4</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q4</td>
+</tr>
+<tr>
+<td>q4</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {f} · modo T · determinista</em></p>
 <p><strong>b) aⁿbᵐ, 1 &lt; m ≤ 2n</strong> (determinista). <strong>Dos</strong> A por cada a; una b saca una A. q2 asegura m ≥ 2, y que no se pueda sacar más de lo apilado asegura m ≤ 2n.
 δ(q0,a,z0) = (q0,AAz0) · δ(q0,a,A) = (q0,AAA) · δ(q0,b,A) = (q1,λ) · δ(q1,b,A) = (q2,λ) · δ(q2,b,A) = (q2,λ). F = {q2} (la pila puede tener A de sobra).</p>
+<p align="center"><img src="../img/ej3-g2b.svg" alt="Grafo ej3-g2b"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>AAz0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>A</td>
+<td>AAA</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q2 *</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q2 *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {q2} · modo T · determinista</em></p>
 <p><strong>c) |w|ₐ = |w|_b</strong> (determinista, <strong>modo N</strong>, un estado). Contador con signo:
 δ(q,a,z0) = (q,Az0) · δ(q,a,A) = (q,AA) · δ(q,a,B) = (q,λ) · δ(q,b,z0) = (q,Bz0) · δ(q,b,B) = (q,BB) · δ(q,b,A) = (q,λ) · δ(q,c,λ) = (q,λ). Acepta con la pila en z0.</p>
+<p align="center"><img src="../img/ej3-g2c.svg" alt="Grafo ej3-g2c"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q</td>
+<td>a</td>
+<td>z0</td>
+<td>Az0</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>a</td>
+<td>A</td>
+<td>AA</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>a</td>
+<td>B</td>
+<td>λ</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>b</td>
+<td>z0</td>
+<td>Bz0</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>b</td>
+<td>B</td>
+<td>BB</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q</td>
+</tr>
+<tr>
+<td>→ q</td>
+<td>c</td>
+<td>λ</td>
+<td>λ</td>
+<td>q</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {∅} · modo N</em></p>
 <p><strong>d) aⁿbᵐ, n ≠ m</strong> (determinista, con <strong>marca de fondo</strong>). La 1.ª a apila X y las demás A. Así, al sacar X se sabe que n = m &quot;hasta ahora&quot;.
 δ(q0,a,z0) = (qa,Xz0) · δ(qa,a,X) = (qa,AX) · δ(qa,a,A) = (qa,AA) · δ(qa,b,A) = (r1,λ) · δ(qa,b,X) = (r0,λ) · δ(r1,b,A) = (r1,λ) · δ(r1,b,X) = (r0,λ) · δ(r0,b,z0) = (r2,z0) · δ(q0,b,z0) = (r2,z0) · δ(r2,b,z0) = (r2,z0).
 F = {qa, r1, r2}: qa (solo a's, n &gt; 0 = m), r1 (quedan A: n &gt; m), r2 (sobran b: m &gt; n). r0 (n = m) no es final.</p>
+<p align="center"><img src="../img/ej3-g2d.svg" alt="Grafo ej3-g2d"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>Xz0</td>
+<td>qa *</td>
+</tr>
+<tr>
+<td>qa</td>
+<td>a</td>
+<td>X</td>
+<td>AX</td>
+<td>qa *</td>
+</tr>
+<tr>
+<td>qa</td>
+<td>a</td>
+<td>A</td>
+<td>AA</td>
+<td>qa *</td>
+</tr>
+<tr>
+<td>qa</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>r1 *</td>
+</tr>
+<tr>
+<td>qa</td>
+<td>b</td>
+<td>X</td>
+<td>λ</td>
+<td>r0</td>
+</tr>
+<tr>
+<td>r1</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>r1 *</td>
+</tr>
+<tr>
+<td>r1</td>
+<td>b</td>
+<td>X</td>
+<td>λ</td>
+<td>r0</td>
+</tr>
+<tr>
+<td>r0</td>
+<td>b</td>
+<td>z0</td>
+<td>z0</td>
+<td>r2 *</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>z0</td>
+<td>z0</td>
+<td>r2 *</td>
+</tr>
+<tr>
+<td>r2</td>
+<td>b</td>
+<td>z0</td>
+<td>z0</td>
+<td>r2 *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {qa, r1, r2} · modo T · determinista</em></p>
 <p><strong>e) ab(ab)ⁿb(ba)ⁿ</strong> (determinista). Se apila una X por cada &quot;ab&quot; y se saca una por cada &quot;ba&quot;.
 δ(q0,a,z0) = (q1,z0) · δ(q1,b,z0) = (q2,z0) · δ(q2,a,z0) = (q3,Xz0) · δ(q2,a,X) = (q3,XX) · δ(q3,b,X) = (q2,X) · δ(q2,b,z0) = (q4,z0) · δ(q2,b,X) = (q4,X) · δ(q4,b,X) = (q5,λ) · δ(q5,a,λ) = (q4,λ) · δ(q4,λ,z0) = (f,z0). F = {f}.</p>
+<p align="center"><img src="../img/ej3-g2e.svg" alt="Grafo ej3-g2e"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>z0</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>z0</td>
+<td>z0</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>a</td>
+<td>z0</td>
+<td>Xz0</td>
+<td>q3</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>a</td>
+<td>X</td>
+<td>XX</td>
+<td>q3</td>
+</tr>
+<tr>
+<td>q3</td>
+<td>b</td>
+<td>X</td>
+<td>X</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>b</td>
+<td>z0</td>
+<td>z0</td>
+<td>q4</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>b</td>
+<td>X</td>
+<td>X</td>
+<td>q4</td>
+</tr>
+<tr>
+<td>q4</td>
+<td>b</td>
+<td>X</td>
+<td>λ</td>
+<td>q5</td>
+</tr>
+<tr>
+<td>q5</td>
+<td>a</td>
+<td>λ</td>
+<td>λ</td>
+<td>q4</td>
+</tr>
+<tr>
+<td>q4</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {f} · modo T · determinista</em></p>
 <p><strong>f) aᵐbⁿcᵖdᵠ, m + n ≥ p + q</strong> (determinista). X por cada a o b; cada c o d saca una X; F = todos los estados (no hace falta vaciar la pila).
 δ(q0,a,λ) = (q0,X) · δ(q0,b,λ) = (q1,X) · δ(q1,b,λ) = (q1,X) · δ(q0|q1|q2, c, X) = (q2,λ) · δ(q0|q1|q2|q3, d, X) = (q3,λ). F = {q0,q1,q2,q3}.
 (Con ℕ incluyendo el 0. Si una c o d llega con z0 en el tope, p + q &gt; m + n, y como no hay transición, rechaza.)</p>
+<p align="center"><img src="../img/ej3-g2f.svg" alt="Grafo ej3-g2f"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>λ</td>
+<td>X</td>
+<td>q0 *</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>λ</td>
+<td>X</td>
+<td>q1 *</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>λ</td>
+<td>X</td>
+<td>q1 *</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>c</td>
+<td>X</td>
+<td>λ</td>
+<td>q2 *</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>c</td>
+<td>X</td>
+<td>λ</td>
+<td>q2 *</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>c</td>
+<td>X</td>
+<td>λ</td>
+<td>q2 *</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>d</td>
+<td>X</td>
+<td>λ</td>
+<td>q3 *</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>d</td>
+<td>X</td>
+<td>λ</td>
+<td>q3 *</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>d</td>
+<td>X</td>
+<td>λ</td>
+<td>q3 *</td>
+</tr>
+<tr>
+<td>q3</td>
+<td>d</td>
+<td>X</td>
+<td>λ</td>
+<td>q3 *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {q0, q1, q2, q3} · modo T · determinista</em></p>
 <p><strong>g) |w|₁ &gt; |w|₀ &gt; 0</strong> (determinista). Contador con signo + saber si ya hubo un 0 + marcas de fondo X (positivo) e Y (negativo) para saber cuándo el contador vuelve a 0:</p>
 <ul>
 <li>s0 (sin 0, contador 0): 1 → δ(s0,1,z0) = (sp,Xz0); 0 → δ(s0,0,z0) = (tn,Yz0)</li>
@@ -268,18 +1157,463 @@ F = {qa, r1, r2}: qa (solo a's, n &gt; 0 = m), r1 (quedan A: n &gt; m), r2 (sobr
 <li>tn (con 0, negativo): δ(tn,0,Y) = (tn,DY), δ(tn,0,D) = (tn,DD), δ(tn,1,D) = (tn,λ), δ(tn,1,Y) = (t0,λ)</li>
 <li>F = {tp}</li>
 </ul>
+<p align="center"><img src="../img/ej3-g2g.svg" alt="Grafo ej3-g2g"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ s0</td>
+<td>1</td>
+<td>z0</td>
+<td>Xz0</td>
+<td>sp</td>
+</tr>
+<tr>
+<td>→ s0</td>
+<td>0</td>
+<td>z0</td>
+<td>Yz0</td>
+<td>tn</td>
+</tr>
+<tr>
+<td>sp</td>
+<td>1</td>
+<td>X</td>
+<td>UX</td>
+<td>sp</td>
+</tr>
+<tr>
+<td>sp</td>
+<td>1</td>
+<td>U</td>
+<td>UU</td>
+<td>sp</td>
+</tr>
+<tr>
+<td>sp</td>
+<td>0</td>
+<td>U</td>
+<td>λ</td>
+<td>tp *</td>
+</tr>
+<tr>
+<td>sp</td>
+<td>0</td>
+<td>X</td>
+<td>λ</td>
+<td>t0</td>
+</tr>
+<tr>
+<td>t0</td>
+<td>1</td>
+<td>z0</td>
+<td>Xz0</td>
+<td>tp *</td>
+</tr>
+<tr>
+<td>t0</td>
+<td>0</td>
+<td>z0</td>
+<td>Yz0</td>
+<td>tn</td>
+</tr>
+<tr>
+<td>tp</td>
+<td>1</td>
+<td>X</td>
+<td>UX</td>
+<td>tp *</td>
+</tr>
+<tr>
+<td>tp</td>
+<td>1</td>
+<td>U</td>
+<td>UU</td>
+<td>tp *</td>
+</tr>
+<tr>
+<td>tp</td>
+<td>0</td>
+<td>U</td>
+<td>λ</td>
+<td>tp *</td>
+</tr>
+<tr>
+<td>tp</td>
+<td>0</td>
+<td>X</td>
+<td>λ</td>
+<td>t0</td>
+</tr>
+<tr>
+<td>tn</td>
+<td>0</td>
+<td>Y</td>
+<td>DY</td>
+<td>tn</td>
+</tr>
+<tr>
+<td>tn</td>
+<td>0</td>
+<td>D</td>
+<td>DD</td>
+<td>tn</td>
+</tr>
+<tr>
+<td>tn</td>
+<td>1</td>
+<td>D</td>
+<td>λ</td>
+<td>tn</td>
+</tr>
+<tr>
+<td>tn</td>
+<td>1</td>
+<td>Y</td>
+<td>λ</td>
+<td>t0</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {tp} · modo T · determinista</em></p>
 <p><strong>h) aⁿbᵐ, m = n ∨ m = 2n</strong> (<strong>no determinista</strong>: hay que adivinar la rama).
 δ(q0,λ,z0) = (p1,z0) y δ(q0,λ,z0) = (p2,z0)
 Rama m = n: δ(p1,a,λ) = (p1,A) · δ(p1,b,A) = (r1,λ) · δ(r1,b,A) = (r1,λ) · δ(r1,λ,z0) = (f,z0) · δ(p1,λ,z0) = (f,z0)
 Rama m = 2n: δ(p2,a,λ) = (p2,AA) · δ(p2,b,A) = (r2,λ) · δ(r2,b,A) = (r2,λ) · δ(r2,λ,z0) = (f,z0). F = {f}.</p>
+<p align="center"><img src="../img/ej3-g2h.svg" alt="Grafo ej3-g2h"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>p1</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>p2</td>
+</tr>
+<tr>
+<td>p1</td>
+<td>a</td>
+<td>λ</td>
+<td>A</td>
+<td>p1</td>
+</tr>
+<tr>
+<td>p1</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>r1</td>
+</tr>
+<tr>
+<td>r1</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>r1</td>
+</tr>
+<tr>
+<td>r1</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+<tr>
+<td>p1</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+<tr>
+<td>p2</td>
+<td>a</td>
+<td>λ</td>
+<td>AA</td>
+<td>p2</td>
+</tr>
+<tr>
+<td>p2</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>r2</td>
+</tr>
+<tr>
+<td>r2</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>r2</td>
+</tr>
+<tr>
+<td>r2</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {f} · modo T</em></p>
 <p><strong>i) wwᵗ</strong> (no determinista, Jurado Ej. 5.3). Se apila y se adivina la mitad.
 δ(q0,a,λ) = (q0,A) · δ(q0,b,λ) = (q0,B) · δ(q0,λ,λ) = (q1,λ) · δ(q1,a,A) = (q1,λ) · δ(q1,b,B) = (q1,λ) · δ(q1,λ,z0) = (f,z0). F = {f}.</p>
+<p align="center"><img src="../img/ej3-g2i.svg" alt="Grafo ej3-g2i"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>λ</td>
+<td>A</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>λ</td>
+<td>B</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>λ</td>
+<td>λ</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>a</td>
+<td>A</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>B</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {f} · modo T</em></p>
 <p><strong>j)</strong> (no determinista solo por la aceptación de la 2.ª parte). Por la primera letra se sabe a qué parte pertenece la cadena: a o b, parte 1; c o d, parte 2.
 <em>Parte 1 (aⁿ bⁿ bˣ cˣ dᵏ a²ᵏ):</em>
 δ(q0,a,z0) = (pa,Az0) · δ(pa,a,A) = (pa,AA) · δ(pa,b,A) = (pb,λ) · δ(pb,b,A) = (pb,λ) · δ(pb,b,z0) = (px,Bz0) · δ(q0,b,z0) = (px,Bz0) · δ(px,b,B) = (px,BB) · δ(px,c,B) = (pc,λ) · δ(pc,c,B) = (pc,λ) · δ(pc,d,z0) = (pd,DDz0) · δ(pd,d,D) = (pd,DDD) · δ(pd,a,D) = (pe,λ) · δ(pe,a,D) = (pe,λ) · δ(pe,λ,z0) = (fin,z0)
 <em>Parte 2 (c^(p div 3) dᵖ: cada c apila <strong>tres</strong> D; las d sacan D y pueden sobrar hasta 2):</em>
 δ(q0,c,z0) = (s1,DDDz0) · δ(s1,c,D) = (s1,DDDD) · δ(s1,d,D) = (s2,λ) · δ(s2,d,D) = (s2,λ) · δ(s2,λ,z0) = (fin,z0) · δ(s2,d,z0) = (s3,z0) · δ(q0,d,z0) = (s3,z0) · δ(s3,d,z0) = (s4,z0)
 F = {fin, s3, s4}: s3 y s4 = &quot;sobraron 1 o 2 d&quot; (p = 3c + 1, 3c + 2).</p>
+<p align="center"><img src="../img/ej3-g2j.svg" alt="Grafo ej3-g2j"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>Az0</td>
+<td>pa</td>
+</tr>
+<tr>
+<td>pa</td>
+<td>a</td>
+<td>A</td>
+<td>AA</td>
+<td>pa</td>
+</tr>
+<tr>
+<td>pa</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>pb</td>
+</tr>
+<tr>
+<td>pb</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>pb</td>
+</tr>
+<tr>
+<td>pb</td>
+<td>b</td>
+<td>z0</td>
+<td>Bz0</td>
+<td>px</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>z0</td>
+<td>Bz0</td>
+<td>px</td>
+</tr>
+<tr>
+<td>px</td>
+<td>b</td>
+<td>B</td>
+<td>BB</td>
+<td>px</td>
+</tr>
+<tr>
+<td>px</td>
+<td>c</td>
+<td>B</td>
+<td>λ</td>
+<td>pc</td>
+</tr>
+<tr>
+<td>pc</td>
+<td>c</td>
+<td>B</td>
+<td>λ</td>
+<td>pc</td>
+</tr>
+<tr>
+<td>pc</td>
+<td>d</td>
+<td>z0</td>
+<td>DDz0</td>
+<td>pd</td>
+</tr>
+<tr>
+<td>pd</td>
+<td>d</td>
+<td>D</td>
+<td>DDD</td>
+<td>pd</td>
+</tr>
+<tr>
+<td>pd</td>
+<td>a</td>
+<td>D</td>
+<td>λ</td>
+<td>pe</td>
+</tr>
+<tr>
+<td>pe</td>
+<td>a</td>
+<td>D</td>
+<td>λ</td>
+<td>pe</td>
+</tr>
+<tr>
+<td>pe</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>fin *</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>c</td>
+<td>z0</td>
+<td>DDDz0</td>
+<td>s1</td>
+</tr>
+<tr>
+<td>s1</td>
+<td>c</td>
+<td>D</td>
+<td>DDDD</td>
+<td>s1</td>
+</tr>
+<tr>
+<td>s1</td>
+<td>d</td>
+<td>D</td>
+<td>λ</td>
+<td>s2</td>
+</tr>
+<tr>
+<td>s2</td>
+<td>d</td>
+<td>D</td>
+<td>λ</td>
+<td>s2</td>
+</tr>
+<tr>
+<td>s2</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>fin *</td>
+</tr>
+<tr>
+<td>s2</td>
+<td>d</td>
+<td>z0</td>
+<td>z0</td>
+<td>s3 *</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>d</td>
+<td>z0</td>
+<td>z0</td>
+<td>s3 *</td>
+</tr>
+<tr>
+<td>s3</td>
+<td>d</td>
+<td>z0</td>
+<td>z0</td>
+<td>s4 *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {fin, s3, s4} · modo T</em></p>
 </details>
 
 <details>
@@ -321,6 +1655,7 @@ Resultados: 001111 ✓, 00011 ✗, 011 ✓, 110 ✗, λ ✗.</p>
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l97.svg" alt="Grafo"></p>
 <p>Es <strong>determinista</strong>: el @ marca la mitad, y esa es la diferencia con wwʳ del Ej. 2i.
 Traza de ab@ba: (q0,ab@ba,z0) ⊢ (q1,b@ba,Az0) ⊢ (q1,@ba,BAz0) ⊢ (q2,ba,BAz0) ⊢ (q2,a,Az0) ⊢ (q2,λ,z0) ⊢ (q3,λ,z0) ✓</p>
 </details>
@@ -329,15 +1664,363 @@ Traza de ab@ba: (q0,ab@ba,z0) ⊢ (q1,b@ba,Az0) ⊢ (q1,@ba,BAz0) ⊢ (q2,ba,BAz
 <summary>Solución - Ejercicio 5</summary>
 <p>Todos verificados como deterministas. Cuando λ ∈ L se usa un estado inicial <strong>s final</strong> del que se sale al leer, así nunca hace falta una λ ambigua.</p>
 <p><strong>a) a⁺b⁺</strong>: no usa la pila (es regular). δ(q0,a,z0) = (q1,z0), δ(q1,a,z0) = (q1,z0), δ(q1,b,z0) = (q2,z0), δ(q2,b,z0) = (q2,z0); F = {q2}.</p>
+<p align="center"><img src="../img/ej3-g5a.svg" alt="Grafo ej3-g5a"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>z0</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>a</td>
+<td>z0</td>
+<td>z0</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>z0</td>
+<td>z0</td>
+<td>q2 *</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>b</td>
+<td>z0</td>
+<td>z0</td>
+<td>q2 *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {q2} · modo T · determinista</em></p>
 <p><strong>b) aⁿbᵐcⁿ⁺ᵐ</strong>: X por cada a o b, se saca con c.
 δ(s,a,z0) = (q0,Xz0) · δ(q0,a,X) = (q0,XX) · δ(s,b,z0) = (q1,Xz0) · δ(q0,b,X) = (q1,XX) · δ(q1,b,X) = (q1,XX) · δ(q0|q1|q2, c, X) = (q2,λ) · δ(q2,λ,z0) = (f,z0). F = {s, f}.</p>
+<p align="center"><img src="../img/ej3-g5b.svg" alt="Grafo ej3-g5b"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ s</td>
+<td>a</td>
+<td>z0</td>
+<td>Xz0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
+<td>a</td>
+<td>X</td>
+<td>XX</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>→ s</td>
+<td>b</td>
+<td>z0</td>
+<td>Xz0</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q0</td>
+<td>b</td>
+<td>X</td>
+<td>XX</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>X</td>
+<td>XX</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q0</td>
+<td>c</td>
+<td>X</td>
+<td>λ</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>c</td>
+<td>X</td>
+<td>λ</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>c</td>
+<td>X</td>
+<td>λ</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {s, f} · modo T · determinista</em></p>
 <p><strong>c) aⁿbⁿ⁺ᵐcᵐ, m &gt; 0</strong>: A por a; las b sacan A y, cuando aparece z0, empiezan a apilar B; las c sacan B.
 δ(q0,a,z0) = (qa,Az0) · δ(qa,a,A) = (qa,AA) · δ(qa,b,A) = (q1,λ) · δ(q1,b,A) = (q1,λ) · δ(q1,b,z0) = (q2,Bz0) · δ(q0,b,z0) = (q2,Bz0) · δ(q2,b,B) = (q2,BB) · δ(q2,c,B) = (q3,λ) · δ(q3,c,B) = (q3,λ) · δ(q3,λ,z0) = (f,z0). F = {f}.</p>
+<p align="center"><img src="../img/ej3-g5c.svg" alt="Grafo ej3-g5c"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>Az0</td>
+<td>qa</td>
+</tr>
+<tr>
+<td>qa</td>
+<td>a</td>
+<td>A</td>
+<td>AA</td>
+<td>qa</td>
+</tr>
+<tr>
+<td>qa</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>z0</td>
+<td>Bz0</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>z0</td>
+<td>Bz0</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>b</td>
+<td>B</td>
+<td>BB</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>c</td>
+<td>B</td>
+<td>λ</td>
+<td>q3</td>
+</tr>
+<tr>
+<td>q3</td>
+<td>c</td>
+<td>B</td>
+<td>λ</td>
+<td>q3</td>
+</tr>
+<tr>
+<td>q3</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {f} · modo T · determinista</em></p>
 <p><strong>d) aⁿbⁿcᵐdᵐ, m &gt; 0</strong>:
 δ(q0,a,z0) = (qa,Az0) · δ(qa,a,A) = (qa,AA) · δ(qa,b,A) = (q1,λ) · δ(q1,b,A) = (q1,λ) · δ(q1,c,z0) = (q2,Cz0) · δ(q0,c,z0) = (q2,Cz0) · δ(q2,c,C) = (q2,CC) · δ(q2,d,C) = (q3,λ) · δ(q3,d,C) = (q3,λ) · δ(q3,λ,z0) = (f,z0). F = {f}.</p>
+<p align="center"><img src="../img/ej3-g5d.svg" alt="Grafo ej3-g5d"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>Az0</td>
+<td>qa</td>
+</tr>
+<tr>
+<td>qa</td>
+<td>a</td>
+<td>A</td>
+<td>AA</td>
+<td>qa</td>
+</tr>
+<tr>
+<td>qa</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>c</td>
+<td>z0</td>
+<td>Cz0</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>c</td>
+<td>z0</td>
+<td>Cz0</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>c</td>
+<td>C</td>
+<td>CC</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>d</td>
+<td>C</td>
+<td>λ</td>
+<td>q3</td>
+</tr>
+<tr>
+<td>q3</td>
+<td>d</td>
+<td>C</td>
+<td>λ</td>
+<td>q3</td>
+</tr>
+<tr>
+<td>q3</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {f} · modo T · determinista</em></p>
 <p><strong>e) a²ⁿbⁿ</strong>: cada b saca <strong>dos</strong> A (una al leer y otra con λ).
 δ(s,a,z0) = (q0,Az0) · δ(q0,a,A) = (q0,AA) · δ(q0,b,A) = (q1,λ) · δ(q1,λ,A) = (q2,λ) · δ(q2,b,A) = (q1,λ) · δ(q2,λ,z0) = (f,z0). F = {s, f}.
 (Es determinista: q1 solo tiene la transición λ, y en q2, b se aplica con A y λ con z0.)</p>
+<p align="center"><img src="../img/ej3-g5e.svg" alt="Grafo ej3-g5e"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ s</td>
+<td>a</td>
+<td>z0</td>
+<td>Az0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
+<td>a</td>
+<td>A</td>
+<td>AA</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>λ</td>
+<td>A</td>
+<td>λ</td>
+<td>q2</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q2</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {s, f} · modo T · determinista</em></p>
 <p><strong>f) a²ⁿb⁴ⁿ ∪ a²ⁿ⁺¹bⁿ</strong>: la paridad de las a se conoce <strong>recién al llegar la primera b</strong>, y por eso no se puede decidir antes qué apilar. Solución: apilar <strong>un símbolo por a</strong> (el primero, X, como marca de fondo) y que las b desapilen a distinto ritmo según la paridad.</p>
 <ul>
 <li>a's: δ(q0,a,z0) = (o,Xz0) · δ(o,a,X) = (e,AX) · δ(o,a,A) = (e,AA) · δ(e,a,A) = (o,AA) (o = cantidad impar, e = par)</li>
@@ -345,6 +2028,112 @@ Traza de ab@ba: (q0,ab@ba,z0) ⊢ (q1,b@ba,Az0) ⊢ (q1,@ba,BAz0) ⊢ (q2,ba,BAz
 <li><strong>Impar</strong> (2n + 1 símbolos, n b): cada b saca <strong>dos</strong> A y al final queda X. δ(o,b,A) = (O1,λ) · δ(O1,λ,A) = (O2,λ) · δ(O2,b,A) = (O1,λ) · δ(O2,λ,X) = (Of,X)</li>
 <li>F = {Ef, Of}</li>
 </ul>
+<p align="center"><img src="../img/ej3-g5f.svg" alt="Grafo ej3-g5f"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>Xz0</td>
+<td>o</td>
+</tr>
+<tr>
+<td>o</td>
+<td>a</td>
+<td>X</td>
+<td>AX</td>
+<td>e</td>
+</tr>
+<tr>
+<td>o</td>
+<td>a</td>
+<td>A</td>
+<td>AA</td>
+<td>e</td>
+</tr>
+<tr>
+<td>e</td>
+<td>a</td>
+<td>A</td>
+<td>AA</td>
+<td>o</td>
+</tr>
+<tr>
+<td>e</td>
+<td>b</td>
+<td>A</td>
+<td>A</td>
+<td>E1</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>E0</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>b</td>
+<td>X</td>
+<td>λ</td>
+<td>Ef *</td>
+</tr>
+<tr>
+<td>E0</td>
+<td>b</td>
+<td>A</td>
+<td>A</td>
+<td>E1</td>
+</tr>
+<tr>
+<td>E0</td>
+<td>b</td>
+<td>X</td>
+<td>X</td>
+<td>E1</td>
+</tr>
+<tr>
+<td>o</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>O1</td>
+</tr>
+<tr>
+<td>O1</td>
+<td>λ</td>
+<td>A</td>
+<td>λ</td>
+<td>O2</td>
+</tr>
+<tr>
+<td>O2</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>O1</td>
+</tr>
+<tr>
+<td>O2</td>
+<td>λ</td>
+<td>X</td>
+<td>X</td>
+<td>Of *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {Ef, Of} · modo T · determinista</em></p>
 </details>
 
 <details>
@@ -372,7 +2161,76 @@ Q ::= cRddd | d | dd, R ::= cRddd | λ | d | dd (p = 3·(c's) + 0, 1 o 2, con p 
 <details>
 <summary>Solución - Ej 1</summary>
 <p>Es un <strong>AFND</strong>: 3 con b va a {2, 3} y 4 con b va a {1, 2}.</p>
+<p align="center"><img src="../img/ej3-ad1.svg" alt="Grafo ej3-ad1"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ 1</td>
+<td>{2}</td>
+<td>{3}</td>
+</tr>
+<tr>
+<td>2</td>
+<td>{4}</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td>{3, 2}</td>
+</tr>
+<tr>
+<td>* 4</td>
+<td></td>
+<td>{2, 1}</td>
+</tr>
+</tbody>
+</table>
 <p><strong>a)</strong> Se agrega un sumidero T: δ(2, b) = T, δ(3, a) = T, δ(4, a) = T, δ(T, a) = δ(T, b) = T. Sigue siendo AFND, pero ahora tiene transiciones para todo (estado, símbolo).</p>
+<p align="center"><img src="../img/ej3-ad1a.svg" alt="Grafo ej3-ad1a"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ 1</td>
+<td>{2}</td>
+<td>{3}</td>
+</tr>
+<tr>
+<td>2</td>
+<td>{4}</td>
+<td>{T}</td>
+</tr>
+<tr>
+<td>3</td>
+<td>{T}</td>
+<td>{3, 2}</td>
+</tr>
+<tr>
+<td>* 4</td>
+<td>{T}</td>
+<td>{2, 1}</td>
+</tr>
+<tr>
+<td>T</td>
+<td>{T}</td>
+<td>{T}</td>
+</tr>
+</tbody>
+</table>
 <p><strong>b)</strong> Subconjuntos:</p>
 <table>
 <thead>
@@ -498,6 +2356,7 @@ c) Los estados son los VN más el sumidero T:</p>
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-06-l93.svg" alt="Grafo"></p>
 <p>S y Y no se pueden fusionar: S acepta x y Y no.</p>
 </details>
 
@@ -526,6 +2385,48 @@ AFD: q0 –(→ q1; q1 –d→ q2; q2 –d→ q2; q2 –;→ q1; q2 –)→ q3 (
 GR: <strong>S ::= ( A, A ::= dB, B ::= dB | ;A | )</strong>
 Es <strong>tipo 3</strong>: los paréntesis <strong>no se anidan</strong> (hay un solo par), así que no hace falta pila.
 Variante sin ceros a la izquierda: q1 –0→ q4 (el número &quot;0&quot;, que solo puede seguir con ; o )); q1 –1..9→ q2.</p>
+<p align="center"><img src="../img/ej3-ad4.svg" alt="Grafo ej3-ad4"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>(</th>
+<th>d</th>
+<th>;</th>
+<th>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>q1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>q1</td>
+<td></td>
+<td>q2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>q2</td>
+<td></td>
+<td>q2</td>
+<td>q1</td>
+<td>q3</td>
+</tr>
+<tr>
+<td>* q3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 </details>
 
 <details>
@@ -534,14 +2435,182 @@ Variante sin ceros a la izquierda: q1 –0→ q4 (el número &quot;0&quot;, que 
 L = <strong>m(mmm)⁺ p(pp)⁺</strong>, <strong>tipo 3</strong>.
 GR: S ::= mA, A ::= mB, B ::= mC, C ::= mH, H ::= mB | pD, D ::= pE, E ::= pF, F ::= pE | λ
 AFD: los mismos estados (S, A, B, C, H, D, E, F, con F final) más un sumidero.</p>
+<p align="center"><img src="../img/ej3-ad5a.svg" alt="Grafo ej3-ad5a"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>m</th>
+<th>p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ S</td>
+<td>A</td>
+<td></td>
+</tr>
+<tr>
+<td>A</td>
+<td>B</td>
+<td></td>
+</tr>
+<tr>
+<td>B</td>
+<td>C</td>
+<td></td>
+</tr>
+<tr>
+<td>C</td>
+<td>H</td>
+<td></td>
+</tr>
+<tr>
+<td>H</td>
+<td>B</td>
+<td>D</td>
+</tr>
+<tr>
+<td>D</td>
+<td></td>
+<td>E</td>
+</tr>
+<tr>
+<td>E</td>
+<td></td>
+<td>F</td>
+</tr>
+<tr>
+<td>* F</td>
+<td></td>
+<td>E</td>
+</tr>
+</tbody>
+</table>
 <p><strong>b)</strong> Las a &quot;de afuera&quot; van con las c (2 por c) y las &quot;de adentro&quot; con las b (1 por cada 3 b). <strong>Tipo 2.</strong>
 CFG: <strong>S ::= aaSc | aaTc, T ::= aTbbb | abbb</strong>
 APD (modo T): A por cada a; cada <strong>tres</strong> b sacan una A; cada c saca <strong>dos</strong> A.
 δ(q0,a,z0) = (q0,Az0) · δ(q0,a,A) = (q0,AA) · δ(q0,b,A) = (b1,λ) · δ(b1,b,A) = (b2,A) · δ(b2,b,A) = (b3,A) · δ(b3,b,A) = (b1,λ) · δ(b3,c,A) = (c1,λ) · δ(c1,λ,A) = (c2,λ) · δ(c2,c,A) = (c1,λ) · δ(c2,λ,z0) = (f,z0). F = {f}.
 (La primera b de cada tríada saca la A; b2 y b3 solo cuentan.)</p>
+<p align="center"><img src="../img/ej3-ad5b.svg" alt="Grafo ej3-ad5b"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>Az0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>A</td>
+<td>AA</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>b1</td>
+</tr>
+<tr>
+<td>b1</td>
+<td>b</td>
+<td>A</td>
+<td>A</td>
+<td>b2</td>
+</tr>
+<tr>
+<td>b2</td>
+<td>b</td>
+<td>A</td>
+<td>A</td>
+<td>b3</td>
+</tr>
+<tr>
+<td>b3</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>b1</td>
+</tr>
+<tr>
+<td>b3</td>
+<td>c</td>
+<td>A</td>
+<td>λ</td>
+<td>c1</td>
+</tr>
+<tr>
+<td>c1</td>
+<td>λ</td>
+<td>A</td>
+<td>λ</td>
+<td>c2</td>
+</tr>
+<tr>
+<td>c2</td>
+<td>c</td>
+<td>A</td>
+<td>λ</td>
+<td>c1</td>
+</tr>
+<tr>
+<td>c2</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {f} · modo T · determinista</em></p>
 <p><strong>c)</strong> Solo importa la suma <strong>mod 3</strong>: 1 suma 1, 2 suma 2, 3 suma 0. <strong>Tipo 3.</strong>
 AFD: R0 (→, final), R1, R2; δ(Rᵢ, d) = R₍ᵢ₊d₎ mod 3.
 GR: R0 ::= 1R1 | 2R2 | 3R0 | λ, R1 ::= 1R2 | 2R0 | 3R1, R2 ::= 1R0 | 2R1 | 3R2.</p>
+<p align="center"><img src="../img/ej3-ad5c.svg" alt="Grafo ej3-ad5c"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ * R0</td>
+<td>R1</td>
+<td>R2</td>
+<td>R0</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>R2</td>
+<td>R0</td>
+<td>R1</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>R0</td>
+<td>R1</td>
+<td>R2</td>
+</tr>
+</tbody>
+</table>
 <p><strong>d)</strong> p = 3z + q con q ∈ {0, 1, 2}: la cadena es 1³ᶻ⁺ᑫ 2ᑫ 3ᶻ. q está <strong>acotado</strong>, pero z no: hay que emparejar cada <strong>tríada de 1</strong> con un 3. <strong>Tipo 2.</strong>
 Chequeo: 111123 → p = 4, q = 1, z = 1 ✓. 11111133 → p = 6, q = 0, z = 2 ✓. 11113 → p = 4 pide un 2: ✗ ✓.
 CFG: <strong>S ::= 111R3 | 12 | 1122, R ::= 111R3 | 12 | 1122 | λ</strong> (S excluye p = 0)
@@ -551,6 +2620,112 @@ AP (modo T): los estados r1, r2, r0 cuentan p mod 3; se apila una X cada tres 1;
 δ(r0,3,X) = (s,λ) · δ(t1,3,X) = (s,λ) · δ(s,3,X) = (s,λ)
 δ(r0,λ,z0) = δ(t1,λ,z0) = δ(s,λ,z0) = (f,z0). F = {f}.
 No es estrictamente determinista: en r0 con z0 en el tope conviven λ y &quot;leer 1&quot;. Se arregla agregando estados finales que distingan &quot;z0 en el tope&quot;, como en U3 tipo examen 4.6.</p>
+<p align="center"><img src="../img/ej3-ad5d.svg" alt="Grafo ej3-ad5d"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>1</td>
+<td>z0</td>
+<td>z0</td>
+<td>r1</td>
+</tr>
+<tr>
+<td>r1</td>
+<td>1</td>
+<td>λ</td>
+<td>λ</td>
+<td>r2</td>
+</tr>
+<tr>
+<td>r2</td>
+<td>1</td>
+<td>λ</td>
+<td>X</td>
+<td>r0</td>
+</tr>
+<tr>
+<td>r0</td>
+<td>1</td>
+<td>λ</td>
+<td>λ</td>
+<td>r1</td>
+</tr>
+<tr>
+<td>r1</td>
+<td>2</td>
+<td>λ</td>
+<td>λ</td>
+<td>t1</td>
+</tr>
+<tr>
+<td>r2</td>
+<td>2</td>
+<td>λ</td>
+<td>λ</td>
+<td>u1</td>
+</tr>
+<tr>
+<td>u1</td>
+<td>2</td>
+<td>λ</td>
+<td>λ</td>
+<td>t1</td>
+</tr>
+<tr>
+<td>r0</td>
+<td>3</td>
+<td>X</td>
+<td>λ</td>
+<td>s</td>
+</tr>
+<tr>
+<td>t1</td>
+<td>3</td>
+<td>X</td>
+<td>λ</td>
+<td>s</td>
+</tr>
+<tr>
+<td>s</td>
+<td>3</td>
+<td>X</td>
+<td>λ</td>
+<td>s</td>
+</tr>
+<tr>
+<td>r0</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+<tr>
+<td>t1</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+<tr>
+<td>s</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {f} · modo T</em></p>
 </details>
 
 <details>

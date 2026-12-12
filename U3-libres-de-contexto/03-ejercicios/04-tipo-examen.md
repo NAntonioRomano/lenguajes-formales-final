@@ -40,6 +40,35 @@ Se tienen las gramáticas CF G1 = <S1, VT1, VN1, P1> que genera L1 y G2 = <S2, V
 </ul>
 <p>Ejemplo: para a*b, δ(q0,a,z0) = (q0,z0), δ(q0,b,z0) = (q1,z0), F = {q1}.
 Matiz: un AP que reconoce un tipo 3 <strong>puede</strong> usar la pila, pero siempre existe uno equivalente que no la usa.</p>
+<p align="center"><img src="../img/ej3-x42.svg" alt="Grafo ej3-x42"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>→ q0</td>
+<td>b</td>
+<td>z0</td>
+<td>z0</td>
+<td>q1 *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {q1} · modo T</em></p>
 </details>
 
 ---
@@ -127,6 +156,7 @@ F ::= dF | d
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej3-x43.svg" alt="Grafo ej3-x43"></p>
 <p>Verificado por fuerza bruta (AP y gramática) contra el lenguaje hasta longitud 11.
 Ejemplos: aaabcd (r = 3 = 1 + 1 + 1) ✓ por la rama 1. aaabbcd (r = 3 = 2·1 + 1) ✓ por la rama 2. aabcd ✗.</p>
 </details>
@@ -180,4 +210,75 @@ L = {aⁿbᵐ / n ≥ 1, m = n div 2}. Ejemplos: a, aab, aaab, aaaabb ∈ L; ab,
 <strong>APD</strong> (modo T, F = {o1, f}): apilar una X cada <strong>dos</strong> a; desapilar una X por b.
 δ(q0,a,z0) = (o1,z0) (o1 = leí exactamente una a; es final porque a ∈ L) · δ(o1,a,z0) = (e,Xz0) · δ(e,a,X) = (o,X) · δ(o,a,X) = (e,XX) · δ(o,b,X) = (p,λ) · δ(e,b,X) = (p,λ) · δ(p,b,X) = (p,λ) · δ(p,λ,z0) = (f,z0).
 Es <strong>determinista</strong>: en p, λ solo se aplica con z0 en el tope y b solo con X. Separar o1 (n = 1) de o (n impar ≥ 3) evita tener que preguntar por z0 con λ en o.</p>
+<p align="center"><img src="../img/ej3-x46.svg" alt="Grafo ej3-x46"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Lee</th>
+<th>Tope</th>
+<th>Apila</th>
+<th>Va a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ q0</td>
+<td>a</td>
+<td>z0</td>
+<td>z0</td>
+<td>o1 *</td>
+</tr>
+<tr>
+<td>o1</td>
+<td>a</td>
+<td>z0</td>
+<td>Xz0</td>
+<td>e</td>
+</tr>
+<tr>
+<td>e</td>
+<td>a</td>
+<td>X</td>
+<td>X</td>
+<td>o</td>
+</tr>
+<tr>
+<td>o</td>
+<td>a</td>
+<td>X</td>
+<td>XX</td>
+<td>e</td>
+</tr>
+<tr>
+<td>o</td>
+<td>b</td>
+<td>X</td>
+<td>λ</td>
+<td>p</td>
+</tr>
+<tr>
+<td>e</td>
+<td>b</td>
+<td>X</td>
+<td>λ</td>
+<td>p</td>
+</tr>
+<tr>
+<td>p</td>
+<td>b</td>
+<td>X</td>
+<td>λ</td>
+<td>p</td>
+</tr>
+<tr>
+<td>p</td>
+<td>λ</td>
+<td>z0</td>
+<td>z0</td>
+<td>f *</td>
+</tr>
+</tbody>
+</table>
+<p><em>F = {o1, f} · modo T · determinista</em></p>
 </details>

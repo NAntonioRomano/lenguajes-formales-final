@@ -127,6 +127,7 @@ AFD para L1 ∩ L2 con L1 = "la longitud es par" y L2 = "contiene al menos una b
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-02-l99.svg" alt="Grafo"></p>
 <p>Chequeo: ab ✓, ba ✓, aa ✗, b ✗.</p>
 </details>
 
@@ -138,6 +139,18 @@ AFD para L1 ∩ L2 con L1 = "la longitud es par" y L2 = "contiene al menos una b
 
 Minimizá: A –0→ B, A –1→ C; B –0→ A, B –1→ D; C –0→ E, C –1→ F; D –0→ E, D –1→ F; E –0→ E, E –1→ F; F –0→ F, F –1→ F. F = {C, D, E}.
 
+<p align="center"><img src="../img/ej2-i24q.svg" alt="Grafo ej2-i24q"></p>
+
+| δ | 0 | 1 |
+|---|---|---|
+| → A | B | C |
+| B | A | D |
+| \* C | E | F |
+| \* D | E | F |
+| \* E | E | F |
+| F | F | F |
+
+
 <details>
 <summary>Solución - Ejercicio 2.4</summary>
 <p>Π₀ = {{C,D,E}, {A,B,F}}.</p>
@@ -148,4 +161,31 @@ Minimizá: A –0→ B, A –1→ C; B –0→ A, B –1→ D; C –0→ E, C �
 <strong>Mínimo:</strong> [AB] –0→ [AB], [AB] –1→ [CDE], [CDE] –0→ [CDE], [CDE] –1→ [F], [F] –0,1→ [F]. Final [CDE].
 L = 0*10*: exactamente un 1.</li>
 </ul>
+<p align="center"><img src="../img/ej2-i24.svg" alt="Grafo ej2-i24"></p>
+<table>
+<thead>
+<tr>
+<th>δ</th>
+<th>0</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>→ [AB]</td>
+<td>[AB]</td>
+<td>[CDE]</td>
+</tr>
+<tr>
+<td>* [CDE]</td>
+<td>[CDE]</td>
+<td>[F]</td>
+</tr>
+<tr>
+<td>[F]</td>
+<td>[F]</td>
+<td>[F]</td>
+</tr>
+</tbody>
+</table>
 </details>

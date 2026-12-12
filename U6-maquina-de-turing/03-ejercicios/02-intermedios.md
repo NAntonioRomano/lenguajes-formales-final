@@ -99,6 +99,7 @@ Suma unaria sin destruir: x#y → x#y\*1^(x+y) *(P6 Ej. 7b)*.
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-02-l40.svg" alt="Grafo"></p>
 <p>F = {qf} · 7 estados (con qf) · □ = blanco</p>
 <p>11#1 → 11#1*111:</p>
 <pre><code>(λ, q0, 11#1)

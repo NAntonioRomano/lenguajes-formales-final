@@ -71,6 +71,7 @@ b) Indicar si es LR(0) y, si no, señalar los conflictos. Indicar si es SLR y, s
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-04-l18.svg" alt="AFD de ítems"></p>
 <p>Tabla LR(0):</p>
 <table>
 <thead>
@@ -481,6 +482,7 @@ a) AFD canónico y tabla. b) ¿Es LR(0)? ¿Es SLR? Traza de **8+4+6**, indicando
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/lr-04-l443.svg" alt="AFD de ítems"></p>
 <p>Tabla LR(0):</p>
 <table>
 <thead>

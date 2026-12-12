@@ -107,6 +107,7 @@ Notas: la cabeza de L/E está en el extremo izquierdo de la sarta. Si la sarta e
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-04-l32.svg" alt="Grafo"></p>
 <p>F = {qf} · 9 estados (con qf) · □ = blanco</p>
 <p><strong>9 estados ≤ 13</strong> ✓. Si en q2 o q4 se llega al □, falta un 1 para el 0 marcado → rechaza (no hay transición).</p>
 <p>Traza de 110 (aceptada):</p>
@@ -264,6 +265,7 @@ Nota: la cabeza de L/E está en el extremo izquierdo.
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-04-l173.svg" alt="Grafo"></p>
 <p>F = {qf} · 11 estados (con qf) · □ = blanco</p>
 <p><strong>11 estados ≤ 14</strong> ✓. La entrada nunca se modifica.</p>
 <p>Traza de 02020 (resultado 02020@11):</p>
@@ -365,6 +367,7 @@ Construir una MT de a lo sumo 6 estados que, dado un número en unario, escriba 
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-04-l332.svg" alt="Grafo"></p>
 <p>F = {qf} · 6 estados (con qf) · □ = blanco</p>
 <p>6 estados ✓. 1111 → 1111*1:</p>
 <pre><code>(λ, q0, 1111)

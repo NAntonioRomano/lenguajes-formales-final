@@ -51,6 +51,7 @@
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l24.svg" alt="Grafo"></p>
 <p>F = {qf} · 4 estados (con qf) · □ = blanco</p>
 <p><strong>b) Múltiplos de 5 en unario:</strong></p>
 <table>
@@ -89,6 +90,7 @@
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l56.svg" alt="Grafo"></p>
 <p>F = {qf} · 6 estados (con qf) · □ = blanco</p>
 <p><strong>c) a f):</strong> misma regla sobre los AFD de U2 (P2 Ej. 11 c–f): cada fila del AFD es una fila de la MT con &quot;mismo símbolo, R&quot;, y se agrega la columna □ → (qf, □, H) en los estados finales.</p>
 </details>
@@ -126,6 +128,7 @@
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l105.svg" alt="Grafo"></p>
 <p>F = {qf} · 3 estados (con qf) · □ = blanco</p>
 <pre><code>(λ, q0, 1101)
 ⊢ (1, q1, 101)
@@ -272,6 +275,7 @@
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l149.svg" alt="Grafo"></p>
 <p>F = {qf} · 12 estados (con qf) · □ = blanco</p>
 <p><strong>b)</strong> Igual estructura: (1) q0–q2 verifican <strong>a*b*c*</strong>; (2) q3 vuelve; (3) q4 toma la <strong>primera a o b sin marcar</strong> (a → A, b → B) y q5 busca una <strong>c</strong> para marcarla (c → C); (4) si q4 encuentra C o □, ya no quedan a/b: q7 verifica que <strong>no sobre ninguna c</strong>; (5) q8 restaura.</p>
 <table>
@@ -380,6 +384,7 @@
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l277.svg" alt="Grafo"></p>
 <p>F = {qf} · 10 estados (con qf) · □ = blanco</p>
 <p>Ejemplo: abccc → se rechaza porque sobra una c (q7 lee c y se traba). λ se acepta (n = m = k = 0).</p>
 <p><strong>c)</strong> Se comparan el <strong>primero sin marcar de la izquierda</strong> con el <strong>último sin marcar de la derecha</strong>:</p>
@@ -476,6 +481,7 @@
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l392.svg" alt="Grafo"></p>
 <p>F = {qf} · 9 estados (con qf) · □ = blanco</p>
 <p>Casos: ab#ba ✓; ab#ab ✗ (q4 espera b y lee a); a#ba ✗ (sobra la b); # ✓ (w = λ); aa ✗ (no hay #: se marcan las dos a y q0 llega al □ sin haber encontrado el #).</p>
 </details>
@@ -599,6 +605,7 @@
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l497.svg" alt="Grafo"></p>
 <p>F = {qf} · 9 estados (con qf) · □ = blanco</p>
 <p>Traza de 21 → 21*21:</p>
 <pre><code>(λ, q0, 21)
@@ -795,6 +802,7 @@
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l648.svg" alt="Grafo"></p>
 <p>F = {qf} · 12 estados (con qf) · □ = blanco</p>
 <p>Si en q4/q5/q6 se lee el □, la palabra derecha es más corta: se va directo a q10.</p>
 </details>
@@ -891,6 +899,7 @@ Al llegar al □: con acarreo 0 termina; con acarreo c &gt; 0 escribe c y termin
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l813.svg" alt="Grafo"></p>
 <p>F = {qf} · 5 estados (con qf) · □ = blanco</p>
 <p><strong>5 estados ≤ 6</strong> ✓ (q0, q1, q2, q3, qf).</p>
 <pre><code>(5, q0, 9)
@@ -941,6 +950,7 @@ Al llegar al □: con acarreo 0 termina; con acarreo c &gt; 0 escribe c y termin
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l914.svg" alt="Grafo"></p>
 <p>F = {qf} · 4 estados (con qf) · □ = blanco</p>
 <p><strong>b) Suma unaria sin destruir</strong> (x#y → x#y*1^(x+y)): es la máquina de copia para un solo símbolo, que saltea el #. Cada 1 se marca X y se copia al final.</p>
 <table>
@@ -1005,6 +1015,7 @@ Al llegar al □: con acarreo 0 termina; con acarreo c &gt; 0 escribe c y termin
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l946.svg" alt="Grafo"></p>
 <p>F = {qf} · 7 estados (con qf) · □ = blanco</p>
 <p><strong>c) Comparación</strong> f(x, y) = 0 si x = y, 1 si x &gt; y, 2 si x &lt; y. Se marca un 1 de x (q0 → X) y uno de y (q2 → X), alternando:</p>
 <ul>
@@ -1106,6 +1117,7 @@ Al llegar al □: con acarreo 0 termina; con acarreo c &gt; 0 escribe c y termin
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l1015.svg" alt="Grafo"></p>
 <p>F = {qf} · 11 estados (con qf) · □ = blanco</p>
 <p><strong>d) Cuadrado unario, puede destruir</strong> (1ⁿ → *1^(n²)), en dos fases:</p>
 <ol>
@@ -1262,6 +1274,7 @@ Al llegar al □: con acarreo 0 termina; con acarreo c &gt; 0 escribe c y termin
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l1115.svg" alt="Grafo"></p>
 <p>F = {qf} · 16 estados (con qf) · □ = blanco</p>
 <p><strong>e) Sucesor binario, puede destruir:</strong> ir al final y sumar 1 con acarreo: 1 → 0 y sigo a la izquierda; 0 o □ → 1 y termino. 1011 → 1100, 11 → 100.</p>
 <table>
@@ -1288,6 +1301,7 @@ Al llegar al □: con acarreo 0 termina; con acarreo c &gt; 0 escribe c y termin
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l1267.svg" alt="Grafo"></p>
 <p>F = {qf} · 3 estados (con qf) · □ = blanco</p>
 <p><strong>f) Resto de dividir por 3 (unario):</strong> el resto se guarda en el estado (q0/q1/q2) y al final se escribe *1^(n mod 3).</p>
 <table>
@@ -1326,6 +1340,7 @@ Al llegar al □: con acarreo 0 termina; con acarreo c &gt; 0 escribe c y termin
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l1293.svg" alt="Grafo"></p>
 <p>F = {qf} · 6 estados (con qf) · □ = blanco</p>
 <p><strong>g) Antecesor (binario, puede destruir):</strong> ir al final y restar 1 con préstamo: 0 → 1 y sigo a la izquierda; 1 → 0 y termino. Si se llega al □ el número era 0: q2 deshace los cambios (0 no tiene antecesor en ℕ) y deja la cadena como estaba. 1100 → 1011.</p>
 <table>
@@ -1358,6 +1373,7 @@ Al llegar al □: con acarreo 0 termina; con acarreo c &gt; 0 escribe c y termin
 </tr>
 </tbody>
 </table>
+<p align="center"><img src="../img/ej-05-l1331.svg" alt="Grafo"></p>
 <p>F = {qf} · 4 estados (con qf) · □ = blanco</p>
 <p>Para decimal: igual, con 0 → 9 (préstamo) y d → d − 1.</p>
 </details>
