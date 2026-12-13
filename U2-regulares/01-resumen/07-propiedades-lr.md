@@ -75,27 +75,108 @@ La construcción de la columna del medio es la de **U3.1** y vale para cualquier
 
 ## Lema del bombeo
 
-**Idea.** Un AFD con n estados que lee una cadena de longitud ≥ n **repite algún estado** (principio del palomar). El tramo entre las dos visitas es un ciclo, y se puede recorrer 0, 1, 2, … veces: la cadena se "bombea" y sigue aceptándose.
+### La idea, sin fórmulas
 
-**Lema 4.1 (Jurado p. 65).** Si L es regular, existe una constante n > 0 tal que **toda** z ∈ L con |z| ≥ n se puede descomponer como z = uvw con:
-1. |v| ≥ 1
-2. |uv| ≤ n
-3. ∀ i ≥ 0: uvⁱw ∈ L
+Un AFD tiene **memoria finita**: solo "sabe" en qué estado está, y tiene n estados. Mirá qué pasa cuando lee una cadena de **n símbolos o más**:
 
-**Uso: solo para demostrar que un lenguaje NO es regular** (por el absurdo). Que un lenguaje cumpla el lema no prueba que sea regular.
+1. Leyendo n símbolos pasa por **n + 1 estados** (contando el inicial).
+2. Pero hay solo n estados distintos, así que **alguno se repite**. Es el principio del palomar: n + 1 palomas en n agujeros.
+3. Volver a un estado en el que ya estuvo significa que recorrió un **rulo** (un ciclo).
+4. Un rulo se puede recorrer **0, 1, 2 o las veces que quieras**: cuando termina de dar la vuelta, el AFD está exactamente en el mismo estado y **no tiene forma de saber cuántas vueltas dio**.
 
-**Receta (como un juego contra un adversario):**
-1. Suponer que L es regular, con constante n (no la elegís vos).
-2. **Elegir vos** una z ∈ L con |z| ≥ n, que dependa de n.
-3. El adversario elige la partición uvw con |uv| ≤ n y |v| ≥ 1: hay que considerar **todas** las posibles.
-4. **Elegir vos** un i tal que uvⁱw ∉ L. Contradicción, así que L no es regular.
+Entonces, si la cadena original se aceptaba, también se aceptan la cadena **sin el rulo** y la cadena **con el rulo repetido**. A eso se le llama "bombear".
 
-**Ejemplo (Jurado Ej. 4.13).** L = {aᵏbᵏ / k ≥ 0}.
-- Supongamos L regular con constante n. Tomamos z = aⁿbⁿ ∈ L, con |z| = 2n ≥ n.
-- Como |uv| ≤ n, **u y v están dentro de las primeras n a's**: v = aʲ con j ≥ 1.
-- Con i = 2: uv²w = aⁿ⁺ʲbⁿ, que tiene más a's que b's, así que ∉ L. **Contradicción: L no es regular.**
+<p align="center"><img src="../img/bombeo-ciclo.svg" alt="Camino con un rulo: u lleva hasta p, v es el rulo, w sigue hasta el final"></p>
 
-(Jurado analiza también las particiones con v en las b's o entre a's y b's. Usando la condición |uv| ≤ n, el único caso posible es v = aʲ, y la prueba queda más corta.)
+La cadena queda partida en tres pedazos, z = **u v w**:
+- **u**: lo que se lee hasta llegar por primera vez al estado que se repite (p).
+- **v**: el rulo, que sale de p y vuelve a p. **No puede ser vacío**, porque algo hay que leer para dar la vuelta.
+- **w**: lo que falta para llegar al final.
+
+**Ejemplo concreto.** El AFD de **ab\*c** y la cadena z = abbc:
+
+<p align="center"><img src="../img/bombeo-abc.svg" alt="AFD de ab*c"></p>
+
+El recorrido es q0 –a→ **q1** –b→ **q1** –b→ q1 –c→ q2. q1 se repite enseguida, así que u = a, v = b (el rulo) y w = bc. Bombeando:
+
+| i (vueltas al rulo) | u vⁱ w | ¿∈ ab\*c? |
+|---|---|---|
+| 0 | a · · bc = abc | ✓ |
+| 1 | a · b · bc = abbc | ✓ (la original) |
+| 2 | a · bb · bc = abbbc | ✓ |
+| 3 | a · bbb · bc = abbbbc | ✓ |
+
+Todas siguen en el lenguaje. **En un lenguaje regular, toda cadena larga tiene un rulo así.**
+
+### ¿Para qué sirve? Para cazar lenguajes que NO son regulares
+
+El lema dice: *"si L es regular, entonces toda cadena larga de L se puede bombear sin salirse de L"*. Dado vuelta (el contrarrecíproco):
+
+> Si encuentro **una** cadena larga de L que **no se puede bombear** sin salirse de L, entonces L **no es regular**.
+
+**Intuición con aⁿbⁿ.** Para aceptar aⁿbⁿ, el autómata tendría que **acordarse de cuántas a leyó** para después pedir la misma cantidad de b. Pero si n es más grande que la cantidad de estados, mientras lee las a **repite un estado**, o sea que da un rulo de a's. Como el AFD no sabe cuántas vueltas dio, aceptaría también la cadena con una vuelta más: más a's que b's. El AFD "se olvida" de lo que contó dentro del rulo. Por eso no existe ningún AFD para aⁿbⁿ.
+
+### El enunciado formal
+
+📘 **Lema 4.1 (Jurado p. 65).** Si L es regular, existe una constante n > 0 tal que **toda** z ∈ L con |z| ≥ n se puede descomponer como z = uvw con:
+1. |v| ≥ 1 — *el rulo lee algo.*
+2. |uv| ≤ n — *el rulo aparece dentro de los primeros n símbolos* (con n símbolos ya se repitió un estado).
+3. ∀ i ≥ 0: uvⁱw ∈ L — *se puede dar cualquier cantidad de vueltas.*
+
+n es, en el fondo, la **cantidad de estados** del AFD. Como no conocés ese AFD (¡estás probando que no existe!), **no sabés cuánto vale n**.
+
+**Uso: solo para demostrar que un lenguaje NO es regular** (por el absurdo). Que un lenguaje cumpla el lema **no** prueba que sea regular.
+
+### Cómo se usa: un juego de 4 jugadas contra un adversario
+
+| Jugada | Quién | Qué hace |
+|---|---|---|
+| 1 | Adversario | Elige n. **Vos no sabés cuánto vale**: trabajás con "n" como letra. |
+| 2 | **Vos** | Elegís una cadena z ∈ L con \|z\| ≥ n, escrita **en función de n** (por ejemplo aⁿbⁿ). |
+| 3 | Adversario | Parte z = uvw como quiera, respetando \|uv\| ≤ n y \|v\| ≥ 1. **Tenés que ganarle a todas las particiones posibles.** |
+| 4 | **Vos** | Elegís un i (0, 2, 3…) tal que uvⁱw ∉ L. |
+
+Si ganás la jugada 4 **contra cualquier partición**, llegaste a una contradicción: L no es regular.
+
+💡 **El truco está en la jugada 2.** La condición |uv| ≤ n te dice que v está **dentro de los primeros n símbolos**. Si elegís z de forma que los primeros n símbolos sean todos iguales (por ejemplo n a's), entonces **v está hecho solo de a's, sí o sí**, y la jugada 3 deja de importar: el adversario tiene una sola opción en la práctica.
+
+### Ejemplo paso a paso: L = {aᵏbᵏ / k ≥ 0} no es regular (📘 Jurado Ej. 4.13)
+
+**Primero, con un número para verlo.** Supongamos que el adversario elige n = 3 (en la prueba real no lo sabés; esto es solo para entender). Elegimos z = aaabbb. Con |uv| ≤ 3 y |v| ≥ 1, el adversario tiene **6 particiones posibles**, y en **todas** v queda dentro de las a:
+
+| u | v | w | uv²w (i = 2) | ¿∈ L? |
+|---|---|---|---|---|
+| λ | a | aabbb | aaaabbb | ✗ (4 a, 3 b) |
+| λ | aa | abbb | aaaaabbb | ✗ |
+| λ | aaa | bbb | aaaaaabbb | ✗ |
+| a | a | abbb | aaaabbb | ✗ |
+| a | aa | bbb | aaaaabbb | ✗ |
+| aa | a | bbb | aaaabbb | ✗ |
+
+Ninguna partición sobrevive: bombear agrega a's sin agregar b's.
+
+**Ahora la prueba de verdad, con n genérico:**
+1. Supongamos que L es regular, con constante n.
+2. Elegimos **z = aⁿbⁿ** ∈ L, con |z| = 2n ≥ n.
+3. Sea cual sea la partición, |uv| ≤ n obliga a que u y v estén **dentro de las primeras n a's**. Entonces v = aʲ con j ≥ 1.
+4. Con i = 2: uv²w = aⁿ⁺ʲbⁿ. Tiene **más a's que b's**, así que ∉ L.
+5. **Contradicción: L no es regular.** ∎
+
+📘 Jurado analiza también las particiones con v en las b's o entre a's y b's. Usando la condición |uv| ≤ n, el único caso posible es v = aʲ, y la prueba queda más corta.
+
+### Bombear "para abajo" (i = 0)
+
+A veces agregar vueltas **no** saca la cadena del lenguaje, y lo que sirve es **sacar el rulo** (i = 0). Ejemplo: L = {aⁱbʲ / i > j} con z = aⁿ⁺¹bⁿ. Si bombeás con i = 2 agregás a's, y la cadena sigue cumpliendo i > j: no sirve. Con **i = 0** sacás a's y quedan **n + 1 − j ≤ n** a's para n b's: ya no hay más a's que b's, así que ∉ L. La prueba completa está en el E3 de esta ejercitación.
+
+**Regla práctica:** si la condición es "**igual**", casi siempre sirve i = 2. Si es "**mayor que**", probá con i = 0.
+
+### Errores típicos con el bombeo
+
+- **Elegir n vos** ("sea n = 3"). n es del adversario; el ejemplo con números es solo para entender.
+- **Elegir vos la partición** ("tomo v = a"). La partición es del adversario: hay que ganar **para todas**.
+- **Elegir una z que no depende de n** (por ejemplo z = aabb). Tiene que valer |z| ≥ n para un n que no conocés.
+- **Olvidar que i puede ser 0.**
+- **Usar el lema para probar que L SÍ es regular.** No sirve: hay lenguajes no regulares que igual se bombean. Para probar que es regular, construí un AF, una ER o una GR.
 
 > ⚠️ **Lenguaje finito ≠ no regular.** L = {aⁿbⁿ / n fijo} o {aⁿbⁿ / n ≤ 1000} es **finito, y entonces regular** (apunte `LR.pdf`). El bombeo no se contradice: basta con tomar la constante mayor que la palabra más larga, y el "∀ z con |z| ≥ n" queda vacío.
 

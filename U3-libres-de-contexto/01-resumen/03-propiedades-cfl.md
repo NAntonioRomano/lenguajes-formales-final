@@ -52,27 +52,86 @@ Se simulan **en paralelo** un AP de L y un AFD de R. El estado es (p, q), y la p
 
 ## Lema del bombeo para CFL (Jurado Lema 5.1)
 
-Si L es CF, existe n > 0 tal que **toda** z ∈ L con |z| ≥ n se puede descomponer como **z = uvwxy** con:
-1. |vx| ≥ 1 (se bombea algo)
-2. |vwx| ≤ n (la "ventana" bombeada es corta)
-3. ∀ i ≥ 0: uvⁱwxⁱy ∈ L
+### La idea, sin fórmulas
 
-**Idea.** En un árbol de derivación suficientemente alto, algún VN A se **repite** en un camino. El subárbol de A se puede "copiar" dentro de sí mismo: lo que genera el A de arriba a izquierda y derecha del A de abajo son v y x, y se bombean **juntos**.
+Es la misma idea que en regulares (U2.7), pero en vez de un **rulo en un autómata** hay una **repetición en un árbol de derivación**.
+
+1. Una CFG tiene una cantidad **finita** de no terminales.
+2. Una cadena **muy larga** necesita un árbol de derivación **muy alto**: cada producción agrega una cantidad acotada de símbolos.
+3. En un camino largo de la raíz a una hoja aparecen más nodos que no terminales distintos, así que **algún no terminal A se repite** en ese camino.
+4. Que A aparezca **dentro** de sí mismo quiere decir que A ⇒\* v A x: desde A se puede volver a A, "envuelto" en v a la izquierda y x a la derecha.
+
+<p align="center"><img src="../img/bombeo-arbol-1.svg" alt="Árbol con A repetido: z = u v w x y"></p>
+
+Leyendo las hojas de izquierda a derecha, z = **u v w x y**:
+- el A de **abajo** genera **w**;
+- el A de **arriba** genera **v w x**, es decir, agrega v y x alrededor de w;
+- u e y son lo que queda afuera.
+
+Como A ⇒\* vAx, ese "escalón" se puede **repetir** (copiar el subárbol del A de arriba en lugar del A de abajo) o **sacar** (poner directamente el A de abajo):
+
+| i = 0 (sacar el escalón) | i = 2 (repetirlo) |
+|---|---|
+| <img src="../img/bombeo-arbol-0.svg" alt="i = 0: u w y"> | <img src="../img/bombeo-arbol-2.svg" alt="i = 2: u v v w x x y"> |
+| u w y | u **v v** w **x x** y |
+
+**La diferencia clave con regulares:** se bombean **dos** pedazos, **v y x a la vez y la misma cantidad de veces**. Es como un par de paréntesis: cada vuelta agrega uno a la izquierda y uno a la derecha.
+
+### Por qué aⁿbⁿ sí se bombea y aⁿbⁿcⁿ no
+
+**aⁿbⁿ cumple el lema** (y es CF): tomando v = la última a y x = la primera b, cada vuelta agrega **una a y una b juntas**, y el balance se mantiene.
+z = aⁿbⁿ = aⁿ⁻¹ · **a** · λ · **b** · bⁿ⁻¹ → uvⁱwxⁱy = aⁿ⁻¹⁺ⁱ bⁿ⁻¹⁺ⁱ ∈ L para todo i ✓.
+
+**aⁿbⁿcⁿ no lo cumple**: hay **tres** bloques que tienen que crecer juntos, pero el bombeo tiene solo **dos "manos"** (v y x), y además están **cerca** (la ventana vwx mide a lo sumo n). Con dos manos cercanas podés estirar dos bloques vecinos, pero nunca los tres a la vez.
+
+### El enunciado formal
+
+📘 Si L es CF, existe n > 0 tal que **toda** z ∈ L con |z| ≥ n se puede descomponer como **z = uvwxy** con:
+1. |vx| ≥ 1 — *se bombea algo* (v o x, o los dos, no vacíos).
+2. |vwx| ≤ n — *la "ventana" que se bombea es corta* (puede estar en **cualquier** lugar de z).
+3. ∀ i ≥ 0: uvⁱwxⁱy ∈ L — *v y x se repiten juntos, la misma cantidad de veces.*
 
 | | Regulares | CFL |
 |---|---|---|
+| Qué se repite | un rulo del AFD | un no terminal en el árbol |
 | Partición | uvw | uvwxy |
-| Se bombea | v | v y x **a la vez** |
-| Restricción | \|uv\| ≤ n (al principio) | \|vwx\| ≤ n (en cualquier lugar) |
+| Se bombea | v | v **y** x, a la vez |
+| Restricción | \|uv\| ≤ n: el rulo está **al principio** | \|vwx\| ≤ n: la ventana está **en cualquier lugar**, pero es corta |
 
-**Ejemplo: L = {aⁿbⁿcⁿ / n ≥ 0} no es CF.**
-- Supongamos L CF con constante n. Sea z = aⁿbⁿcⁿ ∈ L.
-- Como |vwx| ≤ n, la ventana vwx **no puede contener a's y c's a la vez**: entre la última a y la primera c hay n b's.
-- Si v o x contienen dos símbolos distintos (por ejemplo, v = ab), al bombear con i = 2 aparece "abab": se rompe el orden, así que ∉ L.
-- Si no, v y x tienen un solo tipo de símbolo cada uno, y entre los dos tocan **a lo sumo dos** de los tres bloques. Con i = 2 crecen uno o dos bloques y **al menos uno queda igual**, así que las cantidades dejan de ser iguales: ∉ L.
-- **Contradicción: no es CF.**
+El juego es el mismo que en regulares: el adversario elige n, **vos** elegís z, el adversario elige la partición (hay que ganarle a **todas**), y **vos** elegís i. La diferencia es que ahora no sabés **dónde** está la ventana, así que hay que **analizar por casos** según dónde cae.
+
+### Ejemplo paso a paso: L = {aⁿbⁿcⁿ / n ≥ 0} no es CF
+
+**Primero, con un número para verlo.** Si n = 3, z = aaa bbb ccc. La ventana vwx mide **a lo sumo 3**, y entre la última a y la primera c hay 3 b's: **la ventana no puede tocar a's y c's a la vez**. Las ubicaciones posibles son:
+
+| La ventana vwx cae en… | Al bombear con i = 2 crece(n)… | Queda igual | ¿∈ L? |
+|---|---|---|---|
+| solo a's | las a | b y c | ✗ |
+| a's y b's | a y/o b | **c** | ✗ |
+| solo b's | las b | a y c | ✗ |
+| b's y c's | b y/o c | **a** | ✗ |
+| solo c's | las c | a y b | ✗ |
+
+En todos los casos **al menos un bloque no crece**, así que las tres cantidades dejan de ser iguales.
+
+**Ahora la prueba de verdad, con n genérico:**
+1. Supongamos que L es CF, con constante n.
+2. Elegimos **z = aⁿbⁿcⁿ** ∈ L, con |z| = 3n ≥ n.
+3. Como |vwx| ≤ n, la ventana **no puede contener a's y c's a la vez**: entre la última a y la primera c hay n b's.
+4. **Caso A: v o x mezclan dos símbolos** (por ejemplo, v = ab). Con i = 2 aparece "…abab…": se rompe el orden a\*b\*c\*, así que ∉ L.
+5. **Caso B: v y x tienen un solo tipo de símbolo cada uno.** Entre los dos tocan **a lo sumo dos** de los tres bloques. Con i = 2 crecen uno o dos bloques y **al menos uno queda igual**: las cantidades dejan de ser iguales, así que ∉ L.
+6. **Contradicción en todos los casos: L no es CF.** ∎
 
 Igual que en los regulares, el lema **solo sirve para probar que NO es CF**.
+
+> 💡 **Antes de bombear, probá con propiedades de cierre** (sección anterior): suele ser más corto. Por ejemplo, ww no es CF porque ww ∩ a⁺b⁺a⁺b⁺ = {aⁿbᵐaⁿbᵐ}, que tiene bloques cruzados. Cuando el lenguaje es "tres bloques atados" o "bloques cruzados", la intuición de las **dos manos cercanas** te dice enseguida que no es CF.
+
+> ✏️ **Probalo.** ¿Qué z elegirías para probar que L = {aⁿbᵐcⁿdᵐ / n, m ≥ 1} no es CF? ¿Por qué la ventana corta te ayuda?
+
+<details>
+<summary>Respuesta</summary>
+<p>z = aⁿbⁿcⁿdⁿ. La ventana vwx mide a lo sumo n, así que no puede tocar las a y las c a la vez (en el medio hay n b's), ni las b y las d (en el medio hay n c's). Si v o x mezclan símbolos, al bombear se rompe el orden. Si no, al bombear con i = 2 crecen las a sin las c (o al revés), o las b sin las d (o al revés). En todos los casos ∉ L: no es CF. Son las &quot;flechas cruzadas&quot; de U3.1: a con c y b con d.</p>
+</details>
 
 ## Ubicar un lenguaje en la jerarquía
 

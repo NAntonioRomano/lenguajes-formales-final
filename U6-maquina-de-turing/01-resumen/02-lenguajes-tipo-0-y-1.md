@@ -63,6 +63,19 @@ Ejemplos típicos: **aⁿbⁿcⁿ**, {ww}, {a^(n²)}. Son tipo 1 y no CF.
 
 **Diferencias de potencia por la memoria:** el AF no tiene memoria; el AP tiene una **pila** (solo ve el tope); el ALA tiene una cinta del **tamaño de la entrada**; la MT tiene una cinta **infinita**.
 
+### ¿Hay lema del bombeo para tipo 1 y tipo 0?
+
+**No, al menos no en la materia.** El bombeo funciona en U2 y U3 porque la memoria tiene una "forma" que obliga a repetir algo:
+- en un **AF**, los estados son finitos, así que se repite un estado y aparece un rulo (U2.7);
+- en una **CFG**, los no terminales son finitos y el árbol crece, así que se repite un no terminal (U3.3).
+
+Una MT no tiene esa limitación: la cinta es **infinita** y la puede leer y escribir en cualquier orden, así que no hay nada que se vea obligada a repetir. Por eso, para mostrar que un lenguaje **no es** recursivo o **no es** RE, se usan otras herramientas:
+- **Diagonalización**, como en el problema de la parada.
+- **Reducción**: "si pudiera decidir L, podría decidir la parada".
+- **Cardinalidad**: hay lenguajes que no son RE porque hay más lenguajes que MT.
+
+Para ubicar un lenguaje en la jerarquía, el bombeo te lleva hasta acá: "no es tipo 3" (bombeo de U2) y "no es tipo 2" (bombeo de U3). Para mostrar que **es** tipo 1 o tipo 0, se construye la MT (o el ALA, o la gramática).
+
 ## Errores frecuentes
 
 - Decir "todo lenguaje es reconocido por alguna MT": **no**, hay lenguajes no RE.
