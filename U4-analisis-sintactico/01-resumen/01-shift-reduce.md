@@ -150,11 +150,253 @@ Producciones: (0) S' → S, (1) S → (S), (2) S → a.
 | 0 ( 2 S 4 ) 5 | $ | R1. Desapilo 3; Ir_A[0, S] = 1 |
 | 0 S 1 | $ | **Acepta** |
 
+
+## ¿De dónde sale la tabla? Método paso a paso
+
+La tabla de arriba no se inventa: sale de un **autómata** construido a partir de la gramática. El método completo tiene tres pasos:
+
+1. Aumentar la gramática.
+2. Armar el autómata de ítems (AFD canónico).
+3. Leer la tabla del autómata.
+
+### La idea, en criollo
+
+El analizador mira la pila y tiene que decidir: **¿ya tengo arriba un lado derecho completo para reducir, o tengo que seguir leyendo?** Para decidir rápido, lleva la cuenta de **"por dónde voy"** en cada producción que podría estar armando.
+
+- **Ítem = "por dónde voy" en una producción.** Se escribe la producción con un **punto**: lo que está a la izquierda del punto ya lo vi, y lo que está a la derecha todavía lo espero. S → (·S) quiere decir "ya vi el paréntesis que abre; ahora espero una S y después el que cierra".
+- **Estado = todas las producciones en las que podría estar en este momento**, cada una con su punto. El analizador no sabe todavía cuál de ellas es la buena, así que las sigue todas en paralelo, como un AFND convertido a AFD.
+- **Clausura = "si espero una S, también estoy al principio de cada forma de armar una S".** Si tengo un punto justo antes de un no terminal, agrego todas sus producciones con el punto al principio.
+- **Transición = "si ahora veo X, ¿dónde quedo?".** De las producciones del estado que esperaban X, avanzo el punto un lugar, y descarto las que no esperaban X. Después vuelvo a hacer clausura.
+- **Punto al final = "ya vi el lado derecho entero: puedo reducir".**
+
+Leer la tabla del autómata es directo:
+
+| Lo que ves en el autómata | Lo que va en la tabla |
+|---|---|
+| Flecha con un **terminal** | **shift** (Sj) |
+| Flecha con un **no terminal** | **Ir_A** (el número de estado) |
+| Estado con un ítem con el **punto al final** | **reduce** (Rk) |
+| Estado con **S' → S·** | **Acepta** en la columna $ |
+
+### Notación técnica
+
+- **Gramática aumentada:** se agrega la producción (0) **S' → S**. Así hay un único ítem de aceptación, S' → S·.
+- **Ítem LR(0):** A → α·β, donde A → αβ es una producción. A → αβ· es un **ítem completo**.
+- **CLAUSURA(I):** contiene todos los ítems de I. Además, si A → α·Bβ ∈ CLAUSURA(I) y B → γ es una producción, entonces B → ·γ ∈ CLAUSURA(I). Se repite hasta que no se agregue nada.
+- **Ir_A(I, X)** = CLAUSURA({A → αX·β / A → α·Xβ ∈ I}), con X ∈ VT ∪ VN.
+- **Estado inicial:** I0 = CLAUSURA({S' → ·S}). Después se aplica Ir_A a cada estado con cada símbolo que aparezca después de un punto. Si sale un conjunto nuevo, es un estado nuevo; si ya existía, la flecha va al existente. Se termina cuando no aparecen estados nuevos.
+
+### Ejemplo: armar el autómata de S → (S) | a
+
+**Paso 0: aumentar y numerar.** (0) S' → S (1) S → (S) (2) S → a
+
+**Paso 1: estado inicial.**
+
+- Arranco con S' → ·S: "espero una S".
+- Hay un punto antes de S, así que hago clausura y agrego las dos formas de armar una S: S → ·(S) y S → ·a.
+- En esos ítems el punto queda antes de **terminales** ( y a, así que la clausura no agrega nada más.
+
+I0 = CLAUSURA({S' → ·S}) = {S' → ·S, S → ·(S), S → ·a}
+
+<p align="center"><img src="../img/sr-paso1.svg" alt="Paso 1: estado I0"></p>
+
+**Paso 2: transiciones de I0.** Los símbolos que aparecen después de un punto en I0 son **S**, **(** y **a**. Pruebo cada uno:
+
+| Transición | Avanzo el punto en… | Clausura agrega | Resultado |
+|---|---|---|---|
+| Ir_A(I0, S) | S' → ·S ⇒ S' → S· | nada (el punto está al final) | **I1** = {S' → S·} (nuevo) |
+| Ir_A(I0, ( ) | S → ·(S) ⇒ S → (·S) | punto antes de S: S → ·(S), S → ·a | **I2** = {S → (·S), S → ·(S), S → ·a} (nuevo) |
+| Ir_A(I0, a) | S → ·a ⇒ S → a· | nada | **I3** = {S → a·} (nuevo) |
+
+<p align="center"><img src="../img/sr-paso2.svg" alt="Paso 2: transiciones de I0"></p>
+
+**Paso 3: transiciones de los estados nuevos.**
+
+- I1 e I3 no tienen nada después del punto, así que no tienen transiciones.
+- I2 tiene **S**, **(** y **a** después del punto:
+
+| Transición | Avanzo el punto en… | Clausura agrega | Resultado |
+|---|---|---|---|
+| Ir_A(I2, S) | S → (·S) ⇒ S → (S·) | nada (el punto está antes de un terminal) | **I4** = {S → (S·)} (nuevo) |
+| Ir_A(I2, ( ) | S → ·(S) ⇒ S → (·S) | S → ·(S), S → ·a | igual a **I2**: es un lazo |
+| Ir_A(I2, a) | S → ·a ⇒ S → a· | nada | igual a **I3**: ya existe |
+
+**Paso 4:** Ir_A(I4, ) ) = {S → (S)·} = **I5**, que es nuevo. I5 no tiene nada después del punto. No aparecen más estados, así que **terminé: 6 estados, de I0 a I5.**
+
+<p align="center"><img src="../img/sr-paso3.svg" alt="Paso 3 y 4: AFD canónico completo"></p>
+
+> 💡 **Cómo darte cuenta de que un estado "ya existe":** compará el **conjunto de ítems** completo, después de la clausura, no solo el ítem que avanzaste. Ir_A(I2, ( ) da exactamente los mismos tres ítems que I2, así que es I2.
+
+### Ejemplo: del autómata a la tabla, fila por fila
+
+Recorro cada estado y miro sus flechas salientes y sus ítems completos:
+
+| Estado | En el autómata… | En la tabla |
+|---|---|---|
+| I0 | ( → I2, a → I3 (terminales) · S → I1 (VN) | S2 en (, S3 en a · **1** en Ir_A[0, S] |
+| I1 | contiene S' → S· | **Acepta** en $ |
+| I2 | ( → I2, a → I3 · S → I4 | S2 en (, S3 en a · **4** en Ir_A[2, S] |
+| I3 | ítem completo S → a·, que es la producción **2** | **R2 en toda la fila** |
+| I4 | ) → I5 | S5 en ) |
+| I5 | ítem completo S → (S)·, que es la producción **1** | **R1 en toda la fila** |
+
+El resultado es exactamente la tabla del ejemplo de arriba.
+
+> ⚠️ En **LR(0)** el reduce va en **toda la fila**, porque no mira el próximo token. En **SLR** va solo en las columnas de SIGUIENTE(A) (ver [U4.3](./03-slr-y-lr1.md)). Si una celda queda con dos acciones, hay un **conflicto** (ver [U4.2](./02-lr0.md)).
+
+### Por qué la pila guarda estados
+
+El estado en el tope **resume toda la pila**: es el estado al que llega el autómata leyendo la pila desde el fondo. Así no hay que volver a recorrer la pila después de cada paso.
+
+**Al reducir** por A → β, se sacan |β| símbolos. El estado que queda descubierto es donde estaba el autómata **antes** de leer β, y desde ahí se sigue la flecha con **A**. Eso es Ir_A.
+
+En la traza de ((a)): R2 en el estado 3 saca la a, deja al descubierto el estado 2, e Ir_A[2, S] = 4 es justamente la flecha I2 –S→ I4 del grafo.
+
+> ✏️ **Probalo.** Armá el AFD canónico y la tabla LR(0) de S → aS | b. Después hacé la traza de aab.
+
+<details>
+<summary>Respuesta</summary>
+<p>(0) S' → S (1) S → aS (2) S → b</p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Ítems</th>
+<th>Transiciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I0</td>
+<td>S' → ·S · S → ·aS · S → ·b</td>
+<td>S → I1, a → I2, b → I3</td>
+</tr>
+<tr>
+<td>I1</td>
+<td>S' → S·</td>
+<td>(acepta con $)</td>
+</tr>
+<tr>
+<td>I2</td>
+<td>S → a·S · S → ·aS · S → ·b</td>
+<td>S → I4, a → I2, b → I3</td>
+</tr>
+<tr>
+<td>I3</td>
+<td>S → b·</td>
+<td></td>
+</tr>
+<tr>
+<td>I4</td>
+<td>S → aS·</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p align="center"><img src="../img/sr-probalo.svg" alt="AFD canónico de S → aS | b"></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>a</th>
+<th>b</th>
+<th>$</th>
+<th>S</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>S2</td>
+<td>S3</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td>Acepta</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>S2</td>
+<td>S3</td>
+<td></td>
+<td>4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>R2</td>
+<td>R2</td>
+<td>R2</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>R1</td>
+<td>R1</td>
+<td>R1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Pila</th>
+<th>Entrada</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>aab$</td>
+<td>S2</td>
+</tr>
+<tr>
+<td>0 a 2</td>
+<td>ab$</td>
+<td>S2</td>
+</tr>
+<tr>
+<td>0 a 2 a 2</td>
+<td>b$</td>
+<td>S3</td>
+</tr>
+<tr>
+<td>0 a 2 a 2 b 3</td>
+<td>$</td>
+<td>R2: saco 1, queda 2; Ir_A[2, S] = 4</td>
+</tr>
+<tr>
+<td>0 a 2 a 2 S 4</td>
+<td>$</td>
+<td>R1: saco 2 (a, S), queda 2; Ir_A[2, S] = 4</td>
+</tr>
+<tr>
+<td>0 a 2 S 4</td>
+<td>$</td>
+<td>R1: saco 2, queda 0; Ir_A[0, S] = 1</td>
+</tr>
+<tr>
+<td>0 S 1</td>
+<td>$</td>
+<td><strong>Acepta</strong></td>
+</tr>
+</tbody>
+</table>
+<p>No hay conflictos: ningún estado con un ítem completo tiene otro ítem. Es <strong>LR(0)</strong>.</p>
+</details>
+
 ## Errores frecuentes
 
 - Confundir "coincide con un lado derecho" con "es pivote".
 - En una reducción, desapilar |β| **estados** pero olvidarse de consultar Ir_A con el estado que **quedó** en el tope.
 - Avanzar la entrada al reducir: solo se avanza al desplazar.
+- Al armar el autómata, olvidar la **clausura** después de avanzar el punto, o crear un estado "nuevo" que en realidad ya existía (comparar el conjunto completo de ítems).
 - Pensar que la tabla de símbolos o el manejo de errores son etapas: son **funciones** transversales.
 
 ## Puntos clave

@@ -5,39 +5,75 @@
 
 ## Introducción
 
-LR(0) reduce "a ciegas", y por eso muchas gramáticas razonables tienen conflictos. **SLR** agrega una idea simple: **reducir A → β solo si el próximo token puede venir después de A**, es decir, si está en SIGUIENTE(A). Cuando eso tampoco alcanza, **LR(1)** lleva el símbolo de anticipación **dentro de cada ítem**.
+**En criollo:** LR(0) reduce **a ciegas**. Apenas ve un lado derecho completo, reduce, sin mirar qué viene en la entrada. Por eso choca cada vez que en un mismo estado hay un ítem completo y algo más: no sabe si reducir o seguir leyendo.
+
+**SLR** (*Simple LR*) agrega una pregunta de sentido común antes de reducir por A → β: **¿el próximo token puede venir después de una A?** Si no puede, reducir llevaría a un error seguro, así que no reduce en esa columna. Ese conjunto de "tokens que pueden venir después de A" es **SIGUIENTE(A)**. Para calcularlo hace falta **PRIMERO**.
+
+**Técnicamente:** SLR usa el **mismo AFD canónico LR(0)** y solo cambia la regla del reduce: Rk va en las columnas de **SIGUIENTE(A)**, no en toda la fila.
+
+> ℹ️ **LR(1) y LALR no entran en el temario de la cátedra.** Las secciones sobre ellos quedan al final como referencia. Lo que se evalúa es: AFD canónico, tabla LR(0), tabla SLR, conflictos y traza.
 
 ## PRIMERO (FIRST)
 
-**PRIMERO(α)** = terminales con los que pueden **empezar** las cadenas derivadas de α, más **λ** si α ⇒\* λ.
+**En criollo:** PRIMERO(α) responde **"¿con qué terminal puede empezar algo que salga de α?"**. Si α puede desaparecer por completo (derivar λ), también se anota λ.
 
-| Regla | |
-|---|---|
-| P1 | Si X es terminal: PRIMERO(X) = {X} |
-| P2 | Si X → λ: λ ∈ PRIMERO(X) |
-| P3 | Si X → Y1Y2…Yk: a ∈ PRIMERO(X) si a ∈ PRIMERO(Yi) y **λ está en todos** los PRIMERO(Y1)…PRIMERO(Yi−1). Si λ está en todos, λ ∈ PRIMERO(X) |
+**Técnicamente:** **PRIMERO(α)** = terminales con los que pueden **empezar** las cadenas derivadas de α, más **λ** si α ⇒\* λ.
+
+| Regla | | En criollo |
+|---|---|---|
+| P1 | Si X es terminal: PRIMERO(X) = {X} | un terminal empieza consigo mismo |
+| P2 | Si X → λ: λ ∈ PRIMERO(X) | X puede desaparecer |
+| P3 | Si X → Y1Y2…Yk: a ∈ PRIMERO(X) si a ∈ PRIMERO(Yi) y **λ está en todos** los PRIMERO(Y1)…PRIMERO(Yi−1). Si λ está en todos, λ ∈ PRIMERO(X) | miro el primer símbolo; si puede desaparecer, miro también el segundo, y así |
+
+**Ejemplo, aplicando P3 paso a paso.** S → ABc, A → aA | λ, B → bB | λ.
+- PRIMERO(A) = {a, λ}: por A → aA empieza con a, y por A → λ puede desaparecer.
+- PRIMERO(B) = {b, λ}, por lo mismo.
+- PRIMERO(S), con S → ABc:
+  - A aporta {a}. Como A puede desaparecer, sigo.
+  - B aporta {b}. Como B puede desaparecer, sigo.
+  - c aporta {c}, y es terminal, así que corto.
+  - Resultado: **{a, b, c}**, sin λ, porque c no desaparece.
 
 ## SIGUIENTE (FOLLOW)
 
-**SIGUIENTE(A)** = terminales que pueden aparecer **inmediatamente a la derecha** de A en alguna forma sentencial, más **$** si A puede quedar al final.
+**En criollo:** SIGUIENTE(A) responde **"¿qué terminal puede aparecer justo después de una A?"**. Se mira cada lugar donde A aparece en un **lado derecho** y se pregunta qué hay a su derecha:
+- **Hay algo después de A:** lo que sigue a A es aquello con lo que empiece eso. Eso es PRIMERO de lo que sigue.
+- **A está al final** de la producción X → …A, o lo que sigue puede desaparecer: después de A viene **lo mismo que viene después de X**, porque A cierra a X. Así SIGUIENTE(X) se "hereda" a A.
+- **El axioma** puede estar al final de todo: se le pone **$**, el fin de cadena.
 
-| Regla | |
-|---|---|
-| S1 | $ ∈ SIGUIENTE(S), con S el axioma |
-| S2 | Si A → αBβ: PRIMERO(β) − {λ} ⊆ SIGUIENTE(B) |
-| S3 | Si A → αB, o A → αBβ con λ ∈ PRIMERO(β): SIGUIENTE(A) ⊆ SIGUIENTE(B) |
+**Técnicamente:** **SIGUIENTE(A)** = terminales que pueden aparecer **inmediatamente a la derecha** de A en alguna forma sentencial, más **$** si A puede quedar al final.
 
-S3 se aplica hasta que no cambie nada, porque las inclusiones se encadenan.
+| Regla | | En criollo |
+|---|---|---|
+| S1 | $ ∈ SIGUIENTE(S), con S el axioma | después del axioma viene el fin de cadena |
+| S2 | Si A → αBβ: PRIMERO(β) − {λ} ⊆ SIGUIENTE(B) | lo que viene después de B es con lo que empieza β |
+| S3 | Si A → αB, o A → αBβ con λ ∈ PRIMERO(β): SIGUIENTE(A) ⊆ SIGUIENTE(B) | si B cierra a A, lo que sigue a A también sigue a B |
+
+S3 se aplica hasta que no cambie nada, porque las inclusiones se encadenan. Una inclusión SIGUIENTE(A) ⊆ SIGUIENTE(A), por ejemplo en A → aA, no aporta nada y se ignora.
+
+> 💡 **Método en dos fases** (como Jurado):
+> 1. Recorré **todas** las producciones buscando cada VN en los lados derechos y anotá lo que aportan S1 y S2.
+> 2. Anotá las inclusiones de S3 y propagalas hasta que nada cambie.
+>
+> **λ nunca va en SIGUIENTE.**
 
 **Ejemplo con λ.** S → ABc, A → aA | λ, B → bB | λ.
-- PRIMERO(A) = {a, λ}, PRIMERO(B) = {b, λ}, PRIMERO(S) = {a, b, c} (A y B pueden desaparecer y queda c).
-- SIGUIENTE(S) = {$}.
-- SIGUIENTE(A): por S2 en S → A·Bc, PRIMERO(Bc) = {b, c}. Además, en A → aA, por S3 SIGUIENTE(A) ⊆ SIGUIENTE(A). Resultado: **{b, c}**.
-- SIGUIENTE(B): por S2 en S → AB·c, {c}; en B → bB, S3. Resultado: **{c}**.
+
+| VN | Dónde aparece en un lado derecho | Fase 1 (S1/S2) | Fase 2 (S3) | SIGUIENTE |
+|---|---|---|---|---|
+| S | en ningún lado (axioma) | $ | — | **{$}** |
+| A | S → A·Bc: después viene Bc | PRIMERO(Bc) − λ = {b, c} | A → aA·: SIGUIENTE(A) ⊆ SIGUIENTE(A), no aporta | **{b, c}** |
+| B | S → AB·c: después viene c | {c} | B → bB·: SIGUIENTE(B) ⊆ SIGUIENTE(B), no aporta | **{c}** |
+
+PRIMERO(Bc) = {b, c} porque B puede desaparecer y entonces empieza con c.
 
 **Ejemplo clásico** (expresiones): E → E + T | T, T → T \* F | F, F → (E) | id.
 PRIMERO(E) = PRIMERO(T) = PRIMERO(F) = {(, id}.
 SIGUIENTE(E) = {$, +, )} · SIGUIENTE(T) = {$, +, ), \*} · SIGUIENTE(F) = {$, +, ), \*}.
+
+- E toma $ por S1, + por E → E·+T y ) por F → (E·).
+- T hereda todo SIGUIENTE(E) por S3, porque T cierra a E en E → E + T y en E → T. Además suma \* por T → T·\*F.
+- F hereda todo SIGUIENTE(T) por S3, en T → T \* F y en T → F.
 
 📘 **Jurado** los llama **INIC** (iniciales) y **SEG** (seguidores), y calcula SEG en dos fases: primero "lo que viene después" (situaciones A, B, C) y después las inclusiones (D, E). El resultado es el mismo.
 
@@ -50,31 +86,135 @@ SIGUIENTE(E) = {$, +, )} · SIGUIENTE(T) = {$, +, ), \*} · SIGUIENTE(F) = {$, +
 
 ## Tabla SLR
 
-**Igual que LR(0)** (mismo AFD canónico, mismos shifts e Ir_A), **salvo los reduce**:
+**En criollo:** se arma igual que la LR(0), pero cada reduce va **solo donde tiene sentido**: en las columnas de los tokens que pueden venir después del VN al que reducís. Las otras celdas de esa fila quedan vacías, o sea error, o libres para un shift. Así desaparecen muchos conflictos.
 
-> Si Iᵢ contiene [A → β·] (producción k), poner **Rk solo en las columnas de SIGUIENTE(A)**.
+**Método:**
+1. Armar el **AFD canónico LR(0)**, exactamente como en [U4.2](./02-lr0.md).
+2. Calcular **PRIMERO** y **SIGUIENTE** de cada VN.
+3. Llenar la tabla:
+   - **Shifts e Ir_A:** iguales que en LR(0).
+   - **Acepta** en [i, $] si Iᵢ contiene S' → S·.
+   - **Reduce:** si Iᵢ contiene [A → β·] (producción k), poner **Rk solo en las columnas de SIGUIENTE(A)**.
+4. Si alguna celda quedó con dos acciones, **no es SLR**. Hay que indicar la celda y explicar por qué el token está en SIGUIENTE.
 
-**Ejemplo de la cátedra:** (1) S → Ab (2) S → A (3) A → b.
-SIGUIENTE(S) = {$}, SIGUIENTE(A) = {b, $}.
+> ⚠️ El SIGUIENTE es del VN del **lado izquierdo** de la producción que reducís, no de lo que está a la derecha.
+
+### Ejemplo de la cátedra: S → Ab | A, A → b
+
+(0) S' → S (1) S → Ab (2) S → A (3) A → b
+
+**Paso 1: AFD.** Es el mismo que en [U4.2](./02-lr0.md), donde LR(0) tenía un conflicto en I2:
+
+<p align="center"><img src="../img/slr-ab.svg" alt="AFD de S → Ab | A, A → b"></p>
+
+**Paso 2: SIGUIENTE.**
+- SIGUIENTE(S) = {$}, por S1. S no aparece en ningún lado derecho.
+- SIGUIENTE(A) = {b, $}: b por S → A·b, y $ por S3 en S → A·, porque A cierra a S.
+
+**Paso 3: tabla, fila por fila.**
+
+| Estado | Ítems relevantes | LR(0) ponía… | SLR pone… |
+|---|---|---|---|
+| 0 | flechas b → 3, S → 1, A → 2 | S3 en b · Ir_A 1 y 2 | igual |
+| 1 | S' → S· | Acepta en $ | igual |
+| 2 | S → A·b (shift b → 4) · **S → A·** (R2) | **S4 / R2** en b, R2 en $ | S4 en b · R2 **solo en SIGUIENTE(S) = {$}** |
+| 3 | A → b· (R3) | R3 en toda la fila | R3 en SIGUIENTE(A) = {b, $} |
+| 4 | S → Ab· (R1) | R1 en toda la fila | R1 en SIGUIENTE(S) = {$} |
 
 | | b | $ | S | A |
 |---|---|---|---|---|
-| 0 | S4 | | 1 | 2 |
+| 0 | S3 | | 1 | 2 |
 | 1 | | Acepta | | |
-| 2 | **S3** | **R2** | | |
-| 3 | | R1 | | |
-| 4 | R3 | R3 | | |
+| 2 | **S4** | **R2** | | |
+| 3 | R3 | R3 | | |
+| 4 | | R1 | | |
 
-En el estado 2 (S → A·b, S → A·), R2 va **solo en $** porque b ∉ SIGUIENTE(S). El conflicto LR(0) desaparece: **es SLR**.
+En el estado 2, R2 va **solo en $** porque b ∉ SIGUIENTE(S). El conflicto LR(0) desaparece: **es SLR**.
 
-**SLR detecta errores antes que LR(0)**, porque las celdas vacías aparecen también en los estados de reducción.
+En criollo: si en el estado 2 viene una b, no puede ser que la S ya terminó, porque después de S solo viene el fin de cadena. Entonces esa b es la de S → Ab, y hay que desplazarla.
+
+> 📝 La numeración de estados depende del orden en que los generes. Si numerás distinto, cambian los números de Sj e Ir_A, pero no la estructura de la tabla.
+
+### Ejemplo con producciones λ: S → ABc, A → aA | λ, B → bB | λ
+
+Este ejemplo muestra el caso más común en que **LR(0) falla y SLR no**: las producciones λ.
+
+(0) S' → S (1) S → ABc (2) A → aA (3) A → λ (4) B → bB (5) B → λ
+
+**AFD.** Ojo: el ítem de A → λ es **A → ·**, y es **completo desde el principio**, porque no hay nada que leer.
+
+<p align="center"><img src="../img/slr-lambda.svg" alt="AFD de S → ABc, A → aA | λ, B → bB | λ"></p>
+
+En LR(0), los estados resaltados I0, I2, I3 e I5 tienen un ítem completo (A → · o B → ·) **y** un shift (a o b). En LR(0) son todos conflictos S/R, así que **no es LR(0)**.
+
+**SIGUIENTE** (calculado arriba): SIGUIENTE(A) = {b, c}, SIGUIENTE(B) = {c}, SIGUIENTE(S) = {$}.
+
+| Estado | Ítem completo | Va en… | Shift | ¿Choca? |
+|---|---|---|---|---|
+| 0 | A → · (R3) | b, c | a | no: a ∉ {b, c} |
+| 2 | B → · (R5) | c | b | no: b ∉ {c} |
+| 3 | A → · (R3) | b, c | a | no |
+| 5 | B → · (R5) | c | b | no |
+| 6 | A → aA· (R2) | b, c | — | no |
+| 7 | S → ABc· (R1) | $ | — | no |
+| 8 | B → bB· (R4) | c | — | no |
+
+| | a | b | c | $ | S | A | B |
+|---|---|---|---|---|---|---|---|
+| 0 | S3 | R3 | R3 | | 1 | 2 | |
+| 1 | | | | Acepta | | | |
+| 2 | | S5 | R5 | | | | 4 |
+| 3 | S3 | R3 | R3 | | | 6 | |
+| 4 | | | S7 | | | | |
+| 5 | | S5 | R5 | | | | 8 |
+| 6 | | R2 | R2 | | | | |
+| 7 | | | | R1 | | | |
+| 8 | | | R4 | | | | |
+
+**Es SLR.** Traza de "ac":
+
+| Pila | Entrada | Acción |
+|---|---|---|
+| 0 | ac$ | S3 |
+| 0 a 3 | c$ | R3: A → λ. Desapilo **0** símbolos; Ir_A[3, A] = 6 |
+| 0 a 3 A 6 | c$ | R2: A → aA. Desapilo 2; Ir_A[0, A] = 2 |
+| 0 A 2 | c$ | R5: B → λ. Desapilo 0; Ir_A[2, B] = 4 |
+| 0 A 2 B 4 | c$ | S7 |
+| 0 A 2 B 4 c 7 | $ | R1: desapilo 3; Ir_A[0, S] = 1 |
+| 0 S 1 | $ | **Acepta** |
+
+> 💡 Reducir por una producción λ **no desapila nada**: solo apila el VN y su Ir_A. Es como "inventar" una A vacía en ese punto.
+
+### Cómo detectar conflictos SLR sin armar toda la tabla
+
+**En criollo:** hay conflicto cuando, en un estado, un reduce y otra acción **quieren la misma columna**.
+
+**Técnicamente,** en un estado Iᵢ:
+- **S/R:** hay [A → α·] y [B → β·xγ], con **x ∈ SIGUIENTE(A)**.
+- **R/R:** hay [A → α·] y [B → β·], con **SIGUIENTE(A) ∩ SIGUIENTE(B) ≠ ∅**.
+
+Para hacerlo rápido: buscá los estados con un ítem completo y, en cada uno, compará su SIGUIENTE con los terminales que están después de un punto y con el SIGUIENTE de los otros ítems completos.
+
+### SLR detecta errores antes que LR(0)
+
+En LR(0), un estado de reducción reduce **con cualquier token**, incluso uno que nunca podría venir. En SLR, esas celdas quedan vacías, así que el error salta **antes de reducir**.
+
+Por ejemplo, con S → (S) | a y la cadena "aa":
+
+| | LR(0) | SLR |
+|---|---|---|
+| Paso 1 | 0, entrada aa$: S3 | 0, entrada aa$: S3 |
+| Paso 2 | 0 a 3, entrada a$: R2 (reduce igual) | 0 a 3, entrada a$: **error**, porque a ∉ SIGUIENTE(S) = {), $} |
+| Paso 3 | 0 S 1, entrada a$: **error** | — |
 
 > ✏️ **Probalo.** Con la tabla SLR de E → T + E | T, T → dig, hacé la traza de dig + dig + dig. *(2P 2023)*
 
 <details>
 <summary>Respuesta</summary>
 <p>SIGUIENTE(E) = {$}, SIGUIENTE(T) = {+, $}. Estados: I0 = {E' → ·E, E → ·T+E, E → ·T, T → ·dig}, I1 = {E' → E·}, I2 = {E → T·+E, E → T·}, I3 = {T → dig·}, I4 = {E → T+·E, E → ·T+E, E → ·T, T → ·dig}, I5 = {E → T+E·}.
-Tabla SLR: 0: dig S3, E 1, T 2 · 1: $ Acepta · 2: + S4, $ R2 · 3: + R3, $ R3 · 4: dig S3, E 5, T 2 · 5: $ R1.</p>
+</p>
+<p align="center"><img src="../img/slr-et.svg" alt="AFD de E → T + E | T, T → dig"></p>
+<p>Tabla SLR: 0: dig S3, E 1, T 2 · 1: $ Acepta · 2: + S4, $ R2 · 3: + R3, $ R3 · 4: dig S3, E 5, T 2 · 5: $ R1.</p>
 <table>
 <thead>
 <tr>
@@ -153,12 +293,31 @@ Tabla SLR: 0: dig S3, E 1, T 2 · 1: $ Acepta · 2: + S4, $ R2 · 3: + R3, $ R3 
 
 (1) S → A? (2) S → B! (3) A → a (4) B → a!A
 
-SIGUIENTE(A) = {?, !} (la ! viene de B → a!A, porque SIGUIENTE(B) ⊆ SIGUIENTE(A)).
-El estado Ir_A(I0, a) = {A → a·, B → a·!A}: SLR pone R3 en ? y en !, pero también hay shift por !, así que hay **conflicto S/R en !**.
+**SIGUIENTE:**
+- SIGUIENTE(S) = {$}.
+- SIGUIENTE(B) = {!}, por S → B·!.
+- SIGUIENTE(A) = {?, !}. La ? viene de S → A·?, y la ! viene de B → a!A·, porque SIGUIENTE(B) ⊆ SIGUIENTE(A).
 
-El problema es que SIGUIENTE(A) es **global**: mezcla todos los contextos donde aparece A. En **este** estado, después de A solo puede venir ? (la A de S → A?). La A que va seguida de ! está en otro lugar. Hace falta información **más fina**: eso es LR(1).
+<p align="center"><img src="../img/slr-no.svg" alt="AFD de la gramática no SLR"></p>
 
-## LR(1)
+El estado **I4 = Ir_A(I0, a) = {A → a·, B → a·!A}** tiene:
+- A → a·, completo: SLR pone R3 en SIGUIENTE(A) = {?, !}.
+- B → a·!A, con el punto antes del terminal !: pide S7 en !.
+
+| | ? | ! | a | $ |
+|---|---|---|---|---|
+| 4 | R3 | **R3 / S7** | | |
+
+Hay un **conflicto S/R en [4, !]**, así que **no es SLR**.
+
+**En criollo, por qué falla:** SIGUIENTE(A) es **global**: junta **todos** los lugares donde aparece A en la gramática. Pero en **este** estado, la A que se reduciría es la de S → A?, que está al principio, así que después solo puede venir ?. La A seguida de ! está en otro lugar (B → a!A), y su ! se coló en el SIGUIENTE. SLR no distingue contextos. Para eso hace falta información **más fina**, y eso es LR(1), que está fuera del temario.
+
+En el examen alcanza con decir: "no es SLR por el conflicto S/R en [4, !], porque ! ∈ SIGUIENTE(A) y además hay shift por ! desde B → a·!A".
+
+
+## LR(1) *(fuera del temario de la cátedra; referencia)*
+
+> ℹ️ Esta sección y la de LALR se dejan como material de consulta. La cátedra no evalúa la construcción LR(1).
 
 **Ítem LR(1):** [A → α·β, a], un ítem LR(0) más un **símbolo de anticipación** (*lookahead*) a. Quiere decir que, si se completa, se reduce **solo si el próximo token es a**. 📘 Jurado los llama **símbolos directores del LR-item** y escribe [A ::= x·By, w1, w2].
 
@@ -211,10 +370,15 @@ Se construye la colección LR(1) y se **fusionan los estados con el mismo núcle
 - Poner λ en SIGUIENTE: nunca va (sí puede estar en PRIMERO).
 - En LR(1), copiar el lookahead del ítem padre en vez de calcular **PRIMERO(βa)**.
 - Decir "no es SLR" sin mostrar **la celda** del conflicto y **por qué** el token está en SIGUIENTE.
+- Olvidar que **A → ·** (producción λ) es un ítem **completo**: genera un reduce en ese estado.
+- Al reducir por una producción λ, desapilar algo: se desapilan **0** símbolos.
+- Calcular SIGUIENTE mirando los lados **izquierdos**: se buscan las apariciones del VN en los lados **derechos**.
 
 ## Puntos clave
 
-- SIGUIENTE(A) decide dónde se reduce en SLR. Mismo AFD que LR(0).
+- SLR = mismo AFD y misma tabla que LR(0), pero **Rk (A → β) solo en SIGUIENTE(A)**.
+- SIGUIENTE: S1 ($ al axioma), S2 (PRIMERO de lo que sigue), S3 (si B cierra a A, hereda SIGUIENTE(A)).
+- Conflicto SLR: S/R si x ∈ SIGUIENTE(A) y hay shift por x; R/R si dos SIGUIENTE se cortan.
 - No SLR = SIGUIENTE demasiado grueso. LR(1) = lookahead por ítem, con PRIMERO(βa).
 - LR(0) ⊂ SLR ⊂ LALR ⊂ LR(1). Ambigua ⇒ no es LR(k).
 
