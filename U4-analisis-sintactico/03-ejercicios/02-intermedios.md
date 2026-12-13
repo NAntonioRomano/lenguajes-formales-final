@@ -110,7 +110,53 @@ S → aSb | ab. AFD canónico, tabla LR(0) y traza de aabb.
 </tr>
 </tbody>
 </table>
-<p><strong>Es LR(0).</strong> Traza de aabb: 0 | aabb$ | S2 → 0a2 | abb$ | S2 → 0a2a2 | bb$ | S4 → 0a2a2b4 | b$ | R2, Ir_A[2,S] = 3 → 0a2S3 | b$ | S5 → 0a2S3b5 | $ | R1, Ir_A[0,S] = 1 → 0S1 | $ | <strong>Acepta</strong>.</p>
+<p><strong>Es LR(0).</strong> Traza de aabb:</p>
+<table>
+<thead>
+<tr>
+<th>Pila</th>
+<th>Entrada</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code><br><code>&nbsp;</code></td>
+<td>aabb$</td>
+<td>S2</td>
+</tr>
+<tr>
+<td><code>02</code><br><code>&nbsp;a</code></td>
+<td>abb$</td>
+<td>S2</td>
+</tr>
+<tr>
+<td><code>022</code><br><code>&nbsp;aa</code></td>
+<td>bb$</td>
+<td>S4</td>
+</tr>
+<tr>
+<td><code>0224</code><br><code>&nbsp;aab</code></td>
+<td>b$</td>
+<td>R2, Ir_A[2, S] = 3</td>
+</tr>
+<tr>
+<td><code>023</code><br><code>&nbsp;aS</code></td>
+<td>b$</td>
+<td>S5</td>
+</tr>
+<tr>
+<td><code>0235</code><br><code>&nbsp;aSb</code></td>
+<td>$</td>
+<td>R1, Ir_A[0, S] = 1</td>
+</tr>
+<tr>
+<td><code>01</code><br><code>&nbsp;S</code></td>
+<td>$</td>
+<td><strong>Acepta</strong></td>
+</tr>
+</tbody>
+</table>
 </details>
 
 ---

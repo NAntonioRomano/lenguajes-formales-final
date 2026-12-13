@@ -175,13 +175,13 @@ En LR(0), los estados resaltados I0, I2, I3 e I5 tienen un ítem completo (A →
 
 | Pila | Entrada | Acción |
 |---|---|---|
-| 0 | ac$ | S3 |
-| 0 a 3 | c$ | R3: A → λ. Desapilo **0** símbolos; Ir_A[3, A] = 6 |
-| 0 a 3 A 6 | c$ | R2: A → aA. Desapilo 2; Ir_A[0, A] = 2 |
-| 0 A 2 | c$ | R5: B → λ. Desapilo 0; Ir_A[2, B] = 4 |
-| 0 A 2 B 4 | c$ | S7 |
-| 0 A 2 B 4 c 7 | $ | R1: desapilo 3; Ir_A[0, S] = 1 |
-| 0 S 1 | $ | **Acepta** |
+| <code>0</code><br><code>&nbsp;</code> | ac$ | S3 |
+| <code>03</code><br><code>&nbsp;a</code> | c$ | R3: A → λ. Desapilo **0** símbolos; Ir_A[3, A] = 6 |
+| <code>036</code><br><code>&nbsp;aA</code> | c$ | R2: A → aA. Desapilo 2; Ir_A[0, A] = 2 |
+| <code>02</code><br><code>&nbsp;A</code> | c$ | R5: B → λ. Desapilo 0; Ir_A[2, B] = 4 |
+| <code>024</code><br><code>&nbsp;AB</code> | c$ | S7 |
+| <code>0247</code><br><code>&nbsp;ABc</code> | $ | R1: desapilo 3; Ir_A[0, S] = 1 |
+| <code>01</code><br><code>&nbsp;S</code> | $ | **Acepta** |
 
 > 💡 Reducir por una producción λ **no desapila nada**: solo apila el VN y su Ir_A. Es como "inventar" una A vacía en ese punto.
 
@@ -225,62 +225,62 @@ Por ejemplo, con S → (S) | a y la cadena "aa":
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>dig+dig+dig$</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 dig 3</td>
+<td><code>0&nbsp;3</code><br><code>&nbsp;&nbsp;dig</code></td>
 <td>+dig+dig$</td>
 <td>R3, Ir_A[0, T] = 2</td>
 </tr>
 <tr>
-<td>0 T 2</td>
+<td><code>02</code><br><code>&nbsp;T</code></td>
 <td>+dig+dig$</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 T 2 + 4</td>
+<td><code>024</code><br><code>&nbsp;T+</code></td>
 <td>dig+dig$</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 dig 3</td>
+<td><code>0&nbsp;2&nbsp;4&nbsp;3</code><br><code>&nbsp;&nbsp;T&nbsp;+&nbsp;dig</code></td>
 <td>+dig$</td>
 <td>R3, Ir_A[4, T] = 2</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 T 2</td>
+<td><code>0242</code><br><code>&nbsp;T+T</code></td>
 <td>+dig$</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 T 2 + 4</td>
+<td><code>02424</code><br><code>&nbsp;T+T+</code></td>
 <td>dig$</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>… dig 3</td>
+<td><code>0&nbsp;2&nbsp;4&nbsp;2&nbsp;4&nbsp;3</code><br><code>&nbsp;&nbsp;T&nbsp;+&nbsp;T&nbsp;+&nbsp;dig</code></td>
 <td>$</td>
 <td>R3, Ir_A[4, T] = 2</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 T 2 + 4 T 2</td>
+<td><code>024242</code><br><code>&nbsp;T+T+T</code></td>
 <td>$</td>
 <td>R2 (E → T), Ir_A[4, E] = 5</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 T 2 + 4 E 5</td>
+<td><code>024245</code><br><code>&nbsp;T+T+E</code></td>
 <td>$</td>
 <td>R1 (E → T + E), Ir_A[4, E] = 5</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 E 5</td>
+<td><code>0245</code><br><code>&nbsp;T+E</code></td>
 <td>$</td>
 <td>R1, Ir_A[0, E] = 1</td>
 </tr>
 <tr>
-<td>0 E 1</td>
+<td><code>01</code><br><code>&nbsp;E</code></td>
 <td>$</td>
 <td><strong>Acepta</strong></td>
 </tr>

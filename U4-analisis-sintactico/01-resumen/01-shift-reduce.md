@@ -119,9 +119,9 @@ El analizador LR tiene un **programa** fijo (igual para todas las gramáticas) y
 
 ### Algoritmo (con pila de estados)
 
-1. Pila = [0].
+1. Pila = [0]. 📝 En la traza, la cátedra escribe la pila en **dos renglones**: arriba los estados y abajo los símbolos, corridos un lugar. Por ejemplo, `0223` sobre ` ((a`: el estado de más a la derecha (3) es la fila que se consulta.
 2. Con s = tope y a = próximo token, mirar ACCIÓN[s, a]:
-   - **Sj:** apilar a y j; avanzar en la entrada.
+   - **Sj:** apilar a (abajo) y j (arriba); avanzar en la entrada.
    - **Rk (A → β):** desapilar |β| símbolos (con sus estados); con s' = nuevo tope, apilar A e Ir_A[s', A]. **No se consume entrada.**
    - **Acepta:** fin, cadena válida. **Vacío:** error.
 
@@ -140,15 +140,15 @@ Producciones: (0) S' → S, (1) S → (S), (2) S → a.
 
 | Pila | Entrada | Acción |
 |---|---|---|
-| 0 | ((a))$ | S2 |
-| 0 ( 2 | (a))$ | S2 |
-| 0 ( 2 ( 2 | a))$ | S3 |
-| 0 ( 2 ( 2 a 3 | ))$ | R2: S → a. Desapilo 1 símbolo; Ir_A[2, S] = 4 |
-| 0 ( 2 ( 2 S 4 | ))$ | S5 |
-| 0 ( 2 ( 2 S 4 ) 5 | )$ | R1: S → (S). Desapilo 3; Ir_A[2, S] = 4 |
-| 0 ( 2 S 4 | )$ | S5 |
-| 0 ( 2 S 4 ) 5 | $ | R1. Desapilo 3; Ir_A[0, S] = 1 |
-| 0 S 1 | $ | **Acepta** |
+| <code>0</code><br><code>&nbsp;</code> | ((a))$ | S2 |
+| <code>02</code><br><code>&nbsp;(</code> | (a))$ | S2 |
+| <code>022</code><br><code>&nbsp;((</code> | a))$ | S3 |
+| <code>0223</code><br><code>&nbsp;((a</code> | ))$ | R2: S → a. Desapilo 1 símbolo; Ir_A[2, S] = 4 |
+| <code>0224</code><br><code>&nbsp;((S</code> | ))$ | S5 |
+| <code>02245</code><br><code>&nbsp;((S)</code> | )$ | R1: S → (S). Desapilo 3; Ir_A[2, S] = 4 |
+| <code>024</code><br><code>&nbsp;(S</code> | )$ | S5 |
+| <code>0245</code><br><code>&nbsp;(S)</code> | $ | R1. Desapilo 3; Ir_A[0, S] = 1 |
+| <code>01</code><br><code>&nbsp;S</code> | $ | **Acepta** |
 
 
 ## ¿De dónde sale la tabla? Método paso a paso
@@ -352,37 +352,37 @@ En la traza de ((a)): R2 en el estado 3 saca la a, deja al descubierto el estado
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>aab$</td>
 <td>S2</td>
 </tr>
 <tr>
-<td>0 a 2</td>
+<td><code>02</code><br><code>&nbsp;a</code></td>
 <td>ab$</td>
 <td>S2</td>
 </tr>
 <tr>
-<td>0 a 2 a 2</td>
+<td><code>022</code><br><code>&nbsp;aa</code></td>
 <td>b$</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 a 2 a 2 b 3</td>
+<td><code>0223</code><br><code>&nbsp;aab</code></td>
 <td>$</td>
 <td>R2: saco 1, queda 2; Ir_A[2, S] = 4</td>
 </tr>
 <tr>
-<td>0 a 2 a 2 S 4</td>
+<td><code>0224</code><br><code>&nbsp;aaS</code></td>
 <td>$</td>
 <td>R1: saco 2 (a, S), queda 2; Ir_A[2, S] = 4</td>
 </tr>
 <tr>
-<td>0 a 2 S 4</td>
+<td><code>024</code><br><code>&nbsp;aS</code></td>
 <td>$</td>
 <td>R1: saco 2, queda 0; Ir_A[0, S] = 1</td>
 </tr>
 <tr>
-<td>0 S 1</td>
+<td><code>01</code><br><code>&nbsp;S</code></td>
 <td>$</td>
 <td><strong>Acepta</strong></td>
 </tr>

@@ -140,7 +140,53 @@ c) <strong>Ninguno</strong>: no hay ítems completos.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Es LR(0).</strong> Traza de aabb: 0 | aabb$ | S2 → 0a2 | abb$ | S2 → 0a2a2 | bb$ | S4 → 0a2a2b4 | b$ | R2, Ir_A[2,S] = 3 → 0a2S3 | b$ | S5 → 0a2S3b5 | $ | R1, Ir_A[0,S] = 1 → 0S1 | $ | <strong>Acepta</strong>.</p>
+<p><strong>Es LR(0).</strong> Traza de aabb:</p>
+<table>
+<thead>
+<tr>
+<th>Pila</th>
+<th>Entrada</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code><br><code>&nbsp;</code></td>
+<td>aabb$</td>
+<td>S2</td>
+</tr>
+<tr>
+<td><code>02</code><br><code>&nbsp;a</code></td>
+<td>abb$</td>
+<td>S2</td>
+</tr>
+<tr>
+<td><code>022</code><br><code>&nbsp;aa</code></td>
+<td>bb$</td>
+<td>S4</td>
+</tr>
+<tr>
+<td><code>0224</code><br><code>&nbsp;aab</code></td>
+<td>b$</td>
+<td>R2, Ir_A[2, S] = 3</td>
+</tr>
+<tr>
+<td><code>023</code><br><code>&nbsp;aS</code></td>
+<td>b$</td>
+<td>S5</td>
+</tr>
+<tr>
+<td><code>0235</code><br><code>&nbsp;aSb</code></td>
+<td>$</td>
+<td>R1, Ir_A[0, S] = 1</td>
+</tr>
+<tr>
+<td><code>01</code><br><code>&nbsp;S</code></td>
+<td>$</td>
+<td><strong>Acepta</strong></td>
+</tr>
+</tbody>
+</table>
 </details>
 
 <details>
@@ -661,42 +707,42 @@ Traza: se <strong>apilan todos</strong> los &quot;id ,&quot; y recién al final 
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>t a a a t b b t $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 t 3</td>
+<td><code>03</code><br><code>&nbsp;t</code></td>
 <td>a a a t b b t $</td>
 <td>R3: A → t; Ir_A[0, A] = 2</td>
 </tr>
 <tr>
-<td>0 A 2</td>
+<td><code>02</code><br><code>&nbsp;A</code></td>
 <td>a a a t b b t $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 A 2 a 5</td>
+<td><code>025</code><br><code>&nbsp;Aa</code></td>
 <td>a a t b b t $</td>
 <td>R2: A → A a; Ir_A[0, A] = 2</td>
 </tr>
 <tr>
-<td>0 A 2</td>
+<td><code>02</code><br><code>&nbsp;A</code></td>
 <td>a a t b b t $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 A 2 a 5</td>
+<td><code>025</code><br><code>&nbsp;Aa</code></td>
 <td>a t b b t $</td>
 <td>R2: A → A a; Ir_A[0, A] = 2</td>
 </tr>
 <tr>
-<td>0 A 2</td>
+<td><code>02</code><br><code>&nbsp;A</code></td>
 <td>a t b b t $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 A 2 a 5</td>
+<td><code>025</code><br><code>&nbsp;Aa</code></td>
 <td>t b b t $</td>
 <td><strong>ERROR</strong></td>
 </tr>
@@ -714,77 +760,77 @@ Para comparar, la traza de taaabbt (que sí pertenece a L) termina en <strong>Ac
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>t a a a b b t $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 t 3</td>
+<td><code>03</code><br><code>&nbsp;t</code></td>
 <td>a a a b b t $</td>
 <td>R3: A → t; Ir_A[0, A] = 2</td>
 </tr>
 <tr>
-<td>0 A 2</td>
+<td><code>02</code><br><code>&nbsp;A</code></td>
 <td>a a a b b t $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 A 2 a 5</td>
+<td><code>025</code><br><code>&nbsp;Aa</code></td>
 <td>a a b b t $</td>
 <td>R2: A → A a; Ir_A[0, A] = 2</td>
 </tr>
 <tr>
-<td>0 A 2</td>
+<td><code>02</code><br><code>&nbsp;A</code></td>
 <td>a a b b t $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 A 2 a 5</td>
+<td><code>025</code><br><code>&nbsp;Aa</code></td>
 <td>a b b t $</td>
 <td>R2: A → A a; Ir_A[0, A] = 2</td>
 </tr>
 <tr>
-<td>0 A 2</td>
+<td><code>02</code><br><code>&nbsp;A</code></td>
 <td>a b b t $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 A 2 a 5</td>
+<td><code>025</code><br><code>&nbsp;Aa</code></td>
 <td>b b t $</td>
 <td>R2: A → A a; Ir_A[0, A] = 2</td>
 </tr>
 <tr>
-<td>0 A 2</td>
+<td><code>02</code><br><code>&nbsp;A</code></td>
 <td>b b t $</td>
 <td>S6</td>
 </tr>
 <tr>
-<td>0 A 2 b 6</td>
+<td><code>026</code><br><code>&nbsp;Ab</code></td>
 <td>b t $</td>
 <td>S6</td>
 </tr>
 <tr>
-<td>0 A 2 b 6 b 6</td>
+<td><code>0266</code><br><code>&nbsp;Abb</code></td>
 <td>t $</td>
 <td>R5: B → b; Ir_A[6, B] = 8</td>
 </tr>
 <tr>
-<td>0 A 2 b 6 B 8</td>
+<td><code>0268</code><br><code>&nbsp;AbB</code></td>
 <td>t $</td>
 <td>R4: B → b B; Ir_A[2, B] = 4</td>
 </tr>
 <tr>
-<td>0 A 2 B 4</td>
+<td><code>024</code><br><code>&nbsp;AB</code></td>
 <td>t $</td>
 <td>S7</td>
 </tr>
 <tr>
-<td>0 A 2 B 4 t 7</td>
+<td><code>0247</code><br><code>&nbsp;ABt</code></td>
 <td>$</td>
 <td>R1: S → A B t; Ir_A[0, S] = 1</td>
 </tr>
 <tr>
-<td>0 S 1</td>
+<td><code>01</code><br><code>&nbsp;S</code></td>
 <td>$</td>
 <td><strong>Acepta</strong></td>
 </tr>
@@ -975,62 +1021,62 @@ Para comparar, la traza de taaabbt (que sí pertenece a L) termina en <strong>Ac
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>dig + dig + dig $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 dig 3</td>
+<td><code>0&nbsp;3</code><br><code>&nbsp;&nbsp;dig</code></td>
 <td>+ dig + dig $</td>
 <td>R3: T → dig; Ir_A[0, T] = 2</td>
 </tr>
 <tr>
-<td>0 T 2</td>
+<td><code>02</code><br><code>&nbsp;T</code></td>
 <td>+ dig + dig $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 T 2 + 4</td>
+<td><code>024</code><br><code>&nbsp;T+</code></td>
 <td>dig + dig $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 dig 3</td>
+<td><code>0&nbsp;2&nbsp;4&nbsp;3</code><br><code>&nbsp;&nbsp;T&nbsp;+&nbsp;dig</code></td>
 <td>+ dig $</td>
 <td>R3: T → dig; Ir_A[4, T] = 2</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 T 2</td>
+<td><code>0242</code><br><code>&nbsp;T+T</code></td>
 <td>+ dig $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 T 2 + 4</td>
+<td><code>02424</code><br><code>&nbsp;T+T+</code></td>
 <td>dig $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 T 2 + 4 dig 3</td>
+<td><code>0&nbsp;2&nbsp;4&nbsp;2&nbsp;4&nbsp;3</code><br><code>&nbsp;&nbsp;T&nbsp;+&nbsp;T&nbsp;+&nbsp;dig</code></td>
 <td>$</td>
 <td>R3: T → dig; Ir_A[4, T] = 2</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 T 2 + 4 T 2</td>
+<td><code>024242</code><br><code>&nbsp;T+T+T</code></td>
 <td>$</td>
 <td>R2: E → T; Ir_A[4, E] = 5</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 T 2 + 4 E 5</td>
+<td><code>024245</code><br><code>&nbsp;T+T+E</code></td>
 <td>$</td>
 <td>R1: E → T + E; Ir_A[4, E] = 5</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 E 5</td>
+<td><code>0245</code><br><code>&nbsp;T+E</code></td>
 <td>$</td>
 <td>R1: E → T + E; Ir_A[0, E] = 1</td>
 </tr>
 <tr>
-<td>0 E 1</td>
+<td><code>01</code><br><code>&nbsp;E</code></td>
 <td>$</td>
 <td><strong>Acepta</strong></td>
 </tr>
@@ -1237,87 +1283,87 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>a b b b b c d d e $</td>
 <td>S2</td>
 </tr>
 <tr>
-<td>0 a 2</td>
+<td><code>02</code><br><code>&nbsp;a</code></td>
 <td>b b b b c d d e $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 a 2 b 4</td>
+<td><code>024</code><br><code>&nbsp;ab</code></td>
 <td>b b b c d d e $</td>
 <td>R3: A → b; Ir_A[2, A] = 3</td>
 </tr>
 <tr>
-<td>0 a 2 A 3</td>
+<td><code>023</code><br><code>&nbsp;aA</code></td>
 <td>b b b c d d e $</td>
 <td>S6</td>
 </tr>
 <tr>
-<td>0 a 2 A 3 b 6</td>
+<td><code>0236</code><br><code>&nbsp;aAb</code></td>
 <td>b b c d d e $</td>
 <td>R2: A → A b; Ir_A[2, A] = 3</td>
 </tr>
 <tr>
-<td>0 a 2 A 3</td>
+<td><code>023</code><br><code>&nbsp;aA</code></td>
 <td>b b c d d e $</td>
 <td>S6</td>
 </tr>
 <tr>
-<td>0 a 2 A 3 b 6</td>
+<td><code>0236</code><br><code>&nbsp;aAb</code></td>
 <td>b c d d e $</td>
 <td>R2: A → A b; Ir_A[2, A] = 3</td>
 </tr>
 <tr>
-<td>0 a 2 A 3</td>
+<td><code>023</code><br><code>&nbsp;aA</code></td>
 <td>b c d d e $</td>
 <td>S6</td>
 </tr>
 <tr>
-<td>0 a 2 A 3 b 6</td>
+<td><code>0236</code><br><code>&nbsp;aAb</code></td>
 <td>c d d e $</td>
 <td>R2: A → A b; Ir_A[2, A] = 3</td>
 </tr>
 <tr>
-<td>0 a 2 A 3</td>
+<td><code>023</code><br><code>&nbsp;aA</code></td>
 <td>c d d e $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 a 2 A 3 c 5</td>
+<td><code>0235</code><br><code>&nbsp;aAc</code></td>
 <td>d d e $</td>
 <td>S8</td>
 </tr>
 <tr>
-<td>0 a 2 A 3 c 5 d 8</td>
+<td><code>02358</code><br><code>&nbsp;aAcd</code></td>
 <td>d e $</td>
 <td>R5: B → d; Ir_A[5, B] = 7</td>
 </tr>
 <tr>
-<td>0 a 2 A 3 c 5 B 7</td>
+<td><code>02357</code><br><code>&nbsp;aAcB</code></td>
 <td>d e $</td>
 <td>S10</td>
 </tr>
 <tr>
-<td>0 a 2 A 3 c 5 B 7 d 10</td>
+<td><code>0&nbsp;2&nbsp;3&nbsp;5&nbsp;7&nbsp;10</code><br><code>&nbsp;&nbsp;a&nbsp;A&nbsp;c&nbsp;B&nbsp;d</code></td>
 <td>e $</td>
 <td>R4: B → B d; Ir_A[5, B] = 7</td>
 </tr>
 <tr>
-<td>0 a 2 A 3 c 5 B 7</td>
+<td><code>02357</code><br><code>&nbsp;aAcB</code></td>
 <td>e $</td>
 <td>S9</td>
 </tr>
 <tr>
-<td>0 a 2 A 3 c 5 B 7 e 9</td>
+<td><code>023579</code><br><code>&nbsp;aAcBe</code></td>
 <td>$</td>
 <td>R1: S → a A c B e; Ir_A[0, S] = 1</td>
 </tr>
 <tr>
-<td>0 S 1</td>
+<td><code>01</code><br><code>&nbsp;S</code></td>
 <td>$</td>
 <td><strong>Acepta</strong></td>
 </tr>
@@ -1334,37 +1380,37 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>a b b c e $</td>
 <td>S2</td>
 </tr>
 <tr>
-<td>0 a 2</td>
+<td><code>02</code><br><code>&nbsp;a</code></td>
 <td>b b c e $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 a 2 b 4</td>
+<td><code>024</code><br><code>&nbsp;ab</code></td>
 <td>b c e $</td>
 <td>R3: A → b; Ir_A[2, A] = 3</td>
 </tr>
 <tr>
-<td>0 a 2 A 3</td>
+<td><code>023</code><br><code>&nbsp;aA</code></td>
 <td>b c e $</td>
 <td>S6</td>
 </tr>
 <tr>
-<td>0 a 2 A 3 b 6</td>
+<td><code>0236</code><br><code>&nbsp;aAb</code></td>
 <td>c e $</td>
 <td>R2: A → A b; Ir_A[2, A] = 3</td>
 </tr>
 <tr>
-<td>0 a 2 A 3</td>
+<td><code>023</code><br><code>&nbsp;aA</code></td>
 <td>c e $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 a 2 A 3 c 5</td>
+<td><code>0235</code><br><code>&nbsp;aAc</code></td>
 <td>e $</td>
 <td><strong>ERROR</strong></td>
 </tr>
@@ -1536,57 +1582,57 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>Id Tipo Begin Codigo end $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 Id 4</td>
+<td><code>0&nbsp;4</code><br><code>&nbsp;&nbsp;Id</code></td>
 <td>Tipo Begin Codigo end $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 Id 4 Tipo 3</td>
+<td><code>0&nbsp;4&nbsp;&nbsp;3</code><br><code>&nbsp;&nbsp;Id&nbsp;Tipo</code></td>
 <td>Begin Codigo end $</td>
 <td>R4: B → Tipo; Ir_A[4, B] = 7</td>
 </tr>
 <tr>
-<td>0 Id 4 B 7</td>
+<td><code>0&nbsp;4&nbsp;&nbsp;7</code><br><code>&nbsp;&nbsp;Id&nbsp;B</code></td>
 <td>Begin Codigo end $</td>
 <td>R5: B → Id B; Ir_A[0, B] = 2</td>
 </tr>
 <tr>
-<td>0 B 2</td>
+<td><code>02</code><br><code>&nbsp;B</code></td>
 <td>Begin Codigo end $</td>
 <td>S6</td>
 </tr>
 <tr>
-<td>0 B 2 Begin 6</td>
+<td><code>0&nbsp;2&nbsp;6</code><br><code>&nbsp;&nbsp;B&nbsp;Begin</code></td>
 <td>Codigo end $</td>
 <td>S10</td>
 </tr>
 <tr>
-<td>0 B 2 Begin 6 Codigo 10</td>
+<td><code>0&nbsp;2&nbsp;6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;10</code><br><code>&nbsp;&nbsp;B&nbsp;Begin&nbsp;Codigo</code></td>
 <td>end $</td>
 <td>R3: C → Codigo; Ir_A[6, C] = 9</td>
 </tr>
 <tr>
-<td>0 B 2 Begin 6 C 9</td>
+<td><code>0&nbsp;2&nbsp;6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;9</code><br><code>&nbsp;&nbsp;B&nbsp;Begin&nbsp;C</code></td>
 <td>end $</td>
 <td>R2: A → Begin C; Ir_A[2, A] = 5</td>
 </tr>
 <tr>
-<td>0 B 2 A 5</td>
+<td><code>025</code><br><code>&nbsp;BA</code></td>
 <td>end $</td>
 <td>S8</td>
 </tr>
 <tr>
-<td>0 B 2 A 5 end 8</td>
+<td><code>0&nbsp;2&nbsp;5&nbsp;8</code><br><code>&nbsp;&nbsp;B&nbsp;A&nbsp;end</code></td>
 <td>$</td>
 <td>R1: S → B A end; Ir_A[0, S] = 1</td>
 </tr>
 <tr>
-<td>0 S 1</td>
+<td><code>01</code><br><code>&nbsp;S</code></td>
 <td>$</td>
 <td><strong>Acepta</strong></td>
 </tr>
@@ -1972,27 +2018,27 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>a c $</td>
 <td>S2</td>
 </tr>
 <tr>
-<td>0 a 2</td>
+<td><code>02</code><br><code>&nbsp;a</code></td>
 <td>c $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 a 2 c 5</td>
+<td><code>025</code><br><code>&nbsp;ac</code></td>
 <td>$</td>
 <td>R3: B → c; Ir_A[2, B] = 3</td>
 </tr>
 <tr>
-<td>0 a 2 B 3</td>
+<td><code>023</code><br><code>&nbsp;aB</code></td>
 <td>$</td>
 <td>R1: A → a B; Ir_A[0, A] = 1</td>
 </tr>
 <tr>
-<td>0 A 1</td>
+<td><code>01</code><br><code>&nbsp;A</code></td>
 <td>$</td>
 <td><strong>Acepta</strong></td>
 </tr>
@@ -2009,47 +2055,47 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>a b b c c $</td>
 <td>S2</td>
 </tr>
 <tr>
-<td>0 a 2</td>
+<td><code>02</code><br><code>&nbsp;a</code></td>
 <td>b b c c $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 a 2 b 4</td>
+<td><code>024</code><br><code>&nbsp;ab</code></td>
 <td>b c c $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 a 2 b 4 b 4</td>
+<td><code>0244</code><br><code>&nbsp;abb</code></td>
 <td>c c $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 a 2 b 4 b 4 c 5</td>
+<td><code>02445</code><br><code>&nbsp;abbc</code></td>
 <td>c $</td>
 <td>R3: B → c; Ir_A[4, B] = 6</td>
 </tr>
 <tr>
-<td>0 a 2 b 4 b 4 B 6</td>
+<td><code>02446</code><br><code>&nbsp;abbB</code></td>
 <td>c $</td>
 <td>R2: B → b B; Ir_A[4, B] = 6</td>
 </tr>
 <tr>
-<td>0 a 2 b 4 B 6</td>
+<td><code>0246</code><br><code>&nbsp;abB</code></td>
 <td>c $</td>
 <td>R2: B → b B; Ir_A[2, B] = 3</td>
 </tr>
 <tr>
-<td>0 a 2 B 3</td>
+<td><code>023</code><br><code>&nbsp;aB</code></td>
 <td>c $</td>
 <td>R1: A → a B; Ir_A[0, A] = 1</td>
 </tr>
 <tr>
-<td>0 A 1</td>
+<td><code>01</code><br><code>&nbsp;A</code></td>
 <td>c $</td>
 <td><strong>ERROR</strong></td>
 </tr>
@@ -2066,57 +2112,57 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>a b b b c $</td>
 <td>S2</td>
 </tr>
 <tr>
-<td>0 a 2</td>
+<td><code>02</code><br><code>&nbsp;a</code></td>
 <td>b b b c $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 a 2 b 4</td>
+<td><code>024</code><br><code>&nbsp;ab</code></td>
 <td>b b c $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 a 2 b 4 b 4</td>
+<td><code>0244</code><br><code>&nbsp;abb</code></td>
 <td>b c $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 a 2 b 4 b 4 b 4</td>
+<td><code>02444</code><br><code>&nbsp;abbb</code></td>
 <td>c $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 a 2 b 4 b 4 b 4 c 5</td>
+<td><code>024445</code><br><code>&nbsp;abbbc</code></td>
 <td>$</td>
 <td>R3: B → c; Ir_A[4, B] = 6</td>
 </tr>
 <tr>
-<td>0 a 2 b 4 b 4 b 4 B 6</td>
+<td><code>024446</code><br><code>&nbsp;abbbB</code></td>
 <td>$</td>
 <td>R2: B → b B; Ir_A[4, B] = 6</td>
 </tr>
 <tr>
-<td>0 a 2 b 4 b 4 B 6</td>
+<td><code>02446</code><br><code>&nbsp;abbB</code></td>
 <td>$</td>
 <td>R2: B → b B; Ir_A[4, B] = 6</td>
 </tr>
 <tr>
-<td>0 a 2 b 4 B 6</td>
+<td><code>0246</code><br><code>&nbsp;abB</code></td>
 <td>$</td>
 <td>R2: B → b B; Ir_A[2, B] = 3</td>
 </tr>
 <tr>
-<td>0 a 2 B 3</td>
+<td><code>023</code><br><code>&nbsp;aB</code></td>
 <td>$</td>
 <td>R1: A → a B; Ir_A[0, A] = 1</td>
 </tr>
 <tr>
-<td>0 A 1</td>
+<td><code>01</code><br><code>&nbsp;A</code></td>
 <td>$</td>
 <td><strong>Acepta</strong></td>
 </tr>
@@ -2253,32 +2299,32 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>d d $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 d 4</td>
+<td><code>04</code><br><code>&nbsp;d</code></td>
 <td>d $</td>
 <td>R3: C → d; Ir_A[0, C] = 2</td>
 </tr>
 <tr>
-<td>0 C 2</td>
+<td><code>02</code><br><code>&nbsp;C</code></td>
 <td>d $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 C 2 d 4</td>
+<td><code>024</code><br><code>&nbsp;Cd</code></td>
 <td>$</td>
 <td>R3: C → d; Ir_A[2, C] = 5</td>
 </tr>
 <tr>
-<td>0 C 2 C 5</td>
+<td><code>025</code><br><code>&nbsp;CC</code></td>
 <td>$</td>
 <td>R1: S → C C; Ir_A[0, S] = 1</td>
 </tr>
 <tr>
-<td>0 S 1</td>
+<td><code>01</code><br><code>&nbsp;S</code></td>
 <td>$</td>
 <td><strong>Acepta</strong></td>
 </tr>
@@ -2295,62 +2341,62 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>c c d c d $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 c 3</td>
+<td><code>03</code><br><code>&nbsp;c</code></td>
 <td>c d c d $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 c 3 c 3</td>
+<td><code>033</code><br><code>&nbsp;cc</code></td>
 <td>d c d $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 c 3 c 3 d 4</td>
+<td><code>0334</code><br><code>&nbsp;ccd</code></td>
 <td>c d $</td>
 <td>R3: C → d; Ir_A[3, C] = 6</td>
 </tr>
 <tr>
-<td>0 c 3 c 3 C 6</td>
+<td><code>0336</code><br><code>&nbsp;ccC</code></td>
 <td>c d $</td>
 <td>R2: C → c C; Ir_A[3, C] = 6</td>
 </tr>
 <tr>
-<td>0 c 3 C 6</td>
+<td><code>036</code><br><code>&nbsp;cC</code></td>
 <td>c d $</td>
 <td>R2: C → c C; Ir_A[0, C] = 2</td>
 </tr>
 <tr>
-<td>0 C 2</td>
+<td><code>02</code><br><code>&nbsp;C</code></td>
 <td>c d $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 C 2 c 3</td>
+<td><code>023</code><br><code>&nbsp;Cc</code></td>
 <td>d $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 C 2 c 3 d 4</td>
+<td><code>0234</code><br><code>&nbsp;Ccd</code></td>
 <td>$</td>
 <td>R3: C → d; Ir_A[3, C] = 6</td>
 </tr>
 <tr>
-<td>0 C 2 c 3 C 6</td>
+<td><code>0236</code><br><code>&nbsp;CcC</code></td>
 <td>$</td>
 <td>R2: C → c C; Ir_A[2, C] = 5</td>
 </tr>
 <tr>
-<td>0 C 2 C 5</td>
+<td><code>025</code><br><code>&nbsp;CC</code></td>
 <td>$</td>
 <td>R1: S → C C; Ir_A[0, S] = 1</td>
 </tr>
 <tr>
-<td>0 S 1</td>
+<td><code>01</code><br><code>&nbsp;S</code></td>
 <td>$</td>
 <td><strong>Acepta</strong></td>
 </tr>
@@ -2367,37 +2413,37 @@ f) <strong>F.</strong> Va en las columnas de <strong>SIGUIENTE(A)</strong>, el V
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>c d c c $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 c 3</td>
+<td><code>03</code><br><code>&nbsp;c</code></td>
 <td>d c c $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 c 3 d 4</td>
+<td><code>034</code><br><code>&nbsp;cd</code></td>
 <td>c c $</td>
 <td>R3: C → d; Ir_A[3, C] = 6</td>
 </tr>
 <tr>
-<td>0 c 3 C 6</td>
+<td><code>036</code><br><code>&nbsp;cC</code></td>
 <td>c c $</td>
 <td>R2: C → c C; Ir_A[0, C] = 2</td>
 </tr>
 <tr>
-<td>0 C 2</td>
+<td><code>02</code><br><code>&nbsp;C</code></td>
 <td>c c $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 C 2 c 3</td>
+<td><code>023</code><br><code>&nbsp;Cc</code></td>
 <td>c $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 C 2 c 3 c 3</td>
+<td><code>0233</code><br><code>&nbsp;Ccc</code></td>
 <td>$</td>
 <td><strong>ERROR</strong></td>
 </tr>
@@ -3139,77 +3185,77 @@ En I5, las de S se agregan con PRIMERO(end) = {end} (desde B → Begin D ;·S en
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>Begin d ; d ; s ; s end $</td>
 <td>S2</td>
 </tr>
 <tr>
-<td>0 Begin 2</td>
+<td><code>0&nbsp;2</code><br><code>&nbsp;&nbsp;Begin</code></td>
 <td>d ; d ; s ; s end $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 Begin 2 d 4</td>
+<td><code>0&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4</code><br><code>&nbsp;&nbsp;Begin&nbsp;d</code></td>
 <td>; d ; s ; s end $</td>
 <td>R3: D → d; Ir_A[2, D] = 3</td>
 </tr>
 <tr>
-<td>0 Begin 2 D 3</td>
+<td><code>0&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3</code><br><code>&nbsp;&nbsp;Begin&nbsp;D</code></td>
 <td>; d ; s ; s end $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 Begin 2 D 3 ; 5</td>
+<td><code>0&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;5</code><br><code>&nbsp;&nbsp;Begin&nbsp;D&nbsp;;</code></td>
 <td>d ; s ; s end $</td>
 <td>S7</td>
 </tr>
 <tr>
-<td>0 Begin 2 D 3 ; 5 d 7</td>
+<td><code>0&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;5&nbsp;7</code><br><code>&nbsp;&nbsp;Begin&nbsp;D&nbsp;;&nbsp;d</code></td>
 <td>; s ; s end $</td>
 <td>R2: D → D ; d; Ir_A[2, D] = 3</td>
 </tr>
 <tr>
-<td>0 Begin 2 D 3</td>
+<td><code>0&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3</code><br><code>&nbsp;&nbsp;Begin&nbsp;D</code></td>
 <td>; s ; s end $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 Begin 2 D 3 ; 5</td>
+<td><code>0&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;5</code><br><code>&nbsp;&nbsp;Begin&nbsp;D&nbsp;;</code></td>
 <td>s ; s end $</td>
 <td>S8</td>
 </tr>
 <tr>
-<td>0 Begin 2 D 3 ; 5 s 8</td>
+<td><code>0&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;5&nbsp;8</code><br><code>&nbsp;&nbsp;Begin&nbsp;D&nbsp;;&nbsp;s</code></td>
 <td>; s end $</td>
 <td>R5: S → s; Ir_A[5, S] = 6</td>
 </tr>
 <tr>
-<td>0 Begin 2 D 3 ; 5 S 6</td>
+<td><code>0&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;5&nbsp;6</code><br><code>&nbsp;&nbsp;Begin&nbsp;D&nbsp;;&nbsp;S</code></td>
 <td>; s end $</td>
 <td>S10</td>
 </tr>
 <tr>
-<td>0 Begin 2 D 3 ; 5 S 6 ; 10</td>
+<td><code>0&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;5&nbsp;6&nbsp;10</code><br><code>&nbsp;&nbsp;Begin&nbsp;D&nbsp;;&nbsp;S&nbsp;;</code></td>
 <td>s end $</td>
 <td>S11</td>
 </tr>
 <tr>
-<td>0 Begin 2 D 3 ; 5 S 6 ; 10 s 11</td>
+<td><code>0&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;5&nbsp;6&nbsp;10&nbsp;11</code><br><code>&nbsp;&nbsp;Begin&nbsp;D&nbsp;;&nbsp;S&nbsp;;&nbsp;&nbsp;s</code></td>
 <td>end $</td>
 <td>R4: S → S ; s; Ir_A[5, S] = 6</td>
 </tr>
 <tr>
-<td>0 Begin 2 D 3 ; 5 S 6</td>
+<td><code>0&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;5&nbsp;6</code><br><code>&nbsp;&nbsp;Begin&nbsp;D&nbsp;;&nbsp;S</code></td>
 <td>end $</td>
 <td>S9</td>
 </tr>
 <tr>
-<td>0 Begin 2 D 3 ; 5 S 6 end 9</td>
+<td><code>0&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;5&nbsp;6&nbsp;9</code><br><code>&nbsp;&nbsp;Begin&nbsp;D&nbsp;;&nbsp;S&nbsp;end</code></td>
 <td>$</td>
 <td>R1: B → Begin D ; S end; Ir_A[0, B] = 1</td>
 </tr>
 <tr>
-<td>0 B 1</td>
+<td><code>01</code><br><code>&nbsp;B</code></td>
 <td>$</td>
 <td><strong>Acepta</strong></td>
 </tr>
@@ -3552,107 +3598,107 @@ En I5, las de S se agregan con PRIMERO(end) = {end} (desde B → Begin D ;·S en
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>¬ true v false ^ ( true ) $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 ¬ 4</td>
+<td><code>04</code><br><code>&nbsp;¬</code></td>
 <td>true v false ^ ( true ) $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 ¬ 4 true 5</td>
+<td><code>0&nbsp;4&nbsp;5</code><br><code>&nbsp;&nbsp;¬&nbsp;true</code></td>
 <td>v false ^ ( true ) $</td>
 <td>R6: L → true; Ir_A[4, L] = 10</td>
 </tr>
 <tr>
-<td>0 ¬ 4 L 10</td>
+<td><code>0&nbsp;4&nbsp;10</code><br><code>&nbsp;&nbsp;¬&nbsp;L</code></td>
 <td>v false ^ ( true ) $</td>
 <td>R5: L → ¬ L; Ir_A[0, L] = 3</td>
 </tr>
 <tr>
-<td>0 L 3</td>
+<td><code>03</code><br><code>&nbsp;L</code></td>
 <td>v false ^ ( true ) $</td>
 <td>R4: C → L; Ir_A[0, C] = 2</td>
 </tr>
 <tr>
-<td>0 C 2</td>
+<td><code>02</code><br><code>&nbsp;C</code></td>
 <td>v false ^ ( true ) $</td>
 <td>R2: E → C; Ir_A[0, E] = 1</td>
 </tr>
 <tr>
-<td>0 E 1</td>
+<td><code>01</code><br><code>&nbsp;E</code></td>
 <td>v false ^ ( true ) $</td>
 <td>S8</td>
 </tr>
 <tr>
-<td>0 E 1 v 8</td>
+<td><code>018</code><br><code>&nbsp;Ev</code></td>
 <td>false ^ ( true ) $</td>
 <td>S6</td>
 </tr>
 <tr>
-<td>0 E 1 v 8 false 6</td>
+<td><code>0&nbsp;1&nbsp;8&nbsp;6</code><br><code>&nbsp;&nbsp;E&nbsp;v&nbsp;false</code></td>
 <td>^ ( true ) $</td>
 <td>R7: L → false; Ir_A[8, L] = 3</td>
 </tr>
 <tr>
-<td>0 E 1 v 8 L 3</td>
+<td><code>0183</code><br><code>&nbsp;EvL</code></td>
 <td>^ ( true ) $</td>
 <td>R4: C → L; Ir_A[8, C] = 12</td>
 </tr>
 <tr>
-<td>0 E 1 v 8 C 12</td>
+<td><code>0&nbsp;1&nbsp;8&nbsp;12</code><br><code>&nbsp;&nbsp;E&nbsp;v&nbsp;C</code></td>
 <td>^ ( true ) $</td>
 <td>S9</td>
 </tr>
 <tr>
-<td>0 E 1 v 8 C 12 ^ 9</td>
+<td><code>0&nbsp;1&nbsp;8&nbsp;12&nbsp;9</code><br><code>&nbsp;&nbsp;E&nbsp;v&nbsp;C&nbsp;&nbsp;^</code></td>
 <td>( true ) $</td>
 <td>S7</td>
 </tr>
 <tr>
-<td>0 E 1 v 8 C 12 ^ 9 ( 7</td>
+<td><code>0&nbsp;1&nbsp;8&nbsp;12&nbsp;9&nbsp;7</code><br><code>&nbsp;&nbsp;E&nbsp;v&nbsp;C&nbsp;&nbsp;^&nbsp;(</code></td>
 <td>true ) $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 E 1 v 8 C 12 ^ 9 ( 7 true 5</td>
+<td><code>0&nbsp;1&nbsp;8&nbsp;12&nbsp;9&nbsp;7&nbsp;5</code><br><code>&nbsp;&nbsp;E&nbsp;v&nbsp;C&nbsp;&nbsp;^&nbsp;(&nbsp;true</code></td>
 <td>) $</td>
 <td>R6: L → true; Ir_A[7, L] = 3</td>
 </tr>
 <tr>
-<td>0 E 1 v 8 C 12 ^ 9 ( 7 L 3</td>
+<td><code>0&nbsp;1&nbsp;8&nbsp;12&nbsp;9&nbsp;7&nbsp;3</code><br><code>&nbsp;&nbsp;E&nbsp;v&nbsp;C&nbsp;&nbsp;^&nbsp;(&nbsp;L</code></td>
 <td>) $</td>
 <td>R4: C → L; Ir_A[7, C] = 2</td>
 </tr>
 <tr>
-<td>0 E 1 v 8 C 12 ^ 9 ( 7 C 2</td>
+<td><code>0&nbsp;1&nbsp;8&nbsp;12&nbsp;9&nbsp;7&nbsp;2</code><br><code>&nbsp;&nbsp;E&nbsp;v&nbsp;C&nbsp;&nbsp;^&nbsp;(&nbsp;C</code></td>
 <td>) $</td>
 <td>R2: E → C; Ir_A[7, E] = 11</td>
 </tr>
 <tr>
-<td>0 E 1 v 8 C 12 ^ 9 ( 7 E 11</td>
+<td><code>0&nbsp;1&nbsp;8&nbsp;12&nbsp;9&nbsp;7&nbsp;11</code><br><code>&nbsp;&nbsp;E&nbsp;v&nbsp;C&nbsp;&nbsp;^&nbsp;(&nbsp;E</code></td>
 <td>) $</td>
 <td>S14</td>
 </tr>
 <tr>
-<td>0 E 1 v 8 C 12 ^ 9 ( 7 E 11 ) 14</td>
+<td><code>0&nbsp;1&nbsp;8&nbsp;12&nbsp;9&nbsp;7&nbsp;11&nbsp;14</code><br><code>&nbsp;&nbsp;E&nbsp;v&nbsp;C&nbsp;&nbsp;^&nbsp;(&nbsp;E&nbsp;&nbsp;)</code></td>
 <td>$</td>
 <td>R8: L → ( E ); Ir_A[9, L] = 13</td>
 </tr>
 <tr>
-<td>0 E 1 v 8 C 12 ^ 9 L 13</td>
+<td><code>0&nbsp;1&nbsp;8&nbsp;12&nbsp;9&nbsp;13</code><br><code>&nbsp;&nbsp;E&nbsp;v&nbsp;C&nbsp;&nbsp;^&nbsp;L</code></td>
 <td>$</td>
 <td>R3: C → C ^ L; Ir_A[8, C] = 12</td>
 </tr>
 <tr>
-<td>0 E 1 v 8 C 12</td>
+<td><code>0&nbsp;1&nbsp;8&nbsp;12</code><br><code>&nbsp;&nbsp;E&nbsp;v&nbsp;C</code></td>
 <td>$</td>
 <td>R1: E → E v C; Ir_A[0, E] = 1</td>
 </tr>
 <tr>
-<td>0 E 1</td>
+<td><code>01</code><br><code>&nbsp;E</code></td>
 <td>$</td>
 <td><strong>Acepta</strong></td>
 </tr>

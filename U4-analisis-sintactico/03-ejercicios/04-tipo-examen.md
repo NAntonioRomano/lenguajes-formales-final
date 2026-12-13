@@ -298,42 +298,42 @@ b) Indicar si es LR(0) y, si no, señalar los conflictos. Indicar si es SLR y, s
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>t a a a t b b t $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 t 3</td>
+<td><code>03</code><br><code>&nbsp;t</code></td>
 <td>a a a t b b t $</td>
 <td>R3: A → t; Ir_A[0, A] = 2</td>
 </tr>
 <tr>
-<td>0 A 2</td>
+<td><code>02</code><br><code>&nbsp;A</code></td>
 <td>a a a t b b t $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 A 2 a 5</td>
+<td><code>025</code><br><code>&nbsp;Aa</code></td>
 <td>a a t b b t $</td>
 <td>R2: A → A a; Ir_A[0, A] = 2</td>
 </tr>
 <tr>
-<td>0 A 2</td>
+<td><code>02</code><br><code>&nbsp;A</code></td>
 <td>a a t b b t $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 A 2 a 5</td>
+<td><code>025</code><br><code>&nbsp;Aa</code></td>
 <td>a t b b t $</td>
 <td>R2: A → A a; Ir_A[0, A] = 2</td>
 </tr>
 <tr>
-<td>0 A 2</td>
+<td><code>02</code><br><code>&nbsp;A</code></td>
 <td>a t b b t $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 A 2 a 5</td>
+<td><code>025</code><br><code>&nbsp;Aa</code></td>
 <td>t b b t $</td>
 <td><strong>ERROR</strong></td>
 </tr>
@@ -351,77 +351,77 @@ Para comparar, la traza de taaabbt (que sí pertenece a L) termina en <strong>Ac
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>t a a a b b t $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 t 3</td>
+<td><code>03</code><br><code>&nbsp;t</code></td>
 <td>a a a b b t $</td>
 <td>R3: A → t; Ir_A[0, A] = 2</td>
 </tr>
 <tr>
-<td>0 A 2</td>
+<td><code>02</code><br><code>&nbsp;A</code></td>
 <td>a a a b b t $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 A 2 a 5</td>
+<td><code>025</code><br><code>&nbsp;Aa</code></td>
 <td>a a b b t $</td>
 <td>R2: A → A a; Ir_A[0, A] = 2</td>
 </tr>
 <tr>
-<td>0 A 2</td>
+<td><code>02</code><br><code>&nbsp;A</code></td>
 <td>a a b b t $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 A 2 a 5</td>
+<td><code>025</code><br><code>&nbsp;Aa</code></td>
 <td>a b b t $</td>
 <td>R2: A → A a; Ir_A[0, A] = 2</td>
 </tr>
 <tr>
-<td>0 A 2</td>
+<td><code>02</code><br><code>&nbsp;A</code></td>
 <td>a b b t $</td>
 <td>S5</td>
 </tr>
 <tr>
-<td>0 A 2 a 5</td>
+<td><code>025</code><br><code>&nbsp;Aa</code></td>
 <td>b b t $</td>
 <td>R2: A → A a; Ir_A[0, A] = 2</td>
 </tr>
 <tr>
-<td>0 A 2</td>
+<td><code>02</code><br><code>&nbsp;A</code></td>
 <td>b b t $</td>
 <td>S6</td>
 </tr>
 <tr>
-<td>0 A 2 b 6</td>
+<td><code>026</code><br><code>&nbsp;Ab</code></td>
 <td>b t $</td>
 <td>S6</td>
 </tr>
 <tr>
-<td>0 A 2 b 6 b 6</td>
+<td><code>0266</code><br><code>&nbsp;Abb</code></td>
 <td>t $</td>
 <td>R5: B → b; Ir_A[6, B] = 8</td>
 </tr>
 <tr>
-<td>0 A 2 b 6 B 8</td>
+<td><code>0268</code><br><code>&nbsp;AbB</code></td>
 <td>t $</td>
 <td>R4: B → b B; Ir_A[2, B] = 4</td>
 </tr>
 <tr>
-<td>0 A 2 B 4</td>
+<td><code>024</code><br><code>&nbsp;AB</code></td>
 <td>t $</td>
 <td>S7</td>
 </tr>
 <tr>
-<td>0 A 2 B 4 t 7</td>
+<td><code>0247</code><br><code>&nbsp;ABt</code></td>
 <td>$</td>
 <td>R1: S → A B t; Ir_A[0, S] = 1</td>
 </tr>
 <tr>
-<td>0 S 1</td>
+<td><code>01</code><br><code>&nbsp;S</code></td>
 <td>$</td>
 <td><strong>Acepta</strong></td>
 </tr>
@@ -621,62 +621,62 @@ a) AFD canónico y tabla. b) ¿Es LR(0)? ¿Es SLR? Traza de **8+4+6**, indicando
 </thead>
 <tbody>
 <tr>
-<td>0</td>
+<td><code>0</code><br><code>&nbsp;</code></td>
 <td>dig + dig + dig $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 dig 3</td>
+<td><code>0&nbsp;3</code><br><code>&nbsp;&nbsp;dig</code></td>
 <td>+ dig + dig $</td>
 <td>R3: T → dig; Ir_A[0, T] = 2</td>
 </tr>
 <tr>
-<td>0 T 2</td>
+<td><code>02</code><br><code>&nbsp;T</code></td>
 <td>+ dig + dig $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 T 2 + 4</td>
+<td><code>024</code><br><code>&nbsp;T+</code></td>
 <td>dig + dig $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 dig 3</td>
+<td><code>0&nbsp;2&nbsp;4&nbsp;3</code><br><code>&nbsp;&nbsp;T&nbsp;+&nbsp;dig</code></td>
 <td>+ dig $</td>
 <td>R3: T → dig; Ir_A[4, T] = 2</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 T 2</td>
+<td><code>0242</code><br><code>&nbsp;T+T</code></td>
 <td>+ dig $</td>
 <td>S4</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 T 2 + 4</td>
+<td><code>02424</code><br><code>&nbsp;T+T+</code></td>
 <td>dig $</td>
 <td>S3</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 T 2 + 4 dig 3</td>
+<td><code>0&nbsp;2&nbsp;4&nbsp;2&nbsp;4&nbsp;3</code><br><code>&nbsp;&nbsp;T&nbsp;+&nbsp;T&nbsp;+&nbsp;dig</code></td>
 <td>$</td>
 <td>R3: T → dig; Ir_A[4, T] = 2</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 T 2 + 4 T 2</td>
+<td><code>024242</code><br><code>&nbsp;T+T+T</code></td>
 <td>$</td>
 <td>R2: E → T; Ir_A[4, E] = 5</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 T 2 + 4 E 5</td>
+<td><code>024245</code><br><code>&nbsp;T+T+E</code></td>
 <td>$</td>
 <td>R1: E → T + E; Ir_A[4, E] = 5</td>
 </tr>
 <tr>
-<td>0 T 2 + 4 E 5</td>
+<td><code>0245</code><br><code>&nbsp;T+E</code></td>
 <td>$</td>
 <td>R1: E → T + E; Ir_A[0, E] = 1</td>
 </tr>
 <tr>
-<td>0 E 1</td>
+<td><code>01</code><br><code>&nbsp;E</code></td>
 <td>$</td>
 <td><strong>Acepta</strong></td>
 </tr>
