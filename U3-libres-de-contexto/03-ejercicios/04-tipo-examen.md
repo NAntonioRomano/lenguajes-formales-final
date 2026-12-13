@@ -1,6 +1,7 @@
 # Ejercicios tipo examen — U3 Lenguajes independientes del contexto
 
 > Consignas reales de finales y coloquios (4/8/25, 14/7/25, Coloquio 2025) y variantes en el mismo formato.
+> **Pila:** arranca **vacía**; todo AP empieza con ini –λ, λ/z0→ (carga del fondo). Está en los grafos y cuadros; en las listas de δ(...) del texto se omite.
 
 ---
 
@@ -53,14 +54,21 @@ Matiz: un AP que reconoce un tipo 3 <strong>puede</strong> usar la pila, pero si
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>z0</td>
 <td>z0</td>
 <td>q0</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>b</td>
 <td>z0</td>
 <td>z0</td>
@@ -110,6 +118,10 @@ F ::= dF | d
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>δ(ini, λ, λ) = (i, z0)</td>
+<td>Carga z0: la pila arranca vacía</td>
+</tr>
 <tr>
 <td>δ(i, λ, z0) = (p, z0) ; δ(i, λ, z0) = (r, z0)</td>
 <td>Adivinar la rama</td>
@@ -223,7 +235,14 @@ Es <strong>determinista</strong>: en p, λ solo se aplica con z0 en el tope y b 
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>z0</td>
 <td>z0</td>

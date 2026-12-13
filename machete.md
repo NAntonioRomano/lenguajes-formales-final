@@ -40,7 +40,8 @@ L3 ⊂ L2 ⊂ L1 ⊂ Recursivos ⊂ L0 ⊂ todos. **Gramática ≠ lenguaje:** e
 - **Estado que no participa** = inalcanzable **o** muerto.
 
 ### AP
-- **CFG → AP (un estado):** λ,λ/S · λ,X/W (por cada X ::= W) · a,a/λ · λ,z0/λ.
+- **La pila arranca vacía:** primer movimiento ini –λ, λ/z0→ q0 (carga del fondo). ¡No olvidarlo en el examen!
+- **CFG → AP (un estado):** λ,λ/z0 (carga) · λ,λ/S · λ,X/W (por cada X ::= W) · a,a/λ · λ,z0/λ.
 - Técnicas: apilar 1 o 2 por símbolo (k = 2n) · marcador de fondo para no necesitar λ (APD) · λ para elegir la rama en las uniones.
 - **Modo T** = estado final. **Modo N** = pila "vacía" (cátedra: solo z0; 📘: realmente vacía). Equivalentes en poder. Cuidado: en modo N cualquier estado acepta.
 - **APD:** a lo sumo un movimiento por configuración; λ no compite con una lectura con el mismo (q, z).

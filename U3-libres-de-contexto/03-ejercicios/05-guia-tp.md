@@ -2,6 +2,7 @@
 
 > **Unidad:** U3 · **Fuente:** `docs/Unidad 3 - CFL/Practica 3 Lenguajes Libres de Contexto.pdf`
 > **Notación:** δ(q, a, z) = (q', ω), con ω apilado y el primer símbolo en el tope; λ en z = "sin mirar ni sacar el tope". z0 = fondo. Salvo que se diga otra cosa, aceptación en **modo T**.
+> **Pila:** arranca **vacía**; todo AP empieza con ini –λ, λ/z0→ (carga del fondo). Está en los grafos y cuadros; en las listas de δ(...) del texto se omite.
 > **Verificación:** todos los AP y CFG de esta guía se probaron por fuerza bruta contra el lenguaje (todas las cadenas hasta longitud 7–13 según el alfabeto). Al lado de cada AP se indica si es determinista.
 
 ## Mapa de la guía
@@ -51,7 +52,14 @@ En B: a²⁽ⁿ⁺¹⁾⁺¹bⁿ⁺¹ = aa·(a²ⁿ⁺¹bⁿ)·b, con caso base 
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>z0</td>
 <td>Az0</td>
@@ -131,21 +139,28 @@ En B: a²⁽ⁿ⁺¹⁾⁺¹bⁿ⁺¹ = aa·(a²ⁿ⁺¹bⁿ)·b, con caso base 
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>z0</td>
 <td>AAz0</td>
 <td>q0</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>a</td>
 <td>A</td>
 <td>AAA</td>
 <td>q0</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>b</td>
 <td>A</td>
 <td>λ</td>
@@ -183,49 +198,56 @@ En B: a²⁽ⁿ⁺¹⁾⁺¹bⁿ⁺¹ = aa·(a²ⁿ⁺¹bⁿ)·b, con caso base 
 </thead>
 <tbody>
 <tr>
-<td>→ q</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q</td>
+</tr>
+<tr>
+<td>q</td>
 <td>a</td>
 <td>z0</td>
 <td>Az0</td>
 <td>q</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>a</td>
 <td>A</td>
 <td>AA</td>
 <td>q</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>a</td>
 <td>B</td>
 <td>λ</td>
 <td>q</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>b</td>
 <td>z0</td>
 <td>Bz0</td>
 <td>q</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>b</td>
 <td>B</td>
 <td>BB</td>
 <td>q</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>b</td>
 <td>A</td>
 <td>λ</td>
 <td>q</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>c</td>
 <td>λ</td>
 <td>λ</td>
@@ -250,7 +272,14 @@ F = {qa, r1, r2}: qa (solo a's, n &gt; 0 = m), r1 (quedan A: n &gt; m), r2 (sobr
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>z0</td>
 <td>Xz0</td>
@@ -306,7 +335,7 @@ F = {qa, r1, r2}: qa (solo a's, n &gt; 0 = m), r1 (quedan A: n &gt; m), r2 (sobr
 <td>r2 *</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>b</td>
 <td>z0</td>
 <td>z0</td>
@@ -337,7 +366,14 @@ F = {qa, r1, r2}: qa (solo a's, n &gt; 0 = m), r1 (quedan A: n &gt; m), r2 (sobr
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>z0</td>
 <td>z0</td>
@@ -425,14 +461,21 @@ F = {qa, r1, r2}: qa (solo a's, n &gt; 0 = m), r1 (quedan A: n &gt; m), r2 (sobr
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0 *</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>λ</td>
 <td>X</td>
 <td>q0 *</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>b</td>
 <td>λ</td>
 <td>X</td>
@@ -446,7 +489,7 @@ F = {qa, r1, r2}: qa (solo a's, n &gt; 0 = m), r1 (quedan A: n &gt; m), r2 (sobr
 <td>q1 *</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>c</td>
 <td>X</td>
 <td>λ</td>
@@ -467,7 +510,7 @@ F = {qa, r1, r2}: qa (solo a's, n &gt; 0 = m), r1 (quedan A: n &gt; m), r2 (sobr
 <td>q2 *</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>d</td>
 <td>X</td>
 <td>λ</td>
@@ -519,14 +562,21 @@ F = {qa, r1, r2}: qa (solo a's, n &gt; 0 = m), r1 (quedan A: n &gt; m), r2 (sobr
 </thead>
 <tbody>
 <tr>
-<td>→ s0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>s0</td>
+</tr>
+<tr>
+<td>s0</td>
 <td>1</td>
 <td>z0</td>
 <td>Xz0</td>
 <td>sp</td>
 </tr>
 <tr>
-<td>→ s0</td>
+<td>s0</td>
 <td>0</td>
 <td>z0</td>
 <td>Yz0</td>
@@ -650,14 +700,21 @@ Rama m = 2n: δ(p2,a,λ) = (p2,AA) · δ(p2,b,A) = (r2,λ) · δ(r2,b,A) = (r2,�
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>λ</td>
 <td>z0</td>
 <td>z0</td>
 <td>p1</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>λ</td>
 <td>z0</td>
 <td>z0</td>
@@ -744,21 +801,28 @@ Rama m = 2n: δ(p2,a,λ) = (p2,AA) · δ(p2,b,A) = (r2,λ) · δ(r2,b,A) = (r2,�
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>λ</td>
 <td>A</td>
 <td>q0</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>b</td>
 <td>λ</td>
 <td>B</td>
 <td>q0</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>λ</td>
 <td>λ</td>
 <td>λ</td>
@@ -807,7 +871,14 @@ F = {fin, s3, s4}: s3 y s4 = &quot;sobraron 1 o 2 d&quot; (p = 3c + 1, 3c + 2).<
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>z0</td>
 <td>Az0</td>
@@ -842,7 +913,7 @@ F = {fin, s3, s4}: s3 y s4 = &quot;sobraron 1 o 2 d&quot; (p = 3c + 1, 3c + 2).<
 <td>px</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>b</td>
 <td>z0</td>
 <td>Bz0</td>
@@ -905,7 +976,7 @@ F = {fin, s3, s4}: s3 y s4 = &quot;sobraron 1 o 2 d&quot; (p = 3c + 1, 3c + 2).<
 <td>fin *</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>c</td>
 <td>z0</td>
 <td>DDDz0</td>
@@ -947,7 +1018,7 @@ F = {fin, s3, s4}: s3 y s4 = &quot;sobraron 1 o 2 d&quot; (p = 3c + 1, 3c + 2).<
 <td>s3 *</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>d</td>
 <td>z0</td>
 <td>z0</td>
@@ -1018,7 +1089,7 @@ Resultados: 001111 ✓, 00011 ✗, 011 ✓, 110 ✗, λ ✗.</p>
 </table>
 <p align="center"><img src="../img/ej-05-l97.svg" alt="Grafo"></p>
 <p>Es <strong>determinista</strong>: el @ marca la mitad, y esa es la diferencia con wwʳ del Ej. 2i.
-Traza de ab@ba: (q0,ab@ba,z0) ⊢ (q1,b@ba,Az0) ⊢ (q1,@ba,BAz0) ⊢ (q2,ba,BAz0) ⊢ (q2,a,Az0) ⊢ (q2,λ,z0) ⊢ (q3,λ,z0) ✓</p>
+Traza de ab@ba: (ini,ab@ba,λ) ⊢ (q0,ab@ba,z0) ⊢ (q1,b@ba,Az0) ⊢ (q1,@ba,BAz0) ⊢ (q2,ba,BAz0) ⊢ (q2,a,Az0) ⊢ (q2,λ,z0) ⊢ (q3,λ,z0) ✓</p>
 </details>
 
 ---
@@ -1044,7 +1115,14 @@ Traza de ab@ba: (q0,ab@ba,z0) ⊢ (q1,b@ba,Az0) ⊢ (q1,@ba,BAz0) ⊢ (q2,ba,BAz
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>z0</td>
 <td>z0</td>
@@ -1089,7 +1167,14 @@ Traza de ab@ba: (q0,ab@ba,z0) ⊢ (q1,b@ba,Az0) ⊢ (q1,@ba,BAz0) ⊢ (q2,ba,BAz
 </thead>
 <tbody>
 <tr>
-<td>→ s</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>s *</td>
+</tr>
+<tr>
+<td>s</td>
 <td>a</td>
 <td>z0</td>
 <td>Xz0</td>
@@ -1103,7 +1188,7 @@ Traza de ab@ba: (q0,ab@ba,z0) ⊢ (q1,b@ba,Az0) ⊢ (q1,@ba,BAz0) ⊢ (q2,ba,BAz
 <td>q0</td>
 </tr>
 <tr>
-<td>→ s</td>
+<td>s</td>
 <td>b</td>
 <td>z0</td>
 <td>Xz0</td>
@@ -1169,7 +1254,14 @@ Traza de ab@ba: (q0,ab@ba,z0) ⊢ (q1,b@ba,Az0) ⊢ (q1,@ba,BAz0) ⊢ (q2,ba,BAz
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>z0</td>
 <td>Az0</td>
@@ -1204,7 +1296,7 @@ Traza de ab@ba: (q0,ab@ba,z0) ⊢ (q1,b@ba,Az0) ⊢ (q1,@ba,BAz0) ⊢ (q2,ba,BAz
 <td>q2</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>b</td>
 <td>z0</td>
 <td>Bz0</td>
@@ -1256,7 +1348,14 @@ Traza de ab@ba: (q0,ab@ba,z0) ⊢ (q1,b@ba,Az0) ⊢ (q1,@ba,BAz0) ⊢ (q2,ba,BAz
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>z0</td>
 <td>Az0</td>
@@ -1291,7 +1390,7 @@ Traza de ab@ba: (q0,ab@ba,z0) ⊢ (q1,b@ba,Az0) ⊢ (q1,@ba,BAz0) ⊢ (q2,ba,BAz
 <td>q2</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>c</td>
 <td>z0</td>
 <td>Cz0</td>
@@ -1344,7 +1443,14 @@ Traza de ab@ba: (q0,ab@ba,z0) ⊢ (q1,b@ba,Az0) ⊢ (q1,@ba,BAz0) ⊢ (q2,ba,BAz
 </thead>
 <tbody>
 <tr>
-<td>→ s</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>s *</td>
+</tr>
+<tr>
+<td>s</td>
 <td>a</td>
 <td>z0</td>
 <td>Az0</td>
@@ -1408,7 +1514,14 @@ Traza de ab@ba: (q0,ab@ba,z0) ⊢ (q1,b@ba,Az0) ⊢ (q1,@ba,BAz0) ⊢ (q2,ba,BAz
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>z0</td>
 <td>Xz0</td>

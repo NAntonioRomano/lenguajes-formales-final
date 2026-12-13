@@ -43,12 +43,16 @@ Una transición **δ(q, a, z) = (q', ω)** se dibuja como un arco q → q' con l
 
 | Modo | L(AP) = { α ∈ AE\* / … } |
 |---|---|
-| **T** (estado final) | (q0, α, z0) ⊢\* (q, λ, γ), con **q ∈ F** (la pila no importa) |
-| **N** (pila vacía) | (q0, α, z0) ⊢\* (q, λ, **z0**) (el estado no importa) |
+| **T** (estado final) | (ini, α, λ) ⊢ (q0, α, z0) ⊢\* (q, λ, γ), con **q ∈ F** (la pila no importa) |
+| **N** (pila vacía) | (ini, α, λ) ⊢ (q0, α, z0) ⊢\* (q, λ, **z0**) (el estado no importa) |
 
 - En los dos modos hay que **consumir toda la entrada**.
 - 📘 Jurado define el modo N con la pila **realmente vacía**, (p, λ, λ), sacando también z0. La cátedra considera "vacía" la pila con solo z0. Si te piden "modo N", **aclará cuál usás**.
 - Los dos modos son **equivalentes**: todo CFL tiene un AP en modo T y otro en modo N.
+
+> ⚠️ **Convención de la cátedra: la pila arranca vacía.** z0 no está "de regalo": el primer movimiento de todo AP es **cargarlo** con una transición λ, λ / z0 desde un estado inicial de carga. En este material ese estado se llama **ini** (ini –λ, λ/z0→ q0), así el resto de los estados conserva su nombre. Todos los grafos y cuadros lo incluyen, y las trazas arrancan en (ini, α, λ) ⊢ (q0, α, z0). El apunte escribe la DI inicial directamente como (q0, α, z0): es lo mismo, salteando la carga. En la Práctica 3 (Ej. 3) el fondo se carga con λ, λ/#.
+>
+> En el examen, **no te olvides de la transición de carga**. Si la pila arranca vacía y ninguna transición apila el fondo, las que piden z0 en el tope nunca se pueden aplicar.
 
 ## Determinismo
 
@@ -68,7 +72,8 @@ Un AP es **determinista (APD)** si en toda situación hay **a lo sumo un** movim
 
 | Estado | Lee | Tope | Apila | Va a |
 |---|---|---|---|---|
-| → q0 | a | z0 | Az0 | q1 |
+| → ini | λ | λ | z0 | q0 \* |
+| q0 | a | z0 | Az0 | q1 |
 | q1 | a | A | AA | q1 |
 | q1 | b | A | λ | q2 |
 | q2 | b | A | λ | q2 |
@@ -76,7 +81,7 @@ Un AP es **determinista (APD)** si en toda situación hay **a lo sumo un** movim
 
 F = {q0, q3} · modo T · determinista
 
-**Traza de aabb:** (q0, aabb, z0) ⊢ (q1, abb, Az0) ⊢ (q1, bb, AAz0) ⊢ (q2, b, Az0) ⊢ (q2, λ, z0) ⊢ (q3, λ, z0) ✓ (modo T).
+**Traza de aabb:** (ini, aabb, λ) ⊢ (q0, aabb, z0) ⊢ (q1, abb, Az0) ⊢ (q1, bb, AAz0) ⊢ (q2, b, Az0) ⊢ (q2, λ, z0) ⊢ (q3, λ, z0) ✓ (modo T).
 **aab:** termina en (q2, λ, Az0) y no hay movimiento con A en el tope, así que rechaza.
 
 **2. Proporciones.** Hay dos formas de que "una b valga dos a": que cada b **desapile dos**, o que cada dos a se **apile una sola** A.
@@ -87,7 +92,8 @@ F = {q0, q3} · modo T · determinista
 
 | Estado | Lee | Tope | Apila | Va a |
 |---|---|---|---|---|
-| → q0 | a | z0 | Az0 | q1 |
+| → ini | λ | λ | z0 | q0 \* |
+| q0 | a | z0 | Az0 | q1 |
 | q1 | a | A | AA | q1 |
 | q1 | b | A | λ | q2 |
 | q2 | λ | A | λ | q3 |
@@ -102,7 +108,8 @@ F = {q0, qf} · modo T · determinista
 
 | Estado | Lee | Tope | Apila | Va a |
 |---|---|---|---|---|
-| → p0 | a | z0 | Bz0 | q0 |
+| → ini | λ | λ | z0 | p0 \* |
+| p0 | a | z0 | Bz0 | q0 |
 | q0 | a | B | A | q0 |
 | q0 | a | A | BA | q0 |
 | q0 | b | A | λ | q1 |
@@ -117,7 +124,8 @@ F = {p0, qf} · modo T · determinista
 
 | Estado | Lee | Tope | Apila | Va a |
 |---|---|---|---|---|
-| → q0 | a | z0 | AAz0 | q1 |
+| → ini | λ | λ | z0 | q0 \* |
+| q0 | a | z0 | AAz0 | q1 |
 | q1 | a | A | AAA | q1 |
 | q1 | b | A | λ | q2 |
 | q2 | b | A | λ | q2 |
@@ -131,7 +139,8 @@ F = {q0, qf} · modo T · determinista
 
 | Estado | Lee | Tope | Apila | Va a |
 |---|---|---|---|---|
-| → q0 | a | z0 | AAz0 | q1 |
+| → ini | λ | λ | z0 | q0 |
+| q0 | a | z0 | AAz0 | q1 |
 | q1 | a | A | AAA | q1 |
 | q1 | b | A | λ | q2 |
 | q2 | b | A | λ | q3 \* |
@@ -147,8 +156,9 @@ F = {q3} · modo T · determinista
 
 | Estado | Lee | Tope | Apila | Va a |
 |---|---|---|---|---|
-| → q0 | a | z0 | Xz0 | q1 \* |
-| → q0 | b | z0 | z0 | q4 \* |
+| → ini | λ | λ | z0 | q0 |
+| q0 | a | z0 | Xz0 | q1 \* |
+| q0 | b | z0 | z0 | q4 \* |
 | q1 | a | X | AX | q1 \* |
 | q1 | a | A | AA | q1 \* |
 | q1 | b | A | λ | q2 \* |
@@ -166,8 +176,9 @@ F = {q1, q2, q4} · modo T · determinista
 
 | Estado | Lee | Tope | Apila | Va a |
 |---|---|---|---|---|
-| → q0 | a | z0 | Xz0 | q1 |
-| → q0 | b | z0 | Yz0 | q1 |
+| → ini | λ | λ | z0 | q0 \* |
+| q0 | a | z0 | Xz0 | q1 |
+| q0 | b | z0 | Yz0 | q1 |
 | q1 | a | X | AX | q1 |
 | q1 | a | A | AA | q1 |
 | q1 | b | A | λ | q1 |
@@ -189,7 +200,8 @@ F = {q0} · modo T · determinista
 **Traza de aabbba = aabb · ba:**
 
 ```
-(q0, aabbba, z0)
+(ini, aabbba, λ)
+⊢ (q0, aabbba, z0)     carga z0
 ⊢ (q1, abbba, Xz0)     a: abre el bloque 1 (sobran a's)
 ⊢ (q1, bbba, AXz0)
 ⊢ (q1, bba, Xz0)
@@ -206,8 +218,9 @@ Es la misma descomposición que hace la gramática **S ::= aSbS | bSaS | λ** (U
 
 | Estado | Lee | Tope | Apila | Va a |
 |---|---|---|---|---|
-| → q0 | λ | λ | λ | q1 |
-| → q0 | λ | λ | λ | q3 |
+| → ini | λ | λ | z0 | q0 |
+| q0 | λ | λ | λ | q1 |
+| q0 | λ | λ | λ | q3 |
 | q1 | a | λ | A | q1 |
 | q1 | b | A | λ | q2 |
 | q2 | b | A | λ | q2 |
@@ -238,14 +251,21 @@ F = {qf} · modo T
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>z0</td>
 <td>Az0</td>
 <td>q1</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>b</td>
 <td>z0</td>
 <td>Bz0</td>
@@ -300,23 +320,25 @@ F = {qf} · modo T
 
 ## De CFG a AP (construcción de la cátedra)
 
-**Todo CFL es reconocido por un AP** (apunte). Dada G, el AP **simula derivaciones más a la izquierda** en la pila. Tiene tres estados:
+**Todo CFL es reconocido por un AP** (apunte). Dada G, el AP **simula derivaciones más a la izquierda** en la pila. Tiene tres estados más el de carga (ini):
 
 | Transición | Para qué |
 |---|---|
+| ini → q0 con **λ, λ / z0** | Carga del fondo de pila |
 | q0 → q1 con **λ, λ / S** | Ingreso: apilar el axioma |
 | q1 → q1 con **λ, X / W** por cada producción X ::= W | Expandir: reemplazar el VN del tope por un lado derecho |
 | q1 → q1 con **a, a / λ** por cada a ∈ AE | Comparar: el terminal del tope coincide con la entrada |
 | q1 → q2 con **λ, z0 / λ** | Salida: la pila quedó vacía; q2 final |
 
 **Ejemplo.** S ::= aSb | ab:
-q0 –λ,λ/S→ q1; en q1: λ,S/aSb · λ,S/ab · a,a/λ · b,b/λ; q1 –λ,z0/λ→ q2.
+ini –λ,λ/z0→ q0; q0 –λ,λ/S→ q1; en q1: λ,S/aSb · λ,S/ab · a,a/λ · b,b/λ; q1 –λ,z0/λ→ q2.
 
 <p align="center"><img src="../img/ap-cfg-ejemplo.svg" alt="Grafo ap-cfg-ejemplo"></p>
 
 | Estado | Lee | Tope | Apila | Va a |
 |---|---|---|---|---|
-| → q0 | λ | λ | S | q1 |
+| → ini | λ | λ | z0 | q0 |
+| q0 | λ | λ | S | q1 |
 | q1 | λ | S | aSb | q1 |
 | q1 | λ | S | ab | q1 |
 | q1 | a | a | λ | q1 |
@@ -325,7 +347,7 @@ q0 –λ,λ/S→ q1; en q1: λ,S/aSb · λ,S/ab · a,a/λ · b,b/λ; q1 –λ,z0
 
 F = {q2} · modo T
 
-Traza de aabb: (q0, aabb, z0) ⊢ (q1, aabb, Sz0) ⊢ (q1, aabb, aSbz0) ⊢ (q1, abb, Sbz0) ⊢ (q1, abb, abbz0) ⊢ (q1, bb, bbz0) ⊢ (q1, b, bz0) ⊢ (q1, λ, z0) ⊢ (q2, λ, λ) ✓.
+Traza de aabb: (ini, aabb, λ) ⊢ (q0, aabb, z0) ⊢ (q1, aabb, Sz0) ⊢ (q1, aabb, aSbz0) ⊢ (q1, abb, Sbz0) ⊢ (q1, abb, abbz0) ⊢ (q1, bb, bbz0) ⊢ (q1, b, bz0) ⊢ (q1, λ, z0) ⊢ (q2, λ, λ) ✓.
 El AP es **no determinista**: con S en el tope hay dos expansiones, y "adivina" la correcta. Por eso, para un analizador sintáctico real se necesitan gramáticas especiales (U4).
 
 ## AP para un lenguaje regular (Final 4/8/25, inciso 2)
@@ -349,7 +371,8 @@ El AP es **no determinista**: con S en el tope hay dos expansiones, y "adivina" 
 - AP = AF + pila. δ(q, a, z) = (q', ω): lee a, saca z, apila ω (tope = primer símbolo).
 - DI (q, α, β). Modo T: estado final. Modo N: pila (con z0) vacía. Son equivalentes.
 - APND > APD (wwᴿ). w@wᴿ sí es determinista.
-- CFG → AP: λ,λ/S; λ,X/W; a,a/λ; λ,z0/λ.
+- CFG → AP: λ,λ/z0 (carga); λ,λ/S; λ,X/W; a,a/λ; λ,z0/λ.
+- La pila arranca **vacía**: primero se carga z0 con λ, λ/z0.
 - AP para tipo 3: no necesita la pila.
 
 ---
@@ -377,7 +400,14 @@ Diseñá un AP para L = {aⁿbᵐaᵐbⁿ / n, m > 0} e indicá si es determinis
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>z0</td>
 <td>Az0</td>
@@ -450,7 +480,7 @@ Hacé la traza del AP del patrón 1 (aⁿbⁿ) para "abab". ¿Dónde se traba?
 
 <details>
 <summary>Respuesta - E2</summary>
-<p>(q0, abab, z0) ⊢ (q1, bab, Az0) ⊢ (q2, ab, z0). En q2 no hay transición con a, y desde q2 con z0 solo existe λ: ⊢ (q3, ab, z0), pero en q3 no hay más movimientos y quedó entrada sin leer. <strong>Rechaza.</strong></p>
+<p>(ini, abab, λ) ⊢ (q0, abab, z0) ⊢ (q1, bab, Az0) ⊢ (q2, ab, z0). En q2 no hay transición con a, y desde q2 con z0 solo existe λ: ⊢ (q3, ab, z0), pero en q3 no hay más movimientos y quedó entrada sin leer. <strong>Rechaza.</strong></p>
 </details>
 
 ### E3
@@ -502,7 +532,14 @@ Construí el AP de la cátedra para S ::= aSa | bSb | c y hacé la traza de abcb
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>λ</td>
 <td>λ</td>
 <td>S</td>
@@ -560,7 +597,7 @@ Construí el AP de la cátedra para S ::= aSa | bSb | c y hacé la traza de abcb
 </tbody>
 </table>
 <p><em>F = {q2} · modo T</em></p>
-<p>(q0,abcba,z0) ⊢ (q1,abcba,Sz0) ⊢ (q1,abcba,aSaz0) ⊢ (q1,bcba,Saz0) ⊢ (q1,bcba,bSbaz0) ⊢ (q1,cba,Sbaz0) ⊢ (q1,cba,cbaz0) ⊢ (q1,ba,baz0) ⊢ (q1,a,az0) ⊢ (q1,λ,z0) ⊢ (q2,λ,λ) ✓</p>
+<p>(ini,abcba,λ) ⊢ (q0,abcba,z0) ⊢ (q1,abcba,Sz0) ⊢ (q1,abcba,aSaz0) ⊢ (q1,bcba,Saz0) ⊢ (q1,bcba,bSbaz0) ⊢ (q1,cba,Sbaz0) ⊢ (q1,cba,cbaz0) ⊢ (q1,ba,baz0) ⊢ (q1,a,az0) ⊢ (q1,λ,z0) ⊢ (q2,λ,λ) ✓</p>
 </details>
 
 ### E5

@@ -84,6 +84,10 @@ Y ::= b b Y c | λ       (b²ʳcʳ, r ≥ 0)
 </thead>
 <tbody>
 <tr>
+<td>δ(ini, λ, λ) = (q0, Z)</td>
+<td>carga z0: la pila arranca vacía</td>
+</tr>
+<tr>
 <td>δ(q0, a, Z) = (q1, XZ)</td>
 <td>primera a: marcador X</td>
 </tr>

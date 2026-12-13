@@ -1,6 +1,7 @@
 # Ejercicios básicos — U3 Lenguajes independientes del contexto
 
 > **Dificultad:** básica · aplicar definiciones a casos chicos.
+> **Pila:** arranca **vacía**; todo AP empieza con ini –λ, λ/z0→ (carga del fondo). Está en los grafos y cuadros; en las listas de δ(...) del texto se omite.
 
 ---
 
@@ -35,7 +36,7 @@ AP para aⁿbⁿ: δ(q0,a,z0) = (q1,Az0), δ(q1,a,A) = (q1,AA), δ(q1,b,A) = (q2
 
 <details>
 <summary>Solución - Ejercicio 1.2</summary>
-<p>aaabbb: (q0,aaabbb,z0) ⊢ (q1,aabbb,Az0) ⊢ (q1,abbb,AAz0) ⊢ (q1,bbb,AAAz0) ⊢ (q2,bb,AAz0) ⊢ (q2,b,Az0) ⊢ (q2,λ,z0) ⊢ (q3,λ,z0). <strong>Acepta.</strong>
+<p>aaabbb: (ini,aaabbb,λ) ⊢ (q0,aaabbb,z0) ⊢ (q1,aabbb,Az0) ⊢ (q1,abbb,AAz0) ⊢ (q1,bbb,AAAz0) ⊢ (q2,bb,AAz0) ⊢ (q2,b,Az0) ⊢ (q2,λ,z0) ⊢ (q3,λ,z0). <strong>Acepta.</strong>
 aabbb: … ⊢ (q2,b,z0) ⊢ (q3,b,z0). Queda una b sin leer y no hay transición: <strong>rechaza.</strong></p>
 </details>
 
@@ -78,28 +79,35 @@ c) S ::= aSb | Sb | λ. Se puede escribir sin ambigüedad: S ::= aSb | B, B ::= 
 </thead>
 <tbody>
 <tr>
-<td>→ q</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q</td>
+</tr>
+<tr>
+<td>q</td>
 <td>a</td>
 <td>z0</td>
 <td>Az0</td>
 <td>q</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>a</td>
 <td>A</td>
 <td>AA</td>
 <td>q</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>b</td>
 <td>A</td>
 <td>λ</td>
 <td>p</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>λ</td>
 <td>A</td>
 <td>A</td>

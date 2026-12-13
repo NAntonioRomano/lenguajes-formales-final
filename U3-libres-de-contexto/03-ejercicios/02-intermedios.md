@@ -1,6 +1,7 @@
 # Ejercicios intermedios — U3 Lenguajes independientes del contexto
 
 > **Dificultad:** intermedia · diseño completo de CFG + AP.
+> **Pila:** arranca **vacía**; todo AP empieza con ini –λ, λ/z0→ (carga del fondo). Está en los grafos y cuadros; en las listas de δ(...) del texto se omite.
 
 ---
 
@@ -28,14 +29,21 @@ AP (modo T): apilar A por cada a y desapilar con cada b y cada c, respetando el 
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>λ</td>
 <td>A</td>
 <td>q0</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>b</td>
 <td>A</td>
 <td>λ</td>
@@ -49,7 +57,7 @@ AP (modo T): apilar A por cada a y desapilar con cada b y cada c, respetando el 
 <td>q1</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>c</td>
 <td>A</td>
 <td>λ</td>
@@ -70,7 +78,7 @@ AP (modo T): apilar A por cada a y desapilar con cada b y cada c, respetando el 
 <td>q2</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>λ</td>
 <td>z0</td>
 <td>z0</td>
@@ -125,35 +133,42 @@ CFG: S ::=
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>λ</td>
 <td>λ</td>
 <td>λ</td>
 <td>q1</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>a</td>
 <td>λ</td>
 <td>λ</td>
 <td>q1</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>b</td>
 <td>λ</td>
 <td>λ</td>
 <td>q1</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>a</td>
 <td>λ</td>
 <td>A</td>
 <td>q0</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>b</td>
 <td>λ</td>
 <td>B</td>
@@ -210,6 +225,6 @@ Aplicá la construcción de la cátedra a E ::= E + T | T, T ::= a y hacé la tr
 <details>
 <summary>Solución - Ejercicio 2.4</summary>
 <p>q0 –λ,λ/E→ q1; q1: λ,E/E+T · λ,E/T · λ,T/a · a,a/λ · +,+/λ; q1 –λ,z0/λ→ q2.
-(q0,a+a,z0) ⊢ (q1,a+a,Ez0) ⊢ (q1,a+a,E+Tz0) ⊢ (q1,a+a,T+Tz0) ⊢ (q1,a+a,a+Tz0) ⊢ (q1,+a,+Tz0) ⊢ (q1,a,Tz0) ⊢ (q1,a,az0) ⊢ (q1,λ,z0) ⊢ (q2,λ,λ) ✓
+(ini,a+a,λ) ⊢ (q0,a+a,z0) ⊢ (q1,a+a,Ez0) ⊢ (q1,a+a,E+Tz0) ⊢ (q1,a+a,T+Tz0) ⊢ (q1,a+a,a+Tz0) ⊢ (q1,+a,+Tz0) ⊢ (q1,a,Tz0) ⊢ (q1,a,az0) ⊢ (q1,λ,z0) ⊢ (q2,λ,λ) ✓
 Ojo: con la recursión por izquierda (E ::= E + T), el AP podría expandir E → E+T <strong>infinitas veces</strong>. Como es no determinista, &quot;elige bien&quot;, pero una implementación real se colgaría. Ese es el motivo de eliminar la recursión por izquierda en el análisis descendente (📘 Jurado §5.4.1).</p>
 </details>

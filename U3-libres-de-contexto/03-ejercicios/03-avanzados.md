@@ -1,6 +1,7 @@
 # Ejercicios avanzados — U3 Lenguajes independientes del contexto
 
 > **Dificultad:** avanzada · cotas, contadores con signo, bombeo.
+> **Pila:** arranca **vacía**; todo AP empieza con ini –λ, λ/z0→ (carga del fondo). Está en los grafos y cuadros; en las listas de δ(...) del texto se omite.
 
 ---
 
@@ -28,41 +29,48 @@ AP (no determinista): apilar A por cada a; por cada A, consumir <strong>una o do
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>λ</td>
 <td>A</td>
 <td>q0</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>b</td>
 <td>A</td>
 <td>λ</td>
 <td>q1</td>
 </tr>
 <tr>
-<td>→ q0</td>
-<td>b</td>
-<td>A</td>
-<td>λ</td>
-<td>q2</td>
-</tr>
-<tr>
-<td>q1</td>
-<td>b</td>
-<td>A</td>
-<td>λ</td>
-<td>q1</td>
-</tr>
-<tr>
-<td>q1</td>
+<td>q0</td>
 <td>b</td>
 <td>A</td>
 <td>λ</td>
 <td>q2</td>
 </tr>
 <tr>
+<td>q1</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q1</td>
+</tr>
+<tr>
+<td>q1</td>
+<td>b</td>
+<td>A</td>
+<td>λ</td>
+<td>q2</td>
+</tr>
+<tr>
 <td>q2</td>
 <td>b</td>
 <td>λ</td>
@@ -70,7 +78,7 @@ AP (no determinista): apilar A por cada a; por cada A, consumir <strong>una o do
 <td>q1</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>λ</td>
 <td>z0</td>
 <td>z0</td>
@@ -120,42 +128,49 @@ L = {w ∈ {a,b}\* / |w|ₐ = 2|w|_b}. Dá un AP y una CFG.
 </thead>
 <tbody>
 <tr>
-<td>→ q</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q</td>
+</tr>
+<tr>
+<td>q</td>
 <td>a</td>
 <td>z0</td>
 <td>Az0</td>
 <td>q</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>a</td>
 <td>A</td>
 <td>AA</td>
 <td>q</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>a</td>
 <td>B</td>
 <td>λ</td>
 <td>q</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>b</td>
 <td>z0</td>
 <td>BBz0</td>
 <td>q</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>b</td>
 <td>B</td>
 <td>BBB</td>
 <td>q</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>b</td>
 <td>A</td>
 <td>λ</td>
@@ -176,7 +191,7 @@ L = {w ∈ {a,b}\* / |w|ₐ = 2|w|_b}. Dá un AP y una CFG.
 <td>q</td>
 </tr>
 <tr>
-<td>→ q</td>
+<td>q</td>
 <td>λ</td>
 <td>z0</td>
 <td>z0</td>

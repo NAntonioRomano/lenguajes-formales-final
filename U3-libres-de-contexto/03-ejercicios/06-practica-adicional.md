@@ -2,6 +2,7 @@
 
 > **Unidades:** U2 + U3 · **Fuente:** `docs/Unidad 3 - CFL/Practica Adicional 1 - Regulares y Libres de Contexto.pdf`
 > Es la práctica que **más se parece a los 1.os parciales**: para cada lenguaje, autómata + gramática **del tipo correcto** ("el de menor potencia"). Todo verificado por fuerza bruta.
+> **Pila:** arranca **vacía**; todo AP empieza con ini –λ, λ/z0→ (carga del fondo). Está en los grafos y cuadros; en las listas de δ(...) del texto se omite.
 
 ---
 
@@ -384,21 +385,28 @@ APD (modo T): A por cada a; cada <strong>tres</strong> b sacan una A; cada c sac
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>a</td>
 <td>z0</td>
 <td>Az0</td>
 <td>q0</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>a</td>
 <td>A</td>
 <td>AA</td>
 <td>q0</td>
 </tr>
 <tr>
-<td>→ q0</td>
+<td>q0</td>
 <td>b</td>
 <td>A</td>
 <td>λ</td>
@@ -512,7 +520,14 @@ No es estrictamente determinista: en r0 con z0 en el tope conviven λ y &quot;le
 </thead>
 <tbody>
 <tr>
-<td>→ q0</td>
+<td>→ ini</td>
+<td>λ</td>
+<td>λ</td>
+<td>z0</td>
+<td>q0</td>
+</tr>
+<tr>
+<td>q0</td>
 <td>1</td>
 <td>z0</td>
 <td>z0</td>

@@ -88,6 +88,10 @@ B ::= b B | λ              (b*)
 </thead>
 <tbody>
 <tr>
+<td>δ(ini, λ, λ) = (q0, Z)</td>
+<td>carga z0: la pila arranca vacía</td>
+</tr>
+<tr>
 <td>δ(q0, λ, Z) = {(p0, Z), (r0, Z)}</td>
 <td>adivina la rama</td>
 </tr>
