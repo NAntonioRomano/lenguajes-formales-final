@@ -392,8 +392,160 @@ Calculá PRIMERO y SIGUIENTE de E → E v C | C, C → C ^ L | L, L → ¬L | tr
 
 <details>
 <summary>Respuesta - E1</summary>
-<p>PRIMERO(E) = PRIMERO(C) = PRIMERO(L) = {¬, true, false, (}.
-SIGUIENTE(E) = {$, v, )}. SIGUIENTE(C) = SIGUIENTE(E) ∪ {^} = {$, v, ), ^}. SIGUIENTE(L) = SIGUIENTE(C) = {$, v, ), ^}.</p>
+<p><strong>PRIMERO.</strong> Conviene empezar por el VN &quot;de más abajo&quot;, L, porque los otros dependen de él.</p>
+<table>
+<thead>
+<tr>
+<th>Producción</th>
+<th>Empieza con</th>
+<th>Aporta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L → ¬L</td>
+<td>¬</td>
+<td>¬</td>
+</tr>
+<tr>
+<td>L → true</td>
+<td>true</td>
+<td>true</td>
+</tr>
+<tr>
+<td>L → false</td>
+<td>false</td>
+<td>false</td>
+</tr>
+<tr>
+<td>L → (E)</td>
+<td>(</td>
+<td>(</td>
+</tr>
+<tr>
+<td>C → C ^ L</td>
+<td><strong>C</strong>, él mismo (recursión a izquierda)</td>
+<td>nada nuevo</td>
+</tr>
+<tr>
+<td>C → L</td>
+<td>L</td>
+<td>PRIMERO(L)</td>
+</tr>
+<tr>
+<td>E → E v C</td>
+<td><strong>E</strong>, él mismo</td>
+<td>nada nuevo</td>
+</tr>
+<tr>
+<td>E → C</td>
+<td>C</td>
+<td>PRIMERO(C)</td>
+</tr>
+</tbody>
+</table>
+<p>PRIMERO(E) = PRIMERO(C) = PRIMERO(L) = <strong>{¬, true, false, (}</strong>.</p>
+<p>En C → C ^ L <strong>no</strong> se sigue hacia la ^: solo se avanza al símbolo siguiente si el anterior puede ser λ, y C no puede. Que los tres sean iguales tiene sentido, porque cualquier expresión empieza con un literal, una negación o un paréntesis.</p>
+<p><strong>SIGUIENTE.</strong> Se busca <strong>cada aparición</strong> de cada VN en un <strong>lado derecho</strong> y se mira qué tiene a su derecha:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Producción (VN marcado)</th>
+<th>A la derecha</th>
+<th>Regla</th>
+<th>Aporta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>E → <strong>E</strong> v C</td>
+<td>v</td>
+<td>S2</td>
+<td>v ∈ SIG(E)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>E → E v <strong>C</strong></td>
+<td>nada (al final)</td>
+<td>S3</td>
+<td>SIG(E) ⊆ SIG(C)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>E → <strong>C</strong></td>
+<td>nada</td>
+<td>S3</td>
+<td>SIG(E) ⊆ SIG(C)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>C → <strong>C</strong> ^ L</td>
+<td>^</td>
+<td>S2</td>
+<td>^ ∈ SIG(C)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>C → C ^ <strong>L</strong></td>
+<td>nada</td>
+<td>S3</td>
+<td>SIG(C) ⊆ SIG(L)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>C → <strong>L</strong></td>
+<td>nada</td>
+<td>S3</td>
+<td>SIG(C) ⊆ SIG(L)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>L → ¬<strong>L</strong></td>
+<td>nada</td>
+<td>S3</td>
+<td>SIG(L) ⊆ SIG(L): no aporta</td>
+</tr>
+<tr>
+<td>8</td>
+<td>L → (<strong>E</strong>)</td>
+<td>)</td>
+<td>S2</td>
+<td>) ∈ SIG(E)</td>
+</tr>
+</tbody>
+</table>
+<p>Además, <strong>$ ∈ SIG(E)</strong> por S1, porque E es el axioma.</p>
+<ul>
+<li><strong>Fase 1, lo directo (S1 y S2):</strong> SIG(E) = {$, v, )}, SIG(C) = {^}, SIG(L) = { }.</li>
+<li><strong>Fase 2, las herencias (S3), de arriba hacia abajo:</strong>
+<ul>
+<li>SIG(C) ⊇ SIG(E), así que SIG(C) = <strong>{$, v, ), ^}</strong>.</li>
+<li>SIG(L) ⊇ SIG(C), así que SIG(L) = <strong>{$, v, ), ^}</strong>.</li>
+</ul>
+</li>
+<li>Si repasás todo de nuevo, no cambia nada, así que terminaste.</li>
+</ul>
+<p>SIGUIENTE(E) = <strong>{$, v, )}</strong> · SIGUIENTE(C) = <strong>{$, v, ), ^}</strong> · SIGUIENTE(L) = <strong>{$, v, ), ^}</strong></p>
+<p><strong>Intuición:</strong> la gramática tiene niveles: E (el v) contiene C (el ^), y C contiene L.</p>
+<ul>
+<li><strong>L cierra a C, y C cierra a E.</strong> Cuando termina una E, también terminan la C y la L de su final, así que lo que sigue a E sigue también a C y a L.</li>
+<li><strong>Cada nivel suma su operador.</strong> Después de una C puede venir ^, y esa C termina en una L, así que ^ también sigue a L.</li>
+</ul>
+<p>Se puede chequear con <code>true ^ false v true</code>:</p>
+<ul>
+<li>Después del primer <code>true</code> (una L) viene ^ ✓.</li>
+<li>Después de <code>false</code> (una L que cierra una C) viene v ✓.</li>
+<li>Después del último <code>true</code> viene $ ✓.</li>
+</ul>
+<p><strong>Errores típicos:</strong></p>
+<ul>
+<li>Poner ¬ en SIG(L) por L → ¬L: la ¬ está <strong>antes</strong> de la L.</li>
+<li>Olvidarse la ), que viene de L → (<strong>E</strong>), una producción de L. Hay que mirar las apariciones de E en <strong>todos</strong> los lados derechos.</li>
+<li>Seguir hacia la v o la ^ al calcular PRIMERO en las producciones con recursión a izquierda.</li>
+<li>Hacer las herencias al revés: es SIG(E) ⊆ SIG(C), y por eso SIG(E) <strong>no</strong> tiene ^.</li>
+</ul>
 </details>
 
 ### E2
