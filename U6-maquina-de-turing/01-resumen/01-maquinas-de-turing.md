@@ -60,7 +60,7 @@ Agrega al final un 0 si la cantidad de 1 es par y un 1 si es impar. q0 = "llevo 
 
 F = {qf} · 3 estados (con qf) · □ = blanco
 
-**Cómo leer los grafos de MT:** el arco **x / y, M** significa "leo x, escribo y y me muevo M". Si el símbolo no cambia se abrevia **x / M**, y varios símbolos separados por coma comparten la misma acción.
+**Cómo leer los grafos de MT:** cada renglón de un arco es **x / y, M** = "leo x, escribo y y me muevo M". Siempre se escriben las tres cosas, aunque el símbolo no cambie: **a / a, R** quiere decir "leo a, la dejo como está y me muevo a la derecha". Si un arco tiene varios renglones, son transiciones distintas (una por símbolo leído) que van al mismo estado.
 
 <p align="center"><img src="../img/mt-paridad.svg" alt="Grafo mt-paridad"></p>
 
