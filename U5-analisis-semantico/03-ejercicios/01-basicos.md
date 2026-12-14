@@ -32,14 +32,37 @@ Con E1 → E2 + T, E → T, T1 → T2 \* F, T → F, F → num (todos .val sinte
 
 <details>
 <summary>Solución - Ejercicio 1.2</summary>
-<pre><code>E (14)
-├── E (2) ── T (2) ── F (2) ── 2
-├── +
-└── T (12)
-    ├── T (3) ── F (3) ── 3
-    ├── *
-    └── F (4) ── 4
-</code></pre>
+<table>
+<thead>
+<tr>
+<th>Regla gramatical</th>
+<th>Regla semántica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1 → E2 + T</td>
+<td>E1.val &lt;&lt; E2.val + T.val</td>
+</tr>
+<tr>
+<td>E → T</td>
+<td>E.val &lt;&lt; T.val</td>
+</tr>
+<tr>
+<td>T1 → T2 * F</td>
+<td>T1.val &lt;&lt; T2.val * F.val</td>
+</tr>
+<tr>
+<td>T → F</td>
+<td>T.val &lt;&lt; F.val</td>
+</tr>
+<tr>
+<td>F → num</td>
+<td>F.val &lt;&lt; num.lex</td>
+</tr>
+</tbody>
+</table>
+<p align="center"><img src="../img/u5-b12-expr.svg" alt="Árbol decorado de 2 + 3 * 4"></p>
 <p>Como la gramática respeta la precedencia, el * queda <strong>más abajo</strong> y se evalúa primero: 2 + 12 = <strong>14</strong>.</p>
 </details>
 

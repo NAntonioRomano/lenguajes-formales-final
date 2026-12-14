@@ -36,37 +36,77 @@ Los **atributos** se asocian a los **símbolos** y las **reglas semánticas** a 
 
 ## Ejemplos de la cátedra
 
-**Ejemplo 1: valor de un número (sintetizado).**
+> 📝 **Cómo leer los árboles:** el **símbolo** va en el recuadro y sus **atributos al costado**, en azul. ↑ = sintetizado (sube desde los hijos) y ↓ = heredado (baja desde el padre o los hermanos). Las condiciones ¡…! van en **verde** si se cumplen ✓ y en **rojo** si fallan ✗.
+
+### Ejemplo 1: valor de un número (sintetizado)
+
+| Atributo | En | Clase | Tipo | Significado |
+|---|---|---|---|---|
+| val | N, D | sintetizado | entero | valor numérico de lo que genera el nodo |
 
 | Regla gramatical | Regla semántica |
 |---|---|
 | N1 → N2 D | N1.val << N2.val \* 10 + D.val |
 | N → D | N.val << D.val |
-| D → 0 … 9 | D.val << 0 … 9 |
+| D → 0 … 9 | D.val << 0 … 9 (el dígito) |
 
-Árbol de 352: N(352) → N(35) D(2); N(35) → N(3) D(5); N(3) → D(3). Los valores **suben**: 3 → 3·10 + 5 = 35 → 35·10 + 2 = 352.
+**Árbol de 352.** Los valores **suben**: 3, después 3·10 + 5 = 35, después 35·10 + 2 = 352.
 
-**Ejemplo 2: valor de una expresión (sintetizado)**, con E/T/F: E1.val << E2.val + T.val, T1.val << T2.val \* F.val, F.val << numero.lex (valor léxico del terminal).
+<p align="center"><img src="../img/u5-ej1-352.svg" alt="Árbol decorado de 352"></p>
 
-**Ejemplo 3: aⁿbⁿcⁿ, todo sintetizado.**
+### Ejemplo 2: valor de una expresión (sintetizado)
+
+| Atributo | En | Clase | Tipo | Significado |
+|---|---|---|---|---|
+| val | E, T, F | sintetizado | entero | valor de la subexpresión |
+| lex | numero | sintetizado (léxico) | entero | valor que entrega el analizador léxico |
+
+| Regla gramatical | Regla semántica |
+|---|---|
+| E1 → E2 + T | E1.val << E2.val + T.val |
+| E → T | E.val << T.val |
+| T1 → T2 \* F | T1.val << T2.val \* F.val |
+| T → F | T.val << F.val |
+| F → (E) | F.val << E.val |
+| F → numero | F.val << numero.lex |
+
+El árbol de 2 + 3 \* 4 está en los ejercicios básicos (1.2).
+
+### Ejemplo 3: aⁿbⁿcⁿ, todo sintetizado
+
+| Atributo | En | Clase | Tipo | Significado |
+|---|---|---|---|---|
+| lg | A, B, C | sintetizado | entero | cantidad de letras que genera el nodo |
 
 | Regla gramatical | Regla semántica |
 |---|---|
 | S → ABC | **¡A.lg = B.lg = C.lg!** |
-| A → a / A1 → A2 a | A.lg << 1 / A1.lg << A2.lg + 1 |
-| B → b / B1 → B2 b | B.lg << 1 / B1.lg << B2.lg + 1 |
-| C → λ / C1 → C2 c | C.lg << 0 / C1.lg << C2.lg + 1 |
+| A → a | A.lg << 1 |
+| A1 → A2 a | A1.lg << A2.lg + 1 |
+| B → b | B.lg << 1 |
+| B1 → B2 b | B1.lg << B2.lg + 1 |
+| C → λ | C.lg << 0 |
+| C1 → C2 c | C1.lg << C2.lg + 1 |
 
-Cada bloque **cuenta** hacia arriba y la raíz **compara**.
+Cada bloque **cuenta** hacia arriba y la raíz **compara**. Árbol de aabbcc:
+
+<p align="center"><img src="../img/u5-ej3-aabbcc.svg" alt="Árbol decorado de aabbcc, todo sintetizado"></p>
 
 > ⚠️ C → λ permite que C genere 0 c, pero como A y B generan al menos una letra, la condición A.lg = B.lg = C.lg obliga a C.lg ≥ 1. El lenguaje que se acepta es aⁿbⁿcⁿ con n ≥ 1.
 
-**Ejemplo 4: aⁿbⁿcⁿ, A sintetizado; B y C heredados.**
+### Ejemplo 4: aⁿbⁿcⁿ, A sintetizado; B y C heredados
+
+| Atributo | En | Clase | Tipo | Significado |
+|---|---|---|---|---|
+| A.lg | A | **sintetizado** | entero | cantidad de a (cuenta hacia arriba) |
+| B.lg | B | **heredado** | entero | cuántas b **faltan** generar (descuenta hacia abajo) |
+| C.lg | C | **heredado** | entero | cuántas c **faltan** generar |
 
 | Regla gramatical | Regla semántica |
 |---|---|
-| S → ABC | { A.lg >> B.lg ; A.lg >> C.lg } |
-| A → a / A1 → A2 a | A.lg << 1 / A1.lg << A2.lg + 1 |
+| S → ABC | A.lg >> B.lg<br>A.lg >> C.lg |
+| A → a | A.lg << 1 |
+| A1 → A2 a | A1.lg << A2.lg + 1 |
 | B → b | **¡B.lg = 1!** |
 | B1 → B2 b | B1.lg − 1 >> B2.lg |
 | C → λ | **¡C.lg = 0!** |
@@ -74,13 +114,20 @@ Cada bloque **cuenta** hacia arriba y la raíz **compara**.
 
 Ahora A **cuenta** (sube), S le **pasa** el valor a B y a C (heredado), y cada uno **descuenta** al bajar. La comparación se hace en las **hojas**: al llegar al caso base, el contador tiene que haber llegado justo a 1 (B) o a 0 (C).
 
+Árbol de aabbcc:
+
+<p align="center"><img src="../img/u5-ej4-aabbcc.svg" alt="Árbol decorado de aabbcc, con heredados"></p>
+
 > ✏️ **Probalo.** Con el Ejemplo 4, decorá el árbol de aabbc. ¿Dónde falla?
 
 <details>
 <summary>Respuesta</summary>
-<p>A(lg = 2) ⬆ (A → Aa, A → a). S pasa 2 a B y a C.
-B(2) → B(1) b → la base B → b verifica ¡B.lg = 1! ✓.
-C(2) → C(1) c → C → λ verifica ¡C.lg = 0!, pero C.lg = 1: <strong>falla</strong>. aabbc se rechaza (falta una c).</p>
+<ul>
+<li>A sintetiza lg = 2, y S se lo pasa a B y a C.</li>
+<li><strong>B:</strong> baja 2 → 1, y la hoja B → b verifica ¡B.lg = 1! ✓.</li>
+<li><strong>C:</strong> baja 2 → 1, pero hay una sola c, así que C → λ llega con lg = 1 y ¡C.lg = 0! <strong>falla</strong>. aabbc se rechaza (falta una c).</li>
+</ul>
+<p align="center"><img src="../img/u5-ej4-aabbc.svg" alt="Árbol decorado de aabbc: falla en C"></p>
 </details>
 
 ## Diseñar atributos: receta
@@ -91,7 +138,9 @@ C(2) → C(1) c → C → λ verifica ¡C.lg = 0!, pero C.lg = 1: <strong>falla<
    - Con **heredados**, la información baja y se compara **en las hojas** o en los casos base.
 3. Escribir **una regla por producción** para cada atributo que corresponda.
 4. Poner las **condiciones ¡…!** donde se juntan los datos.
-5. Para cada atributo, decir si es **sintetizado o heredado** y **su tipo** (entero, booleano, conjunto…): los parciales lo piden siempre.
+5. Para cada atributo, decir si es **sintetizado o heredado** y **su tipo** (entero, booleano, conjunto…): los parciales lo piden siempre. Lo más claro es un cuadro *Atributo | En | Clase | Tipo | Significado*.
+6. Presentar las reglas en un cuadro *Regla gramatical | Regla semántica*, **una fila por producción**. Si una producción tiene varias reglas, van una debajo de la otra en la misma celda.
+7. Para la traza, dibujar el **árbol** y escribir los atributos **al costado** de cada nodo, con ↑ o ↓, y las condiciones en el nodo donde se evalúan.
 
 **¿Gramática regular (lineal por derecha) con atributos?** Como la recursión va "hacia la derecha", la información de lo que ya se leyó tiene que **bajar**: se usan **heredados** que acumulan y se verifica en las producciones finales (A ::= λ o A ::= a). Ver 2P 2022 en tipo examen.
 
@@ -109,8 +158,24 @@ Visitar(N):
 ```
 
 **Ejemplo (Jurado 6.4): declaraciones de C.**
-D ::= T {L.tipoh = T.tipo} L · T ::= INT {T.tipo = 0} · T ::= REAL {T.tipo = 1} · L ::= L , ID · L ::= ID, propagando tipoh hacia abajo y llamando a añadir_tabla(ID.nombre, ID.tipoh).
-En `int a, b, c`, T sintetiza el tipo, se lo **hereda** a la lista, y cada ID lo registra en la tabla de símbolos.
+
+| Atributo | En | Clase | Tipo | Significado |
+|---|---|---|---|---|
+| tipo | T | sintetizado | tipo (0 = int, 1 = real) | el tipo declarado |
+| tipoh | L | **heredado** | tipo | el tipo que reciben todos los identificadores de la lista |
+| nombre | ID | sintetizado (léxico) | cadena | nombre del identificador |
+
+| Regla gramatical | Regla semántica |
+|---|---|
+| D ::= T L | L.tipoh = T.tipo |
+| T ::= INT | T.tipo = 0 |
+| T ::= REAL | T.tipo = 1 |
+| L1 ::= L2 , ID | L2.tipoh = L1.tipoh<br>añadir_tabla(ID.nombre, L1.tipoh) |
+| L ::= ID | añadir_tabla(ID.nombre, L.tipoh) |
+
+En `int a, b, c`, T sintetiza el tipo y se lo **hereda** a la lista. Cada ID lo registra en la tabla de símbolos:
+
+<p align="center"><img src="../img/u5-jurado-intabc.svg" alt="Árbol decorado de int a, b, c"></p>
 
 ## ¿Todo se puede hacer solo con heredados? (Final 14/7/25, 1.c)
 
@@ -143,23 +208,58 @@ Gramática S ::= ND, N ::= ND | D, D ::= 0 | … | 9. Agregá atributos para con
 
 <details>
 <summary>Respuesta - E1</summary>
-<p>Atributo <strong>p</strong> (entero, <strong>sintetizado</strong>) en S, N y D.
-D ::= 0 | 2 | 4 | 6 | 8: D.p &lt;&lt; 1 · D ::= 1 | 3 | 5 | 7 | 9: D.p &lt;&lt; 0
-N ::= D: N.p &lt;&lt; D.p · N1 ::= N2 D: N1.p &lt;&lt; N2.p + D.p · S ::= N D: S.p &lt;&lt; N.p + D.p</p>
-<pre><code>S (p=4)
-├── N (p=3)  [40521]
-│   ├── N (p=3)  [4052]
-│   │   ├── N (p=2)  [405]
-│   │   │   ├── N (p=2)  [40]
-│   │   │   │   ├── N (p=1)  [4]
-│   │   │   │   │   └── D (p=1) ── 4
-│   │   │   │   └── D (p=1) ── 0
-│   │   │   └── D (p=0) ── 5
-│   │   └── D (p=1) ── 2
-│   └── D (p=0) ── 1
-└── D (p=1) ── 8
-</code></pre>
-<p>Desarrollo completo: N(4) p = 1 → N(40) p = 1 + 1 = 2 → N(405) p = 2 + 0 = 2 → N(4052) p = 3 → N(40521) p = 3 → S p = 3 + 1 = <strong>4</strong> (los pares son 4, 0, 2 y 8).</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>En</th>
+<th>Clase</th>
+<th>Tipo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p</td>
+<td>S, N, D</td>
+<td>sintetizado</td>
+<td>entero</td>
+<td>cantidad de dígitos pares que genera el nodo</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Regla gramatical</th>
+<th>Regla semántica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D ::= 0 | 2 | 4 | 6 | 8</td>
+<td>D.p &lt;&lt; 1</td>
+</tr>
+<tr>
+<td>D ::= 1 | 3 | 5 | 7 | 9</td>
+<td>D.p &lt;&lt; 0</td>
+</tr>
+<tr>
+<td>N ::= D</td>
+<td>N.p &lt;&lt; D.p</td>
+</tr>
+<tr>
+<td>N1 ::= N2 D</td>
+<td>N1.p &lt;&lt; N2.p + D.p</td>
+</tr>
+<tr>
+<td>S ::= N D</td>
+<td>S.p &lt;&lt; N.p + D.p</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Árbol de 405218.</strong> Los conteos suben: 1, 2, 2, 3, 3, y en S, 3 + 1 = <strong>4</strong>. Los pares son 4, 0, 2 y 8.</p>
+<p align="center"><img src="../img/u5-e1-405218.svg" alt="Árbol decorado de 405218"></p>
 </details>
 
 ### E2
@@ -182,15 +282,109 @@ Gramática S ::= B, B ::= 0B | 1B | 0 | 1. Dá atributos que calculen el valor d
 
 <details>
 <summary>Respuesta - E3</summary>
-<p><strong>Opción 1 (solo sintetizados):</strong> B.val y B.lg (enteros, sintetizados).
-B ::= d B': B.val &lt;&lt; d · 2^(B'.lg) + B'.val; B.lg &lt;&lt; B'.lg + 1
-B ::= d: B.val &lt;&lt; d; B.lg &lt;&lt; 1 · S ::= B: S.val &lt;&lt; B.val
-Para 101: B(1) = 1, lg 1 → B(01): val = 0·2 + 1 = 1, lg 2 → B(101): val = 1·4 + 1 = <strong>5</strong>.</p>
-<p><strong>Opción 2 (heredado + sintetizado):</strong> acumulador <strong>ac</strong> (heredado) y <strong>val</strong> (sintetizado).
-S ::= B: 0 &gt;&gt; B.ac; S.val &lt;&lt; B.val
-B ::= d B': 2·B.ac + d &gt;&gt; B'.ac; B.val &lt;&lt; B'.val
-B ::= d: B.val &lt;&lt; 2·B.ac + d
-Para 101: ac = 0 → 2·0 + 1 = 1 → 2·1 + 0 = 2 → hoja: 2·2 + 1 = <strong>5</strong>.</p>
+<p><strong>Opción 1: solo sintetizados.</strong> Como el primer dígito es el más significativo, hace falta saber cuántos dígitos hay debajo.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>En</th>
+<th>Clase</th>
+<th>Tipo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>val</td>
+<td>S, B</td>
+<td>sintetizado</td>
+<td>entero</td>
+<td>valor decimal de lo que genera el nodo</td>
+</tr>
+<tr>
+<td>lg</td>
+<td>B</td>
+<td>sintetizado</td>
+<td>entero</td>
+<td>cantidad de dígitos que genera el nodo</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Regla gramatical</th>
+<th>Regla semántica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S ::= B</td>
+<td>S.val &lt;&lt; B.val</td>
+</tr>
+<tr>
+<td>B ::= d B' (d = 0 o 1)</td>
+<td>B.val &lt;&lt; d · 2^(B'.lg) + B'.val<br>B.lg &lt;&lt; B'.lg + 1</td>
+</tr>
+<tr>
+<td>B ::= d</td>
+<td>B.val &lt;&lt; d<br>B.lg &lt;&lt; 1</td>
+</tr>
+</tbody>
+</table>
+<p align="center"><img src="../img/u5-e3-101-sint.svg" alt="101 con sintetizados"></p>
+<p><strong>Opción 2: heredado acumulador + sintetizado.</strong> El valor se va armando al <strong>bajar</strong> (multiplicar por 2 y sumar el dígito) y en la hoja se sube el resultado.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>En</th>
+<th>Clase</th>
+<th>Tipo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ac</td>
+<td>B</td>
+<td><strong>heredado</strong></td>
+<td>entero</td>
+<td>valor de los dígitos leídos <strong>antes</strong> (a la izquierda)</td>
+</tr>
+<tr>
+<td>val</td>
+<td>S, B</td>
+<td>sintetizado</td>
+<td>entero</td>
+<td>valor final, que sube desde la hoja</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Regla gramatical</th>
+<th>Regla semántica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S ::= B</td>
+<td>0 &gt;&gt; B.ac<br>S.val &lt;&lt; B.val</td>
+</tr>
+<tr>
+<td>B ::= d B'</td>
+<td>2 · B.ac + d &gt;&gt; B'.ac<br>B.val &lt;&lt; B'.val</td>
+</tr>
+<tr>
+<td>B ::= d</td>
+<td>B.val &lt;&lt; 2 · B.ac + d</td>
+</tr>
+</tbody>
+</table>
+<p align="center"><img src="../img/u5-e3-101-her.svg" alt="101 con heredado acumulador"></p>
+<p>En los dos casos, 101 = <strong>5</strong>.</p>
 </details>
 
 ### E4
@@ -199,9 +393,65 @@ Gramática S ::= ND#D, N ::= ND | D, D ::= 0…9. Con sintetizados **y** heredad
 
 <details>
 <summary>Respuesta - E4</summary>
-<p>Atributos: <strong>D.v</strong> (entero, sintetizado, léxico) · <strong>N.obj</strong> (entero, <strong>heredado</strong>: el dígito buscado) · <strong>N.esta</strong> (booleano, <strong>sintetizado</strong>).
-S ::= N D1 # D2: D2.v &gt;&gt; N.obj; ¡N.esta ∨ D1.v = D2.v!
-N1 ::= N2 D: N1.obj &gt;&gt; N2.obj; N1.esta &lt;&lt; N2.esta ∨ (D.v = N1.obj)
-N ::= D: N.esta &lt;&lt; (D.v = N.obj)
-321#2: N = 32 recibe obj = 2; N(3): esta = (3 = 2) = F; N(32): F ∨ (2 = 2) = <strong>V</strong>; la condición en S se cumple ✓. En 577#6, ningún dígito es 6, así que la condición falla ✗.</p>
+<table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>En</th>
+<th>Clase</th>
+<th>Tipo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v</td>
+<td>D</td>
+<td>sintetizado (léxico)</td>
+<td>entero</td>
+<td>el dígito</td>
+</tr>
+<tr>
+<td>obj</td>
+<td>N</td>
+<td><strong>heredado</strong></td>
+<td>entero</td>
+<td>el dígito que se busca (el de después del #)</td>
+</tr>
+<tr>
+<td>esta</td>
+<td>N</td>
+<td><strong>sintetizado</strong></td>
+<td>booleano</td>
+<td>¿aparece obj en lo que genera N?</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Regla gramatical</th>
+<th>Regla semántica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S ::= N D1 # D2</td>
+<td>D2.v &gt;&gt; N.obj<br><strong>¡N.esta ∨ D1.v = D2.v!</strong></td>
+</tr>
+<tr>
+<td>N1 ::= N2 D</td>
+<td>N1.obj &gt;&gt; N2.obj<br>N1.esta &lt;&lt; N2.esta ∨ (D.v = N1.obj)</td>
+</tr>
+<tr>
+<td>N ::= D</td>
+<td>N.esta &lt;&lt; (D.v = N.obj)</td>
+</tr>
+</tbody>
+</table>
+<p>D1 queda fuera de N, por eso se lo compara aparte en la condición de S.</p>
+<p><strong>321#2:</strong> el 2 baja como obj, N(3) da F, N(32) da F ∨ (2 = 2) = <strong>V</strong>, y la condición se cumple ✓.</p>
+<p align="center"><img src="../img/u5-e4-321-2.svg" alt="Árbol de 321#2"></p>
+<p><strong>577#6:</strong> ningún dígito es 6, así que la condición falla ✗.</p>
+<p align="center"><img src="../img/u5-e4-577-6.svg" alt="Árbol de 577#6"></p>
 </details>
