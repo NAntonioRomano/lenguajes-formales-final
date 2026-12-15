@@ -1,6 +1,6 @@
 # Machete — Lenguajes Formales (final)
 
-> Última lectura antes del examen. Sin explicaciones largas: para eso están los resúmenes. 📘 = Jurado.
+> Última lectura antes del examen. Sin explicaciones largas: para eso están los resúmenes. 📘 = Jurado. Notación completa y plantillas de respuesta: [metalenguaje-y-formalismos.md](metalenguaje-y-formalismos.md).
 
 ## Notación de cátedra (usala en el examen)
 

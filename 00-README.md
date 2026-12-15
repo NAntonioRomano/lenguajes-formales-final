@@ -9,6 +9,7 @@ final/
 ├── 00-README.md          ← este archivo
 ├── 00-TEMARIO.md         ← temario completo + análisis de lo que toma el final
 ├── machete.md            ← última lectura antes del examen
+├── metalenguaje-y-formalismos.md  ← cómo escribir cada respuesta (notación, definiciones formales, plantillas)
 ├── U1-introduccion/  …  U6-maquina-de-turing/
 │   ├── 01-resumen/       teoría con ejemplos y ✏️ "Probalo" (respuesta oculta)
 │   ├── 02-fichas/        preguntas de memoria con respuesta oculta
@@ -17,6 +18,7 @@ final/
 │       ├── 04-tipo-examen   ← consignas REALES de finales y parciales
 │       ├── 05-guia-tp       ← práctica de la cátedra resuelta
 │       └── 00-soluciones    ← todas las soluciones juntas
+├── finales/             8 finales reales resueltos (2013 → 2025) para comparar respuestas
 └── simulacros/           3 finales completos en el formato del 4/8/25
 ```
 
@@ -40,6 +42,8 @@ final/
 temario → resumen (hacé los ✏️ Probalo **sin mirar**) → fichas → básicos → guía de TP → intermedios → **tipo examen** → avanzados (si sobra tiempo) → machete.
 
 ## Qué pesa en el final
+
+> **Se valora el metalenguaje.** Los finales 2023–2024 lo dicen en el encabezado, y la nota es el puntaje menos 2. Antes de los simulacros leé [metalenguaje-y-formalismos.md](metalenguaje-y-formalismos.md) y resolvé los [finales reales](finales/README.md).
 
 El modelo es el **Final 4/8/25**: 3–5 consignas que mezclan **teoría** (V/F justificado, "¿qué característica tiene…?"), **autómata** y **gramática** para un lenguaje con conteo (con "ó"), y una **operación con gramáticas**. El grueso es **U1–U3**. U4–U5 aparecen como V/F (Final 14/7/25, Coloquio). Detalle en [00-TEMARIO.md → Qué toma el final](00-TEMARIO.md#qué-toma-el-final).
 

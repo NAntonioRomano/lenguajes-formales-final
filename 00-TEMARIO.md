@@ -23,12 +23,13 @@ U1 Palabras, lenguajes, gramáticas, Chomsky
 
 ## Qué toma el final
 
-Análisis de los exámenes de `docs/Examenes/`.
+Análisis de los exámenes de `docs/Examenes/` y de los finales 2013–2024. Todos están resueltos en [`finales/`](finales/README.md); la notación, en [metalenguaje-y-formalismos.md](metalenguaje-y-formalismos.md).
 
 **Formato del final (modelo: Final 4/8/25).** Entre 3 y 5 consignas que combinan **teoría** (V/F *justificado y/o ejemplificado*, "señalar la afirmación falsa/verdadera y justificar", "¿qué característica tiene…?"), **autómatas** y **gramáticas**. Las consignas de teoría suelen ser trampas sobre definiciones precisas.
 
 | Examen | Consignas | Unidades |
 |---|---|---|
+| Finales 2013, 2015, 2023, 2024, manuscrito | Ver [finales/](finales/README.md): complemento mínimo, lexicográficas, modo T → N, GR + atributos para aⁿbᵐcⁿ, L(G) formal, trampa / inaccesible, (L1 ∪ L2)\*, CFG que genera un regular, bucles vs ciclos, ER | U1–U3, U5, U6 |
 | **Final 4/8/25** | (1) gramática para (L1 ∪ L2)* a partir de dos CFG · (2) qué distingue a un AP que reconoce un lenguaje tipo 3 · (3) V/F: estados que no participan ⇒ inalcanzables · (4) V/F: definición (mal dada) de estados indistinguibles · (5) autómata + gramática para L = aʳbᑫcᶻdʰ con condición r = q+z+h ó r = 2z+1 | U1, U2, U3 |
 | Final 14/7/25 | V/F: AFD canónico de shift-reduce ⇄ ER · equivalencia estructural de tipos en C · sintetizados vs heredados · ¿existe L finito no vacío con L = L² = L³? · gramática para L1·L2·L3 · ¿el complemento de L1 (CFG) es del mismo tipo? | U1–U5 |
 | Coloquio 2025 | V/F: AF sin bucles ⇒ LR finito · CFG genera LR o CFL · atributo heredado en la raíz · "lenguajes equivalentes" (no existe: son iguales o no) · SLR ⇒ LR(1) · la pila siempre contiene un prefijo viable | U1–U5 |
