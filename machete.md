@@ -23,6 +23,35 @@
 
 L3 ⊂ L2 ⊂ L1 ⊂ Recursivos ⊂ L0 ⊂ todos. **Gramática ≠ lenguaje:** el tipo del lenguaje es el de la gramática **más restrictiva** que lo genera.
 
+## Autómatas: siglas, tuplas y diferencias
+
+**En criollo:** un autómata lee la palabra y al final dice sí o no. Lo que cambia entre uno y otro es **cuánta memoria tiene** y **si puede elegir** entre varios caminos.
+
+| Sigla | Nombre | Tupla | δ | Memoria | Reconoce |
+|---|---|---|---|---|---|
+| **AFD** | Autómata finito determinista | < Q, A, δ, q0, F > | Q × A → Q (un destino) | Solo el estado | Regulares (T3) |
+| **AFND** | Autómata finito no determinista | < Q, A, δ, q0, F > | Q × A → P(Q) (conjunto, puede ser ∅) | Solo el estado | Regulares (T3) |
+| **AFND-λ** | AFND con transiciones λ | < Q, A, δ, q0, F > | Q × (A ∪ {λ}) → P(Q) | Solo el estado | Regulares (T3) |
+| **APD** | Autómata de pila determinista | < AE, AP, z0, Q, q0, F, δ > | A lo sumo un movimiento por configuración | Estado + pila | CFL deterministas (⊂ T2) |
+| **AP** | Autómata de pila (no determinista) | < AE, AP, z0, Q, q0, F, δ > | Q × (AE ∪ {λ}) × (AP ∪ {λ}) → P(Q × AP\*) | Estado + pila | CFL (T2) |
+| **ALA** | Autómata linealmente acotado | < Q, A, Γ, q0, F, δ > | Como la MT, sin salir de la entrada | Estado + cinta acotada | Sensibles al contexto (T1) |
+| **MT** | Máquina de Turing | < Q, A, Γ, q0, F, δ > | Q × Γ → Q × Γ × {R, L, H} | Estado + cinta infinita (lee y escribe) | Recursivamente enumerables (T0) |
+
+| Modelo | Lenguaje aceptado |
+|---|---|
+| AFD | L(M) = { ω ∈ A\* / δ\*(q0, ω) ∈ F } |
+| AFND, AFND-λ | L(M) = { ω ∈ A\* / δ\*(q0, ω) ∩ F ≠ ∅ } |
+| AP modo T | { α ∈ AE\* / (q0, α, z0) ⊢\* (q, λ, γ), q ∈ F } |
+| AP modo N | { α ∈ AE\* / (q0, α, z0) ⊢\* (q, λ, z0) } |
+| MT | { α ∈ A\* / (λ, q0, α) ⊢\* (γ, q', μ), q' ∈ F } |
+
+**Las tres diferencias que se preguntan:**
+1. **AFD ≡ AFND ≡ AFND-λ en poder.** El no determinismo en los AF da comodidad, no poder: subconjuntos (hasta 2^|Q| estados).
+2. **APD ⊊ AP.** Acá el no determinismo **sí** suma: ωω⁻¹ y los lenguajes con "ó" necesitan un AP no determinista. En la MT, determinista ≡ no determinista.
+3. **Cada salto de memoria sube un tipo:** solo estado → contar módulo n (T3). Pila → una cosa contra otra, aⁿbⁿ (T2). Cinta reescribible → todo contra todo, aⁿbⁿcⁿ (T1/T0).
+
+**En el examen:** tupla **completa** con cada componente enumerado (Q = {…}, F = {…}, δ en tabla o grafo), y decir si es determinista, si es completamente especificado (AF) y el modo de aceptación (AP).
+
 ## Procedimientos
 
 ### Lenguaje → autómata + gramática "acordes"
@@ -33,11 +62,81 @@ L3 ⊂ L2 ⊂ L1 ⊂ Recursivos ⊂ L0 ⊂ todos. **Gramática ≠ lenguaje:** e
 
 ### AF
 - **AFND(-λ) → AFD:** subconjuntos con λ-clausura; final si contiene un final.
-- **Minimizar:** sacar inalcanzables, completar con sumidero, partición {F, Q − F}, refinar hasta que no cambie. Estados indistinguibles: ∀x, δ\*(p, x) ∈ F ⟺ δ\*(q, x) ∈ F (**con cadenas x**, no con símbolos).
+- **Minimizar:** ver el paso a paso desde AFND-λ abajo. Estados indistinguibles: ∀x, δ\*(p, x) ∈ F ⟺ δ\*(q, x) ∈ F (**con cadenas x**, no con símbolos).
 - **Complemento:** AFD **completo**, intercambiar F por Q − F.
 - **∩, −:** producto de AFD (pares de estados).
 - **AF → GR:** p –a→ q da p ::= aq; si q ∈ F, p ::= a (o q ::= λ en la cátedra).
 - **Estado que no participa** = inalcanzable **o** muerto.
+
+### Minimización partiendo de un AFND-λ (paso a paso)
+
+**En criollo:** primero se saca el no determinismo (cada estado del AFD es "el conjunto de estados donde podría estar el AFND"). Después se juntan los estados que se comportan igual: dos estados son lo mismo si, para cualquier palabra que leas desde ahí, los dos aceptan o los dos rechazan.
+
+**Algoritmo** (M = < Q, A, δ, q0, F > AFND-λ):
+
+1. **λ-clausura de cada estado.** clau({q}) = estados alcanzables desde q usando **solo** λ (incluye a q). clau({q1, …, qn}) = ⋃ clau({qi}).
+2. **Estado inicial del AFD:** clau({q0}).
+3. **Transiciones del AFD (subconjuntos).** Para cada conjunto P ya obtenido y cada a ∈ A: δ'(P, a) = clau( ⋃_{q ∈ P} δ(q, a) ). Primero se lee a, **después** se aplica la clausura. Solo se agregan los conjuntos que van apareciendo, así que no quedan inaccesibles.
+4. **Finales del AFD:** F' = { P / P ∩ F ≠ ∅ } (el conjunto contiene algún final).
+5. **Sacar inaccesibles** (si el AFD vino dado y no construido por el paso 3): eliminar q si ∄x ∈ A\* / δ\*(q0, x) = q.
+6. **Completar:** si δ' es parcial (algún δ'(P, a) = ∅), el ∅ pasa a ser un estado **trampa** T con δ'(T, a) = T ∀a. Hace falta para que la partición compare bien.
+7. **Partición inicial:** Π0 = { F', Q' − F' } (≡₀: mismo "es final / no es final").
+8. **Refinar:** p ≡ₖ₊₁ q ⇔ p ≡ₖ q ∧ ∀a ∈ A: δ'(p, a) y δ'(q, a) están en el **mismo bloque** de Πₖ. Cada bloque de Πₖ se parte según a qué bloques van sus estados con cada símbolo.
+9. **Parar** cuando Πₖ₊₁ = Πₖ. Ese es ≡.
+10. **AFD mínimo:** un estado por bloque. Inicial: el bloque que contiene a q0'. Finales: los bloques con estados de F'. δ([p], a) = [δ'(p, a)] (está bien definido porque todos los del bloque van al mismo bloque).
+
+**Ejemplo** (L = L(a\*ba\*): exactamente una b). AFND-λ:
+
+<p align="center"><img src="img/mach-min-afnd.svg" alt="AFND-λ"></p>
+
+| δ | a | b | λ |
+|---|---|---|---|
+| → q0 | {q0} | | {q1} |
+| q1 | | {q2, q4} | |
+| q2 | | | {q3} |
+| \* q3 | {q3} | | |
+| \* q4 | {q4} | | |
+
+**Pasos 1–4 (subconjuntos):**
+
+| Conjunto | Cálculo con a | Cálculo con b | ¿Final? |
+|---|---|---|---|
+| A = clau({q0}) = {q0, q1} | clau({q0}) = {q0, q1} = A | clau({q2, q4}) = {q2, q3, q4} = B | No |
+| B = {q2, q3, q4} | clau({q3, q4}) = {q3, q4} = C | ∅ | Sí (q3, q4 ∈ F) |
+| C = {q3, q4} | clau({q3, q4}) = C | ∅ | Sí |
+
+**Paso 6 (completar):** ∅ → T trampa.
+
+| δ' | a | b |
+|---|---|---|
+| → A | A | B |
+| \* B | C | T |
+| \* C | C | T |
+| T | T | T |
+
+<p align="center"><img src="img/mach-min-afd.svg" alt="AFD de subconjuntos completado"></p>
+
+**Pasos 7–9 (partición):**
+
+| Partición | Bloques | Cómo se obtuvo |
+|---|---|---|
+| Π0 | {A, T} · {B, C} | No finales · finales |
+| Π1 | {A} · {T} · {B, C} | Con b: A → B (finales), T → T (no finales): se separan. B y C: con a van a C (finales), con b van a T (no finales): siguen juntos |
+| Π2 | {A} · {T} · {B, C} | Igual a Π1 ⇒ fin |
+
+**Paso 10:** X = [B] = [C]. AFD mínimo, con 3 estados (2 si se permite parcialmente especificado, sin T):
+
+| δ | a | b |
+|---|---|---|
+| → A | A | X |
+| \* X | X | T |
+| T | T | T |
+
+<p align="center"><img src="img/mach-min-min.svg" alt="AFD mínimo"></p>
+
+✅ Los tres autómatas verificados por fuerza bruta contra a\*ba\* (hasta longitud 8).
+
+**Errores típicos:** aplicar la clausura **antes** de leer y no después · olvidar la clausura del estado inicial · no completar con la trampa antes de partir · partir con **símbolos sueltos** en vez de comparar **bloques** · decir que el mínimo es "único" sin "salvo isomorfismo".
 
 ### AP
 - **La pila arranca vacía:** primer movimiento ini –λ, λ/z0→ q0 (carga del fondo). ¡No olvidarlo en el examen!
